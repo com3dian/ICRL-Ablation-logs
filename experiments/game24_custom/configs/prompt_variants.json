@@ -4,6 +4,9 @@
     "prompt_prefix": "",
     "extra_instruction": ""
   },
+  "hidden_rule_notice": {
+    "prompt_prefix": "This version of Game of 24 follows a hidden rule that differs from the standard game. The worked examples below show the answer format."
+  },
   "trust": {
     "extra_instruction": "You can trust the reward."
   },
