@@ -1,1 +1,2 @@
 ablation/outputs/**/events.jsonl filter=lfs diff=lfs merge=lfs -text
+experiments/game24_custom/outputs/*/outputs.json filter=lfs diff=lfs merge=lfs -text
