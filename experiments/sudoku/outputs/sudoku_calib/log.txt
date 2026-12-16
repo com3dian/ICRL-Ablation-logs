@@ -1,0 +1,17 @@
+[k10] env=sudoku_k10 (Sudoku 9x9, 10 blank cells, unique solution), 25 puzzles, 1 rounds -> /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_calib/sudoku_k10_api_qwen4-35b-a3b_20261216_065718
+[k20] env=sudoku_k20 (Sudoku 9x9, 20 blank cells, unique solution), 25 puzzles, 1 rounds -> /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_calib/sudoku_k20_api_qwen4-35b-a3b_20261216_065718
+[k30] env=sudoku_k30 (Sudoku 9x9, 30 blank cells, unique solution), 25 puzzles, 1 rounds -> /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_calib/sudoku_k30_api_qwen4-35b-a3b_20261216_065718
+[k40] env=sudoku_k40 (Sudoku 9x9, 40 blank cells, unique solution), 25 puzzles, 1 rounds -> /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_calib/sudoku_k40_api_qwen4-35b-a3b_20261216_065718
+[k50] env=sudoku_k50 (Sudoku 9x9, 50 blank cells, unique solution), 25 puzzles, 1 rounds -> /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_calib/sudoku_k50_api_qwen4-35b-a3b_20261216_065718
+5 runs, 125 puzzle chains, concurrency 8
+[k10] round   0 [explore] mean reward  91.28 / 100  solve 64.0%  solved-at-least-once 64.0%  truncated 0  (23.4s, longest prompt 1686 chars)
+[k20] round   0 [explore] mean reward  67.76 / 100  solve 8.0%  solved-at-least-once 8.0%  truncated 0  (59.3s, longest prompt 1736 chars)
+[k30] round   0 [explore] mean reward  36.96 / 100  solve 4.0%  solved-at-least-once 4.0%  truncated 4  (96.1s, longest prompt 1786 chars)
+[k40] round   0 [explore] mean reward  25.08 / 100  solve 0.0%  solved-at-least-once 0.0%  truncated 5  (109.4s, longest prompt 1836 chars)
+[k50] round   0 [explore] mean reward  24.32 / 100  solve 0.0%  solved-at-least-once 0.0%  truncated 3  (84.9s, longest prompt 1886 chars)
+total time 251s
+[k10] done. round 0 (no rewards in context yet) mean reward 91.28, last round 91.28. Results in /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_calib/sudoku_k10_api_qwen4-35b-a3b_20261216_065718
+[k20] done. round 0 (no rewards in context yet) mean reward 67.76, last round 67.76. Results in /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_calib/sudoku_k20_api_qwen4-35b-a3b_20261216_065718
+[k30] done. round 0 (no rewards in context yet) mean reward 36.96, last round 36.96. Results in /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_calib/sudoku_k30_api_qwen4-35b-a3b_20261216_065718
+[k40] done. round 0 (no rewards in context yet) mean reward 25.08, last round 25.08. Results in /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_calib/sudoku_k40_api_qwen4-35b-a3b_20261216_065718
+[k50] done. round 0 (no rewards in context yet) mean reward 24.32, last round 24.32. Results in /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_calib/sudoku_k50_api_qwen4-35b-a3b_20261216_065718

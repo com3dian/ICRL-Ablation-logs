@@ -1,0 +1,143 @@
+[noreward] env=sudoku_k20 (Sudoku 9x9, 20 blank cells, unique solution), 100 puzzles, 51 rounds -> /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_k20_noreward_api_qwen4-35b-a3b_20261216_070509
+[reward] env=sudoku_k20 (Sudoku 9x9, 20 blank cells, unique solution), 100 puzzles, 51 rounds -> /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_k20_api_qwen4-35b-a3b_20261216_070509
+2 runs, 200 puzzle chains, concurrency 8
+[noreward] round   0 [explore] mean reward  73.29 / 100  solve 29.0%  solved-at-least-once 29.0%  truncated 1  (206.5s, longest prompt 1736 chars)
+[reward] round   0 [explore] mean reward  73.10 / 100  solve 22.0%  solved-at-least-once 22.0%  truncated 0  (155.2s, longest prompt 1736 chars)
+[noreward] round   1 [exploit] mean reward  81.15 / 100  solve 40.0%  solved-at-least-once 48.0%  truncated 0  (229.2s, longest prompt 1830 chars)
+[progress 07:15] 347/10200 attempts, 35/min, rough ETA 4.7 h | noreward:200  reward:147
+[reward] round   1 [exploit] mean reward  86.29 / 100  solve 59.0%  solved-at-least-once 59.0%  truncated 1  (245.6s, longest prompt 1846 chars)
+[noreward] round   2 [explore] mean reward  80.95 / 100  solve 41.0%  solved-at-least-once 64.0%  truncated 2  (243.3s, longest prompt 2124 chars)
+[reward] round   2 [explore] mean reward  87.01 / 100  solve 61.0%  solved-at-least-once 72.0%  truncated 0  (174.5s, longest prompt 2156 chars)
+[progress 07:25] 710/10200 attempts, 35/min, rough ETA 4.5 h | noreward:399  reward:311
+[noreward] round   3 [exploit] mean reward  76.46 / 100  solve 26.0%  solved-at-least-once 68.0%  truncated 0  (158.1s, longest prompt 2218 chars)
+[reward] round   3 [exploit] mean reward  89.69 / 100  solve 69.0%  solved-at-least-once 76.0%  truncated 0  (136.3s, longest prompt 2266 chars)
+[noreward] round   4 [explore] mean reward  82.26 / 100  solve 44.0%  solved-at-least-once 79.0%  truncated 0  (258.1s, longest prompt 2520 chars)
+[reward] round   4 [explore] mean reward  89.10 / 100  solve 70.0%  solved-at-least-once 85.0%  truncated 4  (243.1s, longest prompt 2576 chars)
+[progress 07:35] 1029/10200 attempts, 34/min, rough ETA 4.5 h | noreward:529  reward:500
+[noreward] round   5 [exploit] mean reward  79.34 / 100  solve 34.0%  solved-at-least-once 83.0%  truncated 0  (193.6s, longest prompt 2614 chars)
+[reward] round   5 [exploit] mean reward  93.45 / 100  solve 78.0%  solved-at-least-once 88.0%  truncated 0  (122.6s, longest prompt 2693 chars)
+[noreward] round   6 [explore] mean reward  82.38 / 100  solve 39.0%  solved-at-least-once 87.0%  truncated 1  (264.5s, longest prompt 2980 chars)
+[progress 07:45] 1387/10200 attempts, 35/min, rough ETA 4.2 h | noreward:700  reward:687
+[reward] round   6 [explore] mean reward  91.41 / 100  solve 64.0%  solved-at-least-once 90.0%  truncated 0  (226.8s, longest prompt 3004 chars)
+[noreward] round   7 [exploit] mean reward  81.37 / 100  solve 35.0%  solved-at-least-once 88.0%  truncated 2  (233.4s, longest prompt 3074 chars)
+[reward] round   7 [exploit] mean reward  95.04 / 100  solve 82.0%  solved-at-least-once 90.0%  truncated 0  (123.2s, longest prompt 3130 chars)
+[noreward] round   8 [explore] mean reward  80.80 / 100  solve 38.0%  solved-at-least-once 91.0%  truncated 1  (230.5s, longest prompt 3368 chars)
+[progress 07:55] 1729/10200 attempts, 35/min, rough ETA 4.1 h | noreward:900  reward:829
+[reward] round   8 [explore] mean reward  91.55 / 100  solve 68.0%  solved-at-least-once 90.0%  truncated 0  (211.9s, longest prompt 3440 chars)
+[noreward] round   9 [exploit] mean reward  84.94 / 100  solve 40.0%  solved-at-least-once 93.0%  truncated 0  (258.6s, longest prompt 3478 chars)
+[reward] round   9 [exploit] mean reward  95.62 / 100  solve 83.0%  solved-at-least-once 91.0%  truncated 0  (136.6s, longest prompt 4014 chars)
+[progress 08:05] 2062/10200 attempts, 34/min, rough ETA 4.0 h | noreward:1062  reward:1000
+[noreward] round  10 [explore] mean reward  82.98 / 100  solve 38.0%  solved-at-least-once 94.0%  truncated 2  (264.5s, longest prompt 3772 chars)
+[reward] round  10 [explore] mean reward  92.00 / 100  solve 67.0%  solved-at-least-once 94.0%  truncated 0  (208.4s, longest prompt 4324 chars)
+[noreward] round  11 [exploit] mean reward  86.06 / 100  solve 42.0%  solved-at-least-once 95.0%  truncated 0  (222.7s, longest prompt 3866 chars)
+[progress 08:15] 2399/10200 attempts, 34/min, rough ETA 3.8 h | noreward:1201  reward:1198
+[reward] round  11 [exploit] mean reward  98.28 / 100  solve 90.0%  solved-at-least-once 94.0%  truncated 0  (174.4s, longest prompt 4434 chars)
+[noreward] round  12 [explore] mean reward  78.82 / 100  solve 27.0%  solved-at-least-once 95.0%  truncated 2  (276.2s, longest prompt 4160 chars)
+[reward] round  12 [explore] mean reward  92.72 / 100  solve 74.0%  solved-at-least-once 94.0%  truncated 0  (225.7s, longest prompt 4744 chars)
+[progress 08:25] 2693/10200 attempts, 34/min, rough ETA 3.7 h | noreward:1393  reward:1300
+[noreward] round  13 [exploit] mean reward  82.51 / 100  solve 39.0%  solved-at-least-once 95.0%  truncated 0  (240.5s, longest prompt 4254 chars)
+[reward] round  13 [exploit] mean reward  98.56 / 100  solve 90.0%  solved-at-least-once 94.0%  truncated 0  (192.1s, longest prompt 4854 chars)
+[noreward] round  14 [explore] mean reward  82.68 / 100  solve 35.0%  solved-at-least-once 95.0%  truncated 2  (256.2s, longest prompt 4548 chars)
+[reward] round  14 [explore] mean reward  90.68 / 100  solve 66.0%  solved-at-least-once 94.0%  truncated 0  (221.0s, longest prompt 5164 chars)
+[progress 08:35] 3007/10200 attempts, 33/min, rough ETA 3.6 h | noreward:1507  reward:1500
+[noreward] round  15 [exploit] mean reward  82.79 / 100  solve 36.0%  solved-at-least-once 95.0%  truncated 0  (192.1s, longest prompt 4642 chars)
+[reward] round  15 [exploit] mean reward  98.25 / 100  solve 90.0%  solved-at-least-once 94.0%  truncated 0  (191.2s, longest prompt 5274 chars)
+[noreward] round  16 [explore] mean reward  83.54 / 100  solve 38.0%  solved-at-least-once 95.0%  truncated 2  (297.7s, longest prompt 4936 chars)
+[progress 08:45] 3328/10200 attempts, 33/min, rough ETA 3.4 h | noreward:1700  reward:1628
+[reward] round  16 [explore] mean reward  92.34 / 100  solve 73.0%  solved-at-least-once 96.0%  truncated 0  (203.3s, longest prompt 5584 chars)
+[noreward] round  17 [exploit] mean reward  81.67 / 100  solve 32.0%  solved-at-least-once 96.0%  truncated 1  (206.3s, longest prompt 5030 chars)
+[reward] round  17 [exploit] mean reward  97.98 / 100  solve 91.0%  solved-at-least-once 96.0%  truncated 0  (178.8s, longest prompt 5694 chars)
+[progress 08:55] 3656/10200 attempts, 33/min, rough ETA 3.3 h | noreward:1856  reward:1800
+[noreward] round  18 [explore] mean reward  83.80 / 100  solve 34.0%  solved-at-least-once 96.0%  truncated 1  (271.4s, longest prompt 5324 chars)
+[reward] round  18 [explore] mean reward  92.71 / 100  solve 67.0%  solved-at-least-once 96.0%  truncated 0  (216.8s, longest prompt 6004 chars)
+[noreward] round  19 [exploit] mean reward  80.03 / 100  solve 32.0%  solved-at-least-once 97.0%  truncated 1  (269.0s, longest prompt 5418 chars)
+[progress 09:05] 3959/10200 attempts, 33/min, rough ETA 3.2 h | noreward:2000  reward:1959
+[reward] round  19 [exploit] mean reward  98.21 / 100  solve 89.0%  solved-at-least-once 96.0%  truncated 0  (173.7s, longest prompt 6114 chars)
+[noreward] round  20 [explore] mean reward  84.60 / 100  solve 42.0%  solved-at-least-once 98.0%  truncated 0  (222.3s, longest prompt 5712 chars)
+[reward] round  20 [explore] mean reward  92.82 / 100  solve 74.0%  solved-at-least-once 96.0%  truncated 0  (213.7s, longest prompt 6424 chars)
+[progress 09:15] 4260/10200 attempts, 33/min, rough ETA 3.0 h | noreward:2160  reward:2100
+[noreward] round  21 [exploit] mean reward  83.09 / 100  solve 34.0%  solved-at-least-once 99.0%  truncated 0  (226.5s, longest prompt 5806 chars)
+[reward] round  21 [exploit] mean reward  97.59 / 100  solve 91.0%  solved-at-least-once 96.0%  truncated 0  (170.3s, longest prompt 6534 chars)
+[noreward] round  22 [explore] mean reward  81.97 / 100  solve 28.0%  solved-at-least-once 99.0%  truncated 0  (246.0s, longest prompt 6164 chars)
+[progress 09:25] 4582/10200 attempts, 33/min, rough ETA 2.9 h | noreward:2300  reward:2282
+[reward] round  22 [explore] mean reward  96.01 / 100  solve 79.0%  solved-at-least-once 97.0%  truncated 0  (209.5s, longest prompt 6844 chars)
+[noreward] round  23 [exploit] mean reward  83.01 / 100  solve 39.0%  solved-at-least-once 99.0%  truncated 0  (243.8s, longest prompt 6258 chars)
+[reward] round  23 [exploit] mean reward  99.07 / 100  solve 91.0%  solved-at-least-once 97.0%  truncated 0  (197.6s, longest prompt 6954 chars)
+[progress 09:35] 4878/10200 attempts, 32/min, rough ETA 2.7 h | noreward:2478  reward:2400
+[noreward] round  24 [explore] mean reward  84.23 / 100  solve 44.0%  solved-at-least-once 100.0%  truncated 2  (291.8s, longest prompt 6552 chars)
+[reward] round  24 [explore] mean reward  93.75 / 100  solve 76.0%  solved-at-least-once 97.0%  truncated 0  (231.7s, longest prompt 7264 chars)
+[noreward] round  25 [exploit] mean reward  82.18 / 100  solve 36.0%  solved-at-least-once 100.0%  truncated 0  (276.8s, longest prompt 6646 chars)
+[progress 09:45] 5195/10200 attempts, 32/min, rough ETA 2.6 h | noreward:2600  reward:2595
+[reward] round  25 [exploit] mean reward  98.90 / 100  solve 92.0%  solved-at-least-once 97.0%  truncated 0  (186.7s, longest prompt 7374 chars)
+[noreward] round  26 [explore] mean reward  83.03 / 100  solve 33.0%  solved-at-least-once 100.0%  truncated 0  (281.8s, longest prompt 6940 chars)
+[reward] round  26 [explore] mean reward  92.24 / 100  solve 75.0%  solved-at-least-once 98.0%  truncated 1  (227.8s, longest prompt 7684 chars)
+[progress 09:55] 5459/10200 attempts, 32/min, rough ETA 2.5 h | noreward:2759  reward:2700
+[noreward] round  27 [exploit] mean reward  82.89 / 100  solve 41.0%  solved-at-least-once 100.0%  truncated 0  (244.4s, longest prompt 7034 chars)
+[reward] round  27 [exploit] mean reward  99.58 / 100  solve 98.0%  solved-at-least-once 98.0%  truncated 0  (208.5s, longest prompt 7794 chars)
+[noreward] round  28 [explore] mean reward  85.14 / 100  solve 47.0%  solved-at-least-once 100.0%  truncated 1  (283.2s, longest prompt 7328 chars)
+[progress 10:05] 5740/10200 attempts, 32/min, rough ETA 2.3 h | noreward:2900  reward:2840
+[reward] round  28 [explore] mean reward  95.42 / 100  solve 81.0%  solved-at-least-once 98.0%  truncated 0  (237.7s, longest prompt 8104 chars)
+[noreward] round  29 [exploit] mean reward  81.28 / 100  solve 31.0%  solved-at-least-once 100.0%  truncated 0  (248.4s, longest prompt 7422 chars)
+[reward] round  29 [exploit] mean reward  99.11 / 100  solve 94.0%  solved-at-least-once 98.0%  truncated 0  (192.6s, longest prompt 8214 chars)
+[progress 10:15] 6046/10200 attempts, 32/min, rough ETA 2.2 h | noreward:3046  reward:3000
+[noreward] round  30 [explore] mean reward  82.57 / 100  solve 31.0%  solved-at-least-once 100.0%  truncated 0  (288.4s, longest prompt 7716 chars)
+[reward] round  30 [explore] mean reward  94.58 / 100  solve 72.0%  solved-at-least-once 98.0%  truncated 1  (232.1s, longest prompt 8524 chars)
+[noreward] round  31 [exploit] mean reward  85.06 / 100  solve 40.0%  solved-at-least-once 100.0%  truncated 0  (265.8s, longest prompt 7810 chars)
+[progress 10:25] 6309/10200 attempts, 31/min, rough ETA 2.1 h | noreward:3200  reward:3109
+[reward] round  31 [exploit] mean reward  98.50 / 100  solve 95.0%  solved-at-least-once 98.0%  truncated 0  (199.2s, longest prompt 8634 chars)
+[noreward] round  32 [explore] mean reward  85.04 / 100  solve 41.0%  solved-at-least-once 100.0%  truncated 0  (290.3s, longest prompt 8160 chars)
+[progress 10:35] 6593/10200 attempts, 31/min, rough ETA 1.9 h | noreward:3300  reward:3293
+[reward] round  32 [explore] mean reward  94.63 / 100  solve 80.0%  solved-at-least-once 98.0%  truncated 0  (279.6s, longest prompt 8944 chars)
+[noreward] round  33 [exploit] mean reward  85.15 / 100  solve 47.0%  solved-at-least-once 100.0%  truncated 0  (279.0s, longest prompt 8254 chars)
+[reward] round  33 [exploit] mean reward  98.67 / 100  solve 94.0%  solved-at-least-once 98.0%  truncated 0  (194.5s, longest prompt 9053 chars)
+[progress 10:45] 6870/10200 attempts, 31/min, rough ETA 1.8 h | noreward:3470  reward:3400
+[noreward] round  34 [explore] mean reward  83.71 / 100  solve 39.0%  solved-at-least-once 100.0%  truncated 0  (271.9s, longest prompt 8548 chars)
+[reward] round  34 [explore] mean reward  95.50 / 100  solve 77.0%  solved-at-least-once 98.0%  truncated 0  (239.1s, longest prompt 9363 chars)
+[noreward] round  35 [exploit] mean reward  85.81 / 100  solve 42.0%  solved-at-least-once 100.0%  truncated 0  (254.0s, longest prompt 8642 chars)
+[progress 10:55] 7147/10200 attempts, 31/min, rough ETA 1.6 h | noreward:3600  reward:3547
+[reward] round  35 [exploit] mean reward  99.42 / 100  solve 96.0%  solved-at-least-once 99.0%  truncated 0  (237.3s, longest prompt 9473 chars)
+[noreward] round  36 [explore] mean reward  82.00 / 100  solve 30.0%  solved-at-least-once 100.0%  truncated 0  (271.4s, longest prompt 8936 chars)
+[reward] round  36 [explore] mean reward  94.05 / 100  solve 82.0%  solved-at-least-once 99.0%  truncated 0  (265.6s, longest prompt 9783 chars)
+[progress 11:05] 7411/10200 attempts, 31/min, rough ETA 1.5 h | noreward:3711  reward:3700
+[noreward] round  37 [exploit] mean reward  82.25 / 100  solve 39.0%  solved-at-least-once 100.0%  truncated 0  (270.3s, longest prompt 9030 chars)
+[reward] round  37 [exploit] mean reward  99.68 / 100  solve 97.0%  solved-at-least-once 99.0%  truncated 0  (220.4s, longest prompt 9892 chars)
+[progress 11:15] 7676/10200 attempts, 31/min, rough ETA 1.4 h | noreward:3876  reward:3800
+[noreward] round  38 [explore] mean reward  85.20 / 100  solve 39.0%  solved-at-least-once 100.0%  truncated 1  (348.1s, longest prompt 9324 chars)
+[reward] round  38 [explore] mean reward  96.21 / 100  solve 87.0%  solved-at-least-once 100.0%  truncated 0  (265.8s, longest prompt 10202 chars)
+[noreward] round  39 [exploit] mean reward  83.04 / 100  solve 39.0%  solved-at-least-once 100.0%  truncated 0  (256.0s, longest prompt 9418 chars)
+[progress 11:25] 7928/10200 attempts, 30/min, rough ETA 1.2 h | noreward:4000  reward:3928
+[reward] round  39 [exploit] mean reward  98.07 / 100  solve 95.0%  solved-at-least-once 100.0%  truncated 0  (220.3s, longest prompt 10312 chars)
+[noreward] round  40 [explore] mean reward  83.45 / 100  solve 37.0%  solved-at-least-once 100.0%  truncated 2  (292.4s, longest prompt 9728 chars)
+[progress 11:35] 8176/10200 attempts, 30/min, rough ETA 1.1 h | noreward:4100  reward:4076
+[reward] round  40 [explore] mean reward  95.88 / 100  solve 79.0%  solved-at-least-once 100.0%  truncated 0  (281.5s, longest prompt 10622 chars)
+[noreward] round  41 [exploit] mean reward  85.56 / 100  solve 40.0%  solved-at-least-once 100.0%  truncated 1  (305.1s, longest prompt 9822 chars)
+[reward] round  41 [exploit] mean reward  99.24 / 100  solve 94.0%  solved-at-least-once 100.0%  truncated 0  (259.9s, longest prompt 10732 chars)
+[progress 11:45] 8436/10200 attempts, 30/min, rough ETA 1.0 h | noreward:4236  reward:4200
+[noreward] round  42 [explore] mean reward  83.20 / 100  solve 29.0%  solved-at-least-once 100.0%  truncated 0  (309.2s, longest prompt 10116 chars)
+[reward] round  42 [explore] mean reward  93.67 / 100  solve 76.0%  solved-at-least-once 100.0%  truncated 0  (271.5s, longest prompt 11042 chars)
+[progress 11:55] 8676/10200 attempts, 30/min, rough ETA 0.9 h | noreward:4376  reward:4300
+[noreward] round  43 [exploit] mean reward  80.47 / 100  solve 32.0%  solved-at-least-once 100.0%  truncated 1  (274.7s, longest prompt 10210 chars)
+[reward] round  43 [exploit] mean reward  99.04 / 100  solve 95.0%  solved-at-least-once 100.0%  truncated 0  (280.7s, longest prompt 11152 chars)
+[noreward] round  44 [explore] mean reward  84.55 / 100  solve 36.0%  solved-at-least-once 100.0%  truncated 1  (313.9s, longest prompt 10504 chars)
+[progress 12:05] 8910/10200 attempts, 30/min, rough ETA 0.7 h | noreward:4500  reward:4410
+[reward] round  44 [explore] mean reward  94.57 / 100  solve 83.0%  solved-at-least-once 100.0%  truncated 1  (274.3s, longest prompt 11462 chars)
+[noreward] round  45 [exploit] mean reward  86.08 / 100  solve 45.0%  solved-at-least-once 100.0%  truncated 0  (274.8s, longest prompt 10598 chars)
+[progress 12:15] 9152/10200 attempts, 29/min, rough ETA 0.6 h | noreward:4600  reward:4552
+[reward] round  45 [exploit] mean reward  98.15 / 100  solve 92.0%  solved-at-least-once 100.0%  truncated 0  (271.0s, longest prompt 11572 chars)
+[noreward] round  46 [explore] mean reward  84.42 / 100  solve 33.0%  solved-at-least-once 100.0%  truncated 0  (297.3s, longest prompt 10892 chars)
+[progress 12:25] 9380/10200 attempts, 29/min, rough ETA 0.5 h | noreward:4700  reward:4680
+[reward] round  46 [explore] mean reward  90.38 / 100  solve 74.0%  solved-at-least-once 100.0%  truncated 1  (367.3s, longest prompt 11882 chars)
+[noreward] round  47 [exploit] mean reward  84.87 / 100  solve 39.0%  solved-at-least-once 100.0%  truncated 0  (319.3s, longest prompt 10986 chars)
+[reward] round  47 [exploit] mean reward  99.10 / 100  solve 96.0%  solved-at-least-once 100.0%  truncated 0  (280.5s, longest prompt 11992 chars)
+[progress 12:35] 9624/10200 attempts, 29/min, rough ETA 0.3 h | noreward:4824  reward:4800
+[noreward] round  48 [explore] mean reward  84.12 / 100  solve 36.0%  solved-at-least-once 100.0%  truncated 0  (305.9s, longest prompt 11280 chars)
+[reward] round  48 [explore] mean reward  94.13 / 100  solve 80.0%  solved-at-least-once 100.0%  truncated 0  (306.0s, longest prompt 12302 chars)
+[progress 12:45] 9849/10200 attempts, 29/min, rough ETA 0.2 h | noreward:4949  reward:4900
+[noreward] round  49 [exploit] mean reward  86.09 / 100  solve 46.0%  solved-at-least-once 100.0%  truncated 0  (291.6s, longest prompt 11374 chars)
+[reward] round  49 [exploit] mean reward  97.74 / 100  solve 91.0%  solved-at-least-once 100.0%  truncated 0  (267.8s, longest prompt 12412 chars)
+[progress 12:55] 10085/10200 attempts, 29/min, rough ETA 0.1 h | noreward:5085  reward:5000
+[noreward] round  50 [explore] mean reward  85.19 / 100  solve 45.0%  solved-at-least-once 100.0%  truncated 0  (324.3s, longest prompt 11668 chars)
+[reward] round  50 [explore] mean reward  95.73 / 100  solve 83.0%  solved-at-least-once 100.0%  truncated 0  (266.2s, longest prompt 12722 chars)
+total time 21337s
+[noreward] done. round 0 (no rewards in context yet) mean reward 73.29, last round 85.19. Results in /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_k20_noreward_api_qwen4-35b-a3b_20261216_070509
+[reward] done. round 0 (no rewards in context yet) mean reward 73.10, last round 95.73. Results in /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_k20_api_qwen4-35b-a3b_20261216_070509

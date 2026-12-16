@@ -1,0 +1,7 @@
+This is a 9x9 Sudoku. Fill every blank cell (shown as .) with a digit 1-9 so that every row, every column and every 3x3 box contains each digit 1-9 exactly once. Cells are named r<row>c<column>, e.g. r3c7 is row 3, column 7. The example below only shows the answer format.
+
+<attempt>
+**Response**: r1c2=?, r1c5=?, r2c1=?, ... (one entry for each cell to fill)
+</attempt>
+(Format example only: replace each ? with a digit 1-9 and list every cell to fill.)
+

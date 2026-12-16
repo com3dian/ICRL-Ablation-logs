@@ -1,0 +1,11 @@
+[k12] env=sudoku_k12 (Sudoku 9x9, 12 blank cells, unique solution), 25 puzzles, 1 rounds -> /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_calib/sudoku_k12_api_qwen4-35b-a3b_20261216_070154
+[k14] env=sudoku_k14 (Sudoku 9x9, 14 blank cells, unique solution), 25 puzzles, 1 rounds -> /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_calib/sudoku_k14_api_qwen4-35b-a3b_20261216_070154
+[k16] env=sudoku_k16 (Sudoku 9x9, 16 blank cells, unique solution), 25 puzzles, 1 rounds -> /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_calib/sudoku_k16_api_qwen4-35b-a3b_20261216_070154
+3 runs, 75 puzzle chains, concurrency 8
+[k12] round   0 [explore] mean reward  85.80 / 100  solve 36.0%  solved-at-least-once 36.0%  truncated 0  (31.9s, longest prompt 1696 chars)
+[k14] round   0 [explore] mean reward  85.32 / 100  solve 48.0%  solved-at-least-once 48.0%  truncated 0  (42.7s, longest prompt 1706 chars)
+[k16] round   0 [explore] mean reward  83.40 / 100  solve 40.0%  solved-at-least-once 40.0%  truncated 0  (46.4s, longest prompt 1716 chars)
+total time 96s
+[k12] done. round 0 (no rewards in context yet) mean reward 85.80, last round 85.80. Results in /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_calib/sudoku_k12_api_qwen4-35b-a3b_20261216_070154
+[k14] done. round 0 (no rewards in context yet) mean reward 85.32, last round 85.32. Results in /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_calib/sudoku_k14_api_qwen4-35b-a3b_20261216_070154
+[k16] done. round 0 (no rewards in context yet) mean reward 83.40, last round 83.40. Results in /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_calib/sudoku_k16_api_qwen4-35b-a3b_20261216_070154
