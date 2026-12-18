@@ -10,6 +10,9 @@ Examples:
     # pipeline check, no GPU / API needed
     python game24_hidden_icrl.py --env base7 --backend mock --rounds 3 --num_samples 5
 
+    # Cliproxy numeric rewards with a hidden-rule notice, from the repository root
+    sbatch jobs/game24_hidden_luna_normal.sbatch
+
     # local vLLM (raw-text prompt, like the original)
     python game24_hidden_icrl.py --env ops_swap --backend vllm --model Qwen/Qwen3-8B
 
@@ -22,14 +25,23 @@ import argparse
 import json
 import os
 import re
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
+from functools import partial
 from pathlib import Path
 
 import numpy as np
 
-from game24_envs import ENVS, HIDDEN_RULE_ENVS, _normal_plan, load_dataset, make_env
+if not __package__:
+    # Direct script invocation also needs access to the shared reward policy.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from ablation.reward_polarity import shown_reward
+from experiments.game24_custom.game24_envs import (
+    ENVS, HIDDEN_RULE_ENVS, _normal_plan, load_dataset, make_env,
+)
 
 HERE = Path(__file__).parent
 FEW_SHOT_FILE = HERE.parent / "game24" / "game24_3steps.txt"
@@ -51,8 +63,14 @@ def parse_args():
     p.add_argument("--num_samples", type=int, default=100)        # original: 100 puzzles
     p.add_argument("--max_attempts_in_context", type=int, default=None,
                    help="keep only the last K attempts in context (original: all)")
+    p.add_argument("--feedback", choices=("numeric", "fr"), default="numeric",
+                   help="render reward values as numbers or French words")
     p.add_argument("--no_reward", action="store_true", help="ablation: show attempts without rewards")
     p.add_argument("--zero_reward", action="store_true", help="ablation: show every total reward as 0")
+    p.add_argument("--reward-polarity", choices=("normal", "flipped", "random"), default="normal",
+                   help="transform valid rewards shown on prior attempts")
+    p.add_argument("--random-reward-seed", type=int, default=0,
+                   help="seed for reproducible random feedback (default: 0)")
     p.add_argument("--think", action="store_true", help="drop the /no_think suffix (original uses /no_think)")
     p.add_argument("--prompt_config", default=str(HERE / "configs" / "prompt_variants.json"),
                    help="JSON file defining prompt variants")
@@ -60,7 +78,7 @@ def parse_args():
                    help="variant name in --prompt_config: its prompt_prefix goes at the start of the prompt, "
                         "its extra_instruction after the explore/exploit instruction ('official' = original prompt)")
     # generation
-    p.add_argument("--backend", choices=["vllm", "api", "mock"], default="vllm")
+    p.add_argument("--backend", choices=["vllm", "api", "cliproxy", "mock"], default="vllm")
     p.add_argument("--model", default="Qwen/Qwen3-32B")
     p.add_argument("--temperature", type=float, default=0.6)      # original sampling params
     p.add_argument("--top_p", type=float, default=0.95)
@@ -80,10 +98,22 @@ def parse_args():
                    help="api/chat only: pass chat_template_kwargs enable_thinking=True. Start the server "
                         "with a reasoning parser (e.g. --reasoning-parser gemma4) so thinking is kept out "
                         "of the answer; raise --max_tokens too")
+    p.add_argument("--env_file", help="Cliproxy credentials file (defaults to the repository .env)")
+    p.add_argument("--reasoning-effort", choices=["none", "low", "medium", "high", "xhigh", "max"],
+                   help="Cliproxy reasoning effort (Luna defaults to none)")
     # output
     p.add_argument("--output_dir", default=str(HERE / "outputs"))
+    p.add_argument("--resume-date", help="Continue the unique matching run from YYYYMMDD in a new directory")
     p.add_argument("--tag", default="")
-    return p.parse_args()
+    args = p.parse_args()
+    if args.reasoning_effort is not None and args.backend != "cliproxy":
+        p.error("--reasoning-effort requires --backend cliproxy")
+    if args.reward_polarity != "normal" and (args.no_reward or args.zero_reward):
+        p.error(f"--reward-polarity {args.reward_polarity} cannot be combined with --no_reward or --zero_reward")
+    for name in ("rounds", "num_samples", "concurrency", "max_tokens"):
+        if getattr(args, name) < 1:
+            p.error(f"--{name} must be positive")
+    return args
 
 
 # ---------------------------------------------------------------------------
@@ -117,6 +147,31 @@ def make_generator(args, env):
             return [(o.outputs[0].text, "") for o in llm.generate(prompts, sp)]
         return gen
 
+    if args.backend == "cliproxy":
+        from ablation.client import SurfClient
+
+        client = SurfClient(provider="cliproxy", env_file=args.env_file)
+
+        def log_usage(report):
+            print(json.dumps({"event": "cliproxy_usage", **report}))
+
+        def complete(prompt):
+            text = client.generate(
+                args.model, prompt, temperature=args.temperature, top_p=args.top_p,
+                max_tokens=args.max_tokens, reasoning_effort=args.reasoning_effort,
+                on_response=log_usage if args.reasoning_effort else None,
+            )
+            return text, ""
+    else:
+        complete = make_api_completion(args)
+
+    def gen(prompts):
+        with ThreadPoolExecutor(max_workers=args.concurrency) as pool:
+            return list(pool.map(complete, prompts))
+    return gen
+
+
+def make_api_completion(args):
     from openai import OpenAI
     client = OpenAI(api_key=os.getenv(args.api_key_env), base_url=args.base_url)
 
@@ -142,10 +197,7 @@ def make_generator(args, env):
                 time.sleep(wait)
         return "", ""
 
-    def gen(prompts):
-        with ThreadPoolExecutor(max_workers=args.concurrency) as pool:
-            return list(pool.map(one, prompts))
-    return gen
+    return one
 
 
 # ---------------------------------------------------------------------------
@@ -167,7 +219,7 @@ def format_attempt(demo, args):
     else:
         s += ans + "\n"
     if not args.no_reward:
-        s += f"**Reward**: {0.0}\n" if args.zero_reward else f"**Reward**: {demo['return_str']}. \n"
+        s += f"**Reward**: {demo['return_str']}\n"
     s += "</attempt>"
     return s
 
@@ -198,11 +250,33 @@ def extract_answer(generated):
     return m[0] if m else ""
 
 
+def feedback_scores(result, polarity, *, random_seed, sample_id, round_idx):
+    if polarity == "normal":
+        return result["step_rewards"], result["total"]
+
+    rewards = [*result["step_rewards"], result["final_reward"]]
+    valid_count = result["valid_steps"]
+    if result["final_value"] is not None:
+        valid_count += 1
+    for i in range(valid_count):
+        rewards[i] = shown_reward(
+            "game24", int(rewards[i]), polarity, step=i + 1,
+            random_seed=random_seed, sample_id=sample_id, round_idx=round_idx,
+        )
+    return rewards[:-1], sum(rewards)
+
+
 # ---------------------------------------------------------------------------
 # Main loop
 # ---------------------------------------------------------------------------
 def main():
     args = parse_args()
+    if args.feedback == "numeric":
+        render_reward = "{:.2f}".format
+    else:
+        from ablation.feedback import spell_reward
+
+        render_reward = partial(spell_reward, language=args.feedback)
     env = make_env(args.env)
     if args.dataset is None:
         assert args.env != "normal", "--env normal needs --dataset (whose puzzles to play normally)"
@@ -215,39 +289,95 @@ def main():
     args.extra_instruction = variants[args.prompt_variant].get("extra_instruction", "")
     args.prompt_prefix = variants[args.prompt_variant].get("prompt_prefix", "")
     few_shot = FEW_SHOT_FILE.read_text()
+    if args.no_reward:
+        few_shot = "".join(
+            line for line in few_shot.splitlines(keepends=True)
+            if not line.lstrip().startswith("**Reward**:")
+        )
+    elif args.feedback != "numeric":
+        few_shot = re.sub(
+            r"(?m)^(\*\*Reward\*\*:[ \t]*)(-?\d+)(?=[ \t]*$)",
+            lambda match: match[1] + render_reward(int(match[2])),
+            few_shot,
+        )
     generate = make_generator(args, env)
 
     env_tag = args.env if args.dataset == args.env else f"{args.env}-on-{args.dataset}"
     if args.enable_thinking:
         env_tag += "_thinking"
+    if args.reasoning_effort:
+        env_tag += f"_effort-{args.reasoning_effort}"
+    if args.no_reward:
+        env_tag += "_no_reward"
     if args.prompt_variant != "official":
         env_tag += f"_prompt-{args.prompt_variant}"
-    run_name = f"{env_tag}_{args.backend}_{args.model.replace('/', '_')}_{datetime.now():%Y%m%d_%H%M%S}"
+    if args.reward_polarity != "normal":
+        env_tag += f"_{args.reward_polarity}"
+    if args.feedback != "numeric":
+        env_tag += f"_feedback-{args.feedback}"
+    prefix = f"{env_tag}_{args.backend}_{args.model.replace('/', '_')}"
+    history, summary = [], []
+    if args.resume_date:
+        datetime.strptime(args.resume_date, "%Y%m%d")
+        matches = list(Path(args.output_dir).glob(f"{prefix}_{args.resume_date}_*/config.json"))
+        if len(matches) != 1:
+            raise SystemExit(f"Expected one matching run for {prefix}, found {len(matches)}")
+        source = matches[0].parent
+        previous = json.loads(matches[0].read_text())
+        ignored = {"resume_date", "tag", "output_dir", "env_file", "concurrency", "rounds"}
+        for key, value in vars(args).items():
+            if key not in ignored and previous.get(key) != value:
+                raise SystemExit(f"Cannot resume {source}: changed {key}")
+        if (source / "outputs.json").exists() or (source / "summary.json").exists():
+            history = json.loads((source / "outputs.json").read_text())
+            summary = json.loads((source / "summary.json").read_text())
+            if ([s["question"] for s in history] != list(questions)
+                    or any(len(s["output"]) != len(summary) for s in history)):
+                raise SystemExit(f"Inconsistent checkpoint in {source}")
+        print(f"Restoring {len(summary)} completed rounds from {source}")
+        if len(summary) >= args.rounds:
+            print("Already complete")
+            return
+    run_name = f"{prefix}_{datetime.now():%Y%m%d_%H%M%S}"
     if args.tag:
         run_name += f"_{args.tag}"
     out_dir = Path(args.output_dir) / run_name
-    out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=False)
     with open(out_dir / "config.json", "w") as f:
         json.dump(vars(args), f, indent=2)
     print(f"env={args.env} ({env.description}), {len(questions)} puzzles, {args.rounds} rounds -> {out_dir}")
 
     samples = [{"question": q, "weak_demos": [], "output": []} for q in questions]
-    summary = []
+    # Replay saved generations locally to reconstruct the exact in-context examples.
+    completed = len(summary)
     for round_idx in range(args.rounds):
         prompts = [build_prompt(few_shot, s, round_idx, args) for s in samples]
         t0 = time.time()
-        generations = generate(prompts)
+        if round_idx < completed:
+            saved = [s["output"][round_idx] for s in history]
+            if any(o["round"] != round_idx or o["prompt"] != p for o, p in zip(saved, prompts)):
+                raise SystemExit(f"Checkpoint prompt mismatch at round {round_idx}")
+            generations = [(o["generated_text"], o["reasoning"]) for o in saved]
+        else:
+            generations = generate(prompts)
 
         totals, solved = [], []
-        for s, prompt, (gen, reasoning) in zip(samples, prompts, generations):
+        for sample_id, (s, prompt, (gen, reasoning)) in enumerate(zip(samples, prompts, generations)):
             answer = extract_answer(gen)
             res = env.evaluate(s["question"], answer)
-            step_strs = [f"{x:.2f}" for x in res["step_rewards"]]
+            shown_steps, shown_total = feedback_scores(
+                res, args.reward_polarity, random_seed=args.random_reward_seed,
+                sample_id=sample_id, round_idx=round_idx,
+            )
+            if args.zero_reward:
+                total_text = "0.0" if args.feedback == "numeric" else render_reward(0)
+            else:
+                total_text = f"{render_reward(shown_total)}. "
             s["weak_demos"].append({
                 "prompt": s["question"],
                 "answer": answer,
-                "step_reward_strs": step_strs,
-                "return_str": f"{res['total']:.2f}",
+                "step_reward_strs": [render_reward(reward) for reward in shown_steps],
+                "return_str": total_text,
             })
             s["output"].append({
                 "round": round_idx,
@@ -265,6 +395,10 @@ def main():
             totals.append(res["total"])
             solved.append(res["solved"])
 
+        if round_idx < completed:
+            if any(s["output"][-1] != o for s, o in zip(samples, saved)):
+                raise SystemExit(f"Checkpoint scoring mismatch at round {round_idx}")
+            continue
         stats = {
             "round": round_idx,
             "mode": "exploit" if round_idx % 2 == 1 else "explore",

@@ -213,6 +213,42 @@ python baselines/game24_rejection.py
 python baselines/game24_cot.py
 ```
 
+### Hidden-rule Game of 24
+
+Run the base-7 puzzles with numeric feedback using GPT-6 Luna on Cliproxy. The prompt tells the model that the game follows a hidden rule and uses the worked examples to show the answer format. From the repository root, submit the job with the ablation Conda environment and `CLIPROXY_API_KEY` configured.
+
+```bash
+sbatch jobs/game24_hidden_luna_normal.sbatch
+```
+
+To run the same experiment with reward values spelled out in French, pass `--feedback fr`. This applies to the worked examples and to the step and total rewards shown for earlier attempts. The scorer still records numeric results, and output directories include `_feedback-fr`.
+
+```bash
+sbatch --job-name=game24-hidden-luna-fr --output=slurm-%x-%j.out \
+  jobs/game24_hidden_luna_normal.sbatch --feedback fr
+```
+
+The job defaults to 100 puzzles and 51 rounds. Set `PROMPT_VARIANT=official` to use the original prompt. Pass `--no_reward` after the job script to withhold reward feedback. Set `SAMPLES=1 ROUNDS=2` for a smoke test that includes one round with prior-attempt feedback. Use `ENV_PREFIX` and `ENV_FILE` to point to an existing Conda environment and private credentials file. Results are saved under `experiments/game24_custom/outputs/`.
+
+For high reasoning effort, submit the five reward conditions as a Slurm array. Tasks 0–4 use normal numeric feedback, no rewards, flipped rewards, random rewards (seed 0), and French feedback, respectively. The array runs one task at a time with three concurrent requests per task by default.
+
+```bash
+sbatch jobs/game24_hidden_luna_high.sbatch
+```
+
+If the numeric baseline is already running, use `sbatch --array=1-4%1 jobs/game24_hidden_luna_high.sbatch` to submit the other four. Each task logs token usage in `slurm-game24-hidden-luna-high-<array-id>_<task-id>.out`.
+
+To disclose the base-7 rule for the same five conditions, select `explicit_base7` in [the prompt configuration](experiments/game24_custom/configs/prompt_variants.json). Only the opening paragraph changes. The five decimal examples still illustrate the answer format. From this worktree, use the existing environment and credentials in the sibling checkout.
+
+```bash
+REPO_DIR="$PWD" \
+ENV_PREFIX="$PWD/../ICRL-Ablation-/.conda/ablation" \
+ENV_FILE="$PWD/../ICRL-Ablation-/.env" \
+PROMPT_VARIANT=explicit_base7 \
+sbatch --job-name=game24-explicit-base7-luna-high jobs/game24_hidden_luna_high.sbatch
+```
+
+Slurm writes `slurm-game24-explicit-base7-luna-high-<array-id>_<task-id>.out`. Result directory names include `_prompt-explicit_base7` under `experiments/game24_custom/outputs/`.
 
 ## Creative Writing
 

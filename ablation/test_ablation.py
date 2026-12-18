@@ -6,10 +6,10 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 import httpx
-from openai import APIStatusError
+from openai import APIStatusError, OpenAI
 
 from . import dashboard, events
 from . import run as ablation_run
@@ -109,6 +109,52 @@ class FeedbackTests(unittest.TestCase):
         self.assertEqual(requests[0]["max_completion_tokens"], 64)
         self.assertEqual(requests[0]["reasoning_effort"], "none")
         self.assertNotIn("max_tokens", requests[0])
+
+    def test_cloudflare_retries(self):
+        cases = [
+            # HTTP status, server delay, recovers on retry, expected sleeps
+            (520, 60, True, [60]),
+            (522, 120, True, [120]),
+            (520, 90, True, [90]),
+            (520, None, False, [60, 120, 240]),
+            (401, None, False, []),
+        ]
+        for status, hint, recovers, waits in cases:
+            with self.subTest(status=status, waits=waits):
+                requests = []
+                reports = []
+
+                def respond(request):
+                    requests.append(json.loads(request.content))
+                    if recovers and len(requests) == 2:
+                        return httpx.Response(200, json={"choices": [{
+                            "message": {"role": "assistant", "content": "READY"},
+                            "finish_reason": "stop", "index": 0,
+                        }]})
+                    return httpx.Response(status, json={"retry_after": hint})
+
+                client = SurfClient.__new__(SurfClient)
+                client.provider = "cliproxy"
+                with httpx.Client(transport=httpx.MockTransport(respond)) as http, \
+                        patch("ablation.client.time.sleep") as sleep:
+                    client.client = OpenAI(api_key="test", base_url="https://example.test/v1",
+                                           http_client=http, max_retries=0)
+
+                    def generate():
+                        return client.generate(MODELS["gpt6luna"], "Reply READY", temperature=0.6,
+                                               max_tokens=1000, reasoning_effort="high",
+                                               on_response=reports.append)
+
+                    if recovers:
+                        self.assertEqual(generate(), "READY")
+                        self.assertEqual(len(reports), 1)
+                    else:
+                        with self.assertRaises(APIStatusError) as caught:
+                            generate()
+                        self.assertEqual(caught.exception.status_code, status)
+                        self.assertEqual(reports, [])
+                self.assertEqual(sleep.call_args_list, [call(wait) for wait in waits])
+                self.assertEqual(requests, [requests[0]] * (len(waits) + 1))
 
     def test_request_timeout_is_retried(self):
         requests = []

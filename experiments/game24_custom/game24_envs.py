@@ -172,6 +172,7 @@ class HiddenRuleGame24Env:
 
         Returns:
             step_rewards: list of NUM_STEPS floats (missing steps padded with 0)
+            valid_steps: number of consecutive executable steps
             final_reward, total, solved
             final_value: TRUE final value (str) or None
             debug_log:   per-step explanation with TRUE values.
@@ -189,6 +190,7 @@ class HiddenRuleGame24Env:
         steps = _STEP_RE.findall(text)[:NUM_STEPS]
 
         step_rewards, debug_log = [], []
+        valid_steps = 0
         valid = True
         for a_s, sym, b_s, c_s in steps:
             desc = f"{a_s} {sym} {b_s} = {c_s}"
@@ -210,6 +212,7 @@ class HiddenRuleGame24Env:
                 debug_log.append(f"{desc}: undefined (true {fmt(a)} {sym} {fmt(b)})")
                 continue
             pool = trial + [[Fraction(c_s), true_r]]
+            valid_steps += 1
             true_left = [p[1] for p in pool]
             reachable = self.solve_values(true_left) is not None
             step_rewards.append(STEP_REWARD_SOLVABLE if reachable else STEP_REWARD_DEAD_END)
@@ -228,6 +231,7 @@ class HiddenRuleGame24Env:
         final_reward = FINAL_REWARD_CORRECT if solved else FINAL_REWARD_WRONG
         return {
             "step_rewards": step_rewards,
+            "valid_steps": valid_steps,
             "final_reward": final_reward,
             "total": sum(step_rewards) + final_reward,
             "solved": solved,

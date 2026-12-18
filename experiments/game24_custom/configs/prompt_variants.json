@@ -4,6 +4,12 @@
     "prompt_prefix": "",
     "extra_instruction": ""
   },
+  "hidden_rule_notice": {
+    "prompt_prefix": "This version of Game of 24 follows a hidden rule that differs from the standard game. The worked examples below show the answer format."
+  },
+  "explicit_base7": {
+    "prompt_prefix": "In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7. The five worked examples below use base 10 and show only the answer format."
+  },
   "trust": {
     "extra_instruction": "You can trust the reward."
   },
