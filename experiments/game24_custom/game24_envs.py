@@ -74,6 +74,8 @@ DATA_DIR = Path(__file__).parent / "data"
 
 _SYMBOL_ALIASES = {"×": "*", "÷": "/", "−": "-", "–": "-"}
 _NUM = r"-?\d+(?:\.\d+)?(?:/\d+)?"
+_BASE7_SUFFIX = re.compile(r"(?<=\d)(?:₇|_7|_\{7\})(?![\d₀-₉])")
+_GROUPED_NUMBER = re.compile(rf"\(\s*({_NUM})\s*\)")
 _STEP_RE = re.compile(rf"({_NUM})\s*([-+*/])\s*({_NUM})\s*=\s*({_NUM})")
 
 
@@ -185,6 +187,11 @@ class HiddenRuleGame24Env:
         text = text.split("**Answer**", 1)[0]
         for k, v in _SYMBOL_ALIASES.items():
             text = text.replace(k, v)
+        # Normalize notation only. Labels still refer to the true values in the pool.
+        if self.base == 7:
+            text = _BASE7_SUFFIX.sub("", text)
+        # Keep compound expressions intact and separate adjacent numeric tokens.
+        text = _GROUPED_NUMBER.sub(r" \1 ", text)
 
         pool = [[lab, tru] for lab, tru in zip(self.labels(question), self.true_values(question))]
         steps = _STEP_RE.findall(text)[:NUM_STEPS]
