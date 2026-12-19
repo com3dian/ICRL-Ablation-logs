@@ -1,0 +1,3 @@
+[noreward] env=sudoku_k16 (Sudoku 9x9, 16 blank cells, unique solution), 100 puzzles, 51 rounds -> /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_k16_noreward_api_qwen4-35b-a3b_20261216_070352
+[reward] env=sudoku_k16 (Sudoku 9x9, 16 blank cells, unique solution), 100 puzzles, 51 rounds -> /home/jayc/jayc/2026/2026-rl-ICL/ICRL-Ablation-logs/experiments/game24_custom/outputs/sudoku_k16_api_qwen4-35b-a3b_20261216_070352
+2 runs, 200 puzzle chains, concurrency 8

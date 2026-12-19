@@ -4,7 +4,7 @@ Can an LLM discover changed rules of a familiar task **from reward alone**, thro
 
 The model gets the **original** Game of 24 ICRL prompt: the same few-shot file (`../game24/game24_3steps.txt`), the same explore/exploit instructions and the same `<attempt>` format as `../game24/game24_icrl.py`. It is never told that anything has changed. The environment secretly applies different rules and returns only the reward.
 
-This directory is self-contained. It does not modify or import any other code in the repository; it only reads the few-shot file from `../game24/`.
+This directory does not modify any other code in the repository. It reads the few-shot file from `../game24/`. The runner `game24_hidden_icrl.py` is also used by the Sudoku task (`--env sudoku_k<k>`), whose code, data and results live in `../sudoku/` (see `../sudoku/README.md`); the runner imports `sudoku.py` from there.
 
 ## Environments
 

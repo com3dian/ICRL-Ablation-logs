@@ -1,0 +1,11 @@
+[
+  {
+    "round": 0,
+    "mode": "explore",
+    "mean_reward": 85.32,
+    "solve_rate": 0.48,
+    "prompt_chars_max": 1706,
+    "seconds": 42.7,
+    "truncated": 0
+  }
+]

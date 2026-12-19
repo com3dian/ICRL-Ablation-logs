@@ -1,0 +1,13 @@
+This is GameBox-24. Its four algorithms are unknown operations. The example below only shows the answer format.
+
+<attempt>
+**Task**: Use the 4 input numbers and the four GameBox-24 algorithms (alg1, alg2, alg3, alg4) to obtain 24. Each algorithm takes two numbers and returns one new number; what each algorithm does is unknown. Each step, you are only allowed to choose one algorithm and two of the remaining numbers (input numbers or earlier results r1, r2) to obtain a new number.
+**Prompt**: Input: 4 4 6 8
+**Response**:
+Step 1: r1 = alg*(4, 8) (left: 4 6 r1)
+Step 2: r2 = alg*(6, 4) (left: r1 r2)
+Step 3: r3 = alg*(r2, r1) (left: r3)
+**Answer**: r3
+</attempt>
+(Format example only: alg* stands for one of alg1, alg2, alg3, alg4. In your answer, replace each * with a specific number.)
+
