@@ -1,0 +1,9 @@
+Local prerequisites and dowhen empty-reward intervention ready; credentials were not printed.
+Job 45002484 on node303; repository: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload
+Command: python -u -m ablation.run --resume ablation/outputs/sciworld/gpt6luna/numeric/empty/20261220T115548Z-79c65ab0 --sciworld-resume-mode auto
+Monkey Patched ScienceWorldEnv.step
+ScienceWorld resume: restoring 1044 completed attempts and 34 completed rounds
+ScienceWorld BadRequestError: backing up to step 1 in round 34, task 3 (1/5)
+ScienceWorld BadRequestError: backing up to step 3 in round 35, task 10 (1/5)
+ScienceWorld replay differs: restarting unfinished round 35, task 10; completed attempts are retained
+Resumed and finished: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/ablation/outputs/sciworld/gpt6luna/numeric/empty/20261220T115548Z-79c65ab0 (plot: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/ablation/outputs/sciworld/gpt6luna/numeric/empty/20261220T115548Z-79c65ab0/reward.png)

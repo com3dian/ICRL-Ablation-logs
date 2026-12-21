@@ -1,0 +1,14 @@
+Local prerequisites and flipped-reward feedback ready; credentials were not printed.
+Job 45002609 on node303; repository: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload
+Command: python -u -m ablation.run --resume ablation/outputs/sciworld/gpt6luna/numeric/flipped/20261220T184854Z-7723925f --sciworld-resume-mode auto
+Monkey Patched ScienceWorldEnv.step
+ScienceWorld resume: restoring 6 completed attempts and 0 completed rounds
+ScienceWorld BadRequestError: backing up to step 1 in round 9, task 24 (1/5)
+ScienceWorld BadRequestError: backing up to step 1 in round 10, task 3 (1/5)
+ScienceWorld BadRequestError: backing up to step 1 in round 16, task 8 (1/5)
+ScienceWorld BadRequestError: backing up to step 1 in round 16, task 8 (2/5)
+ScienceWorld BadRequestError: backing up to step 1 in round 19, task 26 (1/5)
+ScienceWorld BadRequestError: backing up to step 1 in round 26, task 14 (1/5)
+ScienceWorld BadRequestError: backing up to step 1 in round 29, task 24 (1/5)
+ScienceWorld BadRequestError: backing up to step 1 in round 30, task 14 (1/5)
+Resumed and finished: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/ablation/outputs/sciworld/gpt6luna/numeric/flipped/20261220T184854Z-7723925f (plot: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/ablation/outputs/sciworld/gpt6luna/numeric/flipped/20261220T184854Z-7723925f/reward.png)

@@ -1,0 +1,8 @@
+HogwartsWorld | GPT-6 Luna | effort none | reward normal
+Local prerequisites ready; credentials were not printed.
+Job 45000844 on node224; repository: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload
+Command: python -u -m ablation.run --task sciworld --provider cliproxy --model gpt6luna --feedback numeric --reward-polarity normal --samples 29 --rounds 40 --bootstrap-attempts 2 --max-env-steps 15 --max-tokens 1000
+Starting sciworld / gpt6luna / numeric / normal: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/ablation/outputs/sciworld/gpt6luna/numeric/20261219T202947Z-5fdffe6d
+Monkey Patched ScienceWorldEnv.step
+ScienceWorld API 400: backing up to step 1 in round 9, task 23 (1/5)
+Finished: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/ablation/outputs/sciworld/gpt6luna/numeric/20261219T202947Z-5fdffe6d (plot: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/ablation/outputs/sciworld/gpt6luna/numeric/20261219T202947Z-5fdffe6d/reward.png)

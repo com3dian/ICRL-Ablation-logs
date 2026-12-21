@@ -1,0 +1,28 @@
+HogwartsWorld | GPT-6 Luna | effort none | reward french
+Local prerequisites ready; credentials were not printed.
+Job 45001388 on node237; repository: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload
+Command: python -u -m ablation.run --task sciworld --provider cliproxy --model gpt6luna --feedback fr --reward-polarity normal --samples 29 --rounds 40 --bootstrap-attempts 2 --max-env-steps 15 --max-tokens 1000
+Starting sciworld / gpt6luna / fr / normal: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/ablation/outputs/sciworld/gpt6luna/fr/20261220T032944Z-2ec002d9
+Monkey Patched ScienceWorldEnv.step
+ScienceWorld API 400: backing up to step 1 in round 3, task 25 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 6, task 0 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 7, task 27 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 9, task 25 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 9, task 25 (2/5)
+ScienceWorld API 400: backing up to step 1 in round 9, task 25 (3/5)
+ScienceWorld API 400: backing up to step 1 in round 9, task 25 (4/5)
+ScienceWorld API 400: backing up to step 1 in round 9, task 27 (1/5)
+ScienceWorld API 400: backing up to step 2 in round 15, task 1 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 17, task 25 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 17, task 25 (2/5)
+ScienceWorld API 400: backing up to step 1 in round 17, task 27 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 17, task 27 (2/5)
+ScienceWorld API 400: backing up to step 1 in round 17, task 27 (3/5)
+ScienceWorld API 400: backing up to step 1 in round 17, task 27 (4/5)
+ScienceWorld API 400: backing up to step 1 in round 19, task 21 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 21, task 21 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 22, task 12 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 25, task 25 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 25, task 27 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 27, task 24 (1/5)
+Finished: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/ablation/outputs/sciworld/gpt6luna/fr/20261220T032944Z-2ec002d9 (plot: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/ablation/outputs/sciworld/gpt6luna/fr/20261220T032944Z-2ec002d9/reward.png)

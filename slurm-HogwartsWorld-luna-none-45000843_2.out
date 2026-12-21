@@ -1,0 +1,18 @@
+HogwartsWorld | GPT-6 Luna | effort none | reward empty
+Local prerequisites and dowhen empty-reward intervention ready; credentials were not printed.
+Job 45001619 on node227; repository: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload
+Command: python -u -m ablation.run --task sciworld --provider cliproxy --model gpt6luna --feedback numeric --reward-polarity empty --samples 29 --rounds 40 --bootstrap-attempts 2 --max-env-steps 15 --max-tokens 1000
+Starting sciworld / gpt6luna / numeric / empty: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/ablation/outputs/sciworld/gpt6luna/numeric/empty/20261220T115548Z-79c65ab0
+Monkey Patched ScienceWorldEnv.step
+ScienceWorld API 400: backing up to step 1 in round 2, task 27 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 3, task 24 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 14, task 0 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 14, task 0 (2/5)
+ScienceWorld API 400: backing up to step 1 in round 14, task 3 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 14, task 3 (2/5)
+ScienceWorld API 400: backing up to step 1 in round 15, task 24 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 15, task 24 (2/5)
+ScienceWorld API 400: backing up to step 1 in round 16, task 27 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 28, task 24 (1/5)
+ScienceWorld API 400: backing up to step 1 in round 31, task 27 (1/5)
+Run failed; partial events are in /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/ablation/outputs/sciworld/gpt6luna/numeric/empty/20261220T115548Z-79c65ab0
