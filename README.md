@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.jpg" width="750" alt="Sunlit clouds over a valley and lakes">
+  <img src="assets/banner.jpg" width="375" alt="Sunlit clouds over a valley and lakes">
 </p>
 
 # Reward Is Enough: LLMs Are In-Context Reinforcement Learners
