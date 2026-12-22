@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.jpg" width="750" alt="Sunlit clouds over a valley and lakes">
+</p>
+
 # Reward Is Enough: LLMs Are In-Context Reinforcement Learners
 
 [![arXiv](https://img.shields.io/badge/arXiv-2506.06303-b31b1b.svg)](https://arxiv.org/abs/2506.06303)
