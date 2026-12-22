@@ -1,0 +1,88 @@
+env,id,round,question,answer,solved,total,predicted_solve,predicted_reward,error
+explicit,61,49,1 2 4 4,**Response** Step1: 4 × 4 = 22₇ (left: 1 2 22₇) Step2: 22₇ + 2 = 24₇ (left: 1 24₇) Step3: 24₇ × 1 = 24₇ (left: 24₇) **Answer**: (4 × 4 + 2) × 1 = 24₇,True,19.0,1,19,0.0
+normal,15,3,3 4 6 11,<answer>**Response** Step 1: 11 - 3 = 8 (left: 4 6 8) Step 2: 8 - 4 = 4 (left: 4 6) Step 3: 6 * 4 = 24 (left: 24) **Answer**: 6 * (11 - 3 - 4) = 24</answer>,True,16,1,13,3
+swap,83,49,2 5 10 10,**Response** Step1: 10 + 2 = 12 (left: 5 10 12) Step2: 10 + 5 = 15 (left: 12 15) Step3: 12 + 15 = 24 (left: 24) **Answer**: (10 + 2) + (10 + 5) = 24,False,0.0,0,0,0.0
+swap,88,29,1 2 3 15,**Response** Step1: 15 + 3 = 12 (left: 1 2 12) Step2: 12 / 2 = 24 (left: 1 24) Step3: 24 * 1 = 24 (left: 24) **Answer**: ((15 + 3) / 2) * 1 = 24,True,19.0,1,19,0.0
+normal,21,7,5 6 7 13,<answer>**Response** Step 1: 5 * 6 = 30 (left: 7 13 30) Step 2: 13 - 7 = 6 (left: 6 30) Step 3: 30 - 6 = 24 (left: 24) **Answer**: (5 * 6) - (13 - 7) = 24</answer>,True,17,1,16,1
+hidden,37,5,3 14 16 16,**Response** Step1: 16 - 14 = 2 (left: 2 3 16) Step2: 3 + 2 = 5 (left: 5 16) Step3: 16 + 5 = 21 (left: 21) **Answer**: 16 + (3 + (16 - 14)) = 21,True,19.0,0,3,16.0
+explicit,96,33,2 6 6 14,**Response** Step1: 6 + 6 = 15 (left: 2 14 15) Step2: 15 - 2 = 13 (left: 13 14) Step3: 14 + 13 = 30 (left: 30) **Answer**: (6 + 6 - 2) + 14 = 30,False,0.0,0,0,0.0
+swap,68,1,2 10 11 11,**Response** Step1: 11 + 2 = 6 (left: 10 11 6) Step2: 11 + 6 = 5 (left: 10 5) Step3: 10 + 5 = 12 (left: 12) **Answer**: 10 + (11 + (11 + 2)) = 12,False,0.0,0,0,0.0
+hidden,24,7,2 3 3 14,**Response** Step1: 14 - 2 = 12 (left: 3 3 12) Step2: 3 * 3 = 9 (left: 9 12) Step3: 12 + 9 = 21 (left: 21) **Answer**: (14 - 2) + (3 * 3) = 21,True,19.0,0,0,19.0
+normal,72,9,1 5 12 12,<answer>**Response** Step 1: 1 + 5 = 6 (left: 6 12 12) Step 2: 12 × 12 = 144 (left: 6 144) Step 3: 144 ÷ 6 = 24 (left: 24) **Answer**: (12 × 12) ÷ (1 + 5) = 24</answer>,False,16,1,19,3
+hidden,46,1,4 6 6 6,**Response** Step1: 6 / 6 = 1 (left: 1 4 6) Step2: 4 - 1 = 3 (left: 3 6) Step3: 6 * 3 = 18 (left: 18) **Answer**: 6 * (4 - 6 / 6) = 18,True,19.0,0,6,13.0
+explicit,68,1,3 3 5 6,**Response** Step 1: 6 / 3 = 2 (left: 2 3 5) Step 2: 5 - 3 = 2 (left: 2 2) Step 3: 2 * 2 = 4 (left: 4) **Answer**: (6 / 3) * (5 - 3) = 4,False,0.0,0,0,0.0
+normal,11,27,1 2 8 13,<answer>**Response** Step 1: 1 + 2 = 3 (left: 3 8 13) Step 2: 8 + 13 = 21 (left: 3 21) Step 3: 3 + 21 = 24 (left: 24) **Answer**: (1 + 2) + (8 + 13) = 24</answer>,True,16,1,19,3
+swap,45,3,3 5 6 10,**Response** Step1: 6 + 3 = 3 (left: 3 5 10) Step2: 10 + 5 = 5 (left: 3 5) Step3: 3 / 5 = 15 (left: 15) **Answer**: (6 + 3) / (10 + 5) = 15,False,0.0,0,3,3.0
+explicit,85,41,3 5 6 6,**Response** Step1: 6 / 3 = 2 (left: 2 5 6) Step2: 5 - 2 = 3 (left: 3 6) Step3: 6 * 3 = 24 (left: 24) **Answer**: 6 * (5 - 6 / 3) = 24,True,19.0,1,19,0.0
+explicit,23,9,3 5 13 16,**Response** Step1: 16 + 5 = 30 (left: 3 13 30) Step2: 30 - 13 = 14 (left: 3 14) Step3: 14 + 3 = 20 (left: 20) **Answer**: (16 + 5 - 13) + 3 = 20,False,0.0,0,0,0.0
+explicit,83,49,1 2 5 13,**Response** Step1: 1 + 2 = 3 (left: 3 5 13) Step2: 3 + 5 = 11 (left: 11 13) Step3: 11 + 13 = 33 (left: 33) **Answer**: 13 + (5 + (1 + 2)) = 33,True,19.0,0,6,13.0
+normal,10,27,4 5 7 9,<answer>**Response** Step 1: 9 × 4 = 36 (left: 5 7 36) Step 2: 36 − 7 = 29 (left: 5 29) Step 3: 29 − 5 = 24 (left: 24) **Answer**: (9 × 4) − 7 − 5 = 24</answer>,False,13,1,16,3
+explicit,78,45,1 10 15 15,**Response** Step1: 15₇ + 15₇ = 33₇ (left: 1₇ 10₇ 33₇) Step2: 33₇ − 10₇ = 23₇ (left: 1₇ 23₇) Step3: 23₇ + 1₇ = 24₇ (left: 24₇) **Answer**: (15₇ + 15₇ − 10₇) + 1₇ = 24₇,True,19.0,1,19,0.0
+swap,85,41,2 3 11 12,**Response** Step1: 2 * 3 = 1 (left: 1 11 12) Step2: 11 - 12 = 23 (left: 1 23) Step3: 23 - 1 = 24 (left: 24) **Answer**: (11 - 12) - (2 * 3) = 24,False,0.0,0,0,0.0
+normal,76,43,3 3 9 12,<answer>**Response** Step 1: 12 / 3 = 4 (left: 3 9 4) Step 2: 9 - 3 = 6 (left: 4 6) Step 3: 4 * 6 = 24 (left: 24) **Answer**: (12 / 3) * (9 - 3) = 24</answer>,True,16,1,19,3
+swap,69,1,5 11 13 14,**Response** Step1: 13 + 11 = 2 (left: 5 14 2) Step2: 5 - 2 = 10 (left: 10 14) Step3: 10 - 14 = 24 (left: 24) **Answer**: (5 - (13 + 11)) - 14 = 24,True,19.0,1,19,0.0
+swap,96,33,1 2 3 5,**Response** Step1: 2 + 1 = 3 (left: 3 3 5) Step2: 5 / 3 = 21 (left: 3 21) Step3: 21 + 3 = 24 (left: 24) **Answer**: (5 / (2 + 1)) + 3 = 24,False,0.0,0,0,0.0
+hidden,77,49,1 3 6 6,**Response** Step1: 6 - 3 = 3 (left: 1 3 6) Step2: 3 + 1 = 4 (left: 4 6) Step3: 4 * 6 = 24 (left: 24) **Answer**: (6 - 3 + 1) * 6 = 24,False,3.0,1,19,16.0
+hidden,29,11,3 13 15 16,**Response** Step1: 16 - 13 = 3 (left: 3 3 15) Step2: 15 + 3 = 18 (left: 3 18) Step3: 3 + 18 = 21 (left: 21) **Answer**: 3 + (15 + (16 - 13)) = 21,True,19.0,0,3,16.0
+hidden,96,33,2 6 6 14,**Response** Step1: 6 * 6 = 36 (left: 2 14 36) Step2: 36 - 14 = 22 (left: 2 22) Step3: 22 + 2 = 24 (left: 24) **Answer**: (6 * 6 - 14) + 2 = 24,False,0.0,1,19,19.0
+hidden,14,7,6 6 10 12,**Response** Step1: 12 - 10 = 2 (left: 2 6 6) Step2: 6 - 2 = 4 (left: 4 6) Step3: 4 * 6 = 24 (left: 24) **Answer**: 6 * (6 - (12 - 10)) = 24,False,3.0,1,19,16.0
+normal,48,47,1 2 3 13,<answer>**Response** Step 1: 13 × 2 = 26 (left: 1 3 26) Step 2: 3 − 1 = 2 (left: 2 26) Step 3: 26 − 2 = 24 (left: 24) **Answer**: 13 × 2 − (3 − 1) = 24</answer>,False,19,1,19,0
+swap,93,15,1 11 11 13,**Response** Step1: 13 + 11 = 2 (left: 1 11 2) Step2: 11 - 1 = 12 (left: 2 12) Step3: 2 / 12 = 24 (left: 24) **Answer**: (13 + 11) / (11 - 1) = 24,True,19.0,1,19,0.0
+explicit,77,49,1 3 6 6,**Response** Step1: 6 + 6 = 15₇ (left: 1 3 15₇) Step2: 15₇ × 3 = 66₇ (left: 1 66₇) Step3: 66₇ + 1 = 100₇ (left: 100₇) **Answer**: (6 + 6) × 3 + 1 = 100₇,False,0.0,0,3,3.0
+hidden,21,49,6 11 12 12,**Response** Step1: 12 - 11 = 1 (left: 1 6 12) Step2: 6 - 1 = 5 (left: 5 12) Step3: 12 * 5 = 60 (left: 60) **Answer**: 12 * (6 - (12 - 11)) = 60,False,0.0,1,19,19.0
+swap,72,25,3 6 12 12,**Response** Step1: 12 + 12 = 3 (left: 3 3 6) Step2: 6 / 3 = 24 (left: 3 24) Step3: 24 - 3 = 24 (left: 24) **Answer**: (6 / 3) - (12 + 12) = 24,False,0.0,0,3,3.0
+hidden,45,3,1 2 3 5,**Response** Step1: 5 - 2 = 3 (left: 1 3 3) Step2: 3 + 1 = 4 (left: 3 4) Step3: 3 * 4 = 12 (left: 12) **Answer**: (5 - 2) * (3 + 1) = 12,False,0.0,0,0,0.0
+swap,86,25,2 11 12 15,**Response** Step1: 15 + 2 = 13 (left: 11 12 13) Step2: 13 + 11 = 2 (left: 12 2) Step3: 12 / 2 = 24 (left: 24) **Answer**: 12 / ((15 + 2) + 11) = 24,True,19.0,1,19,0.0
+normal,88,21,5 5 8 13,<answer>**Response** Step 1: 13 - 5 = 8 (left: 5 8 8) Step 2: 8 - 5 = 3 (left: 3 8) Step 3: 8 * 3 = 24 (left: 24) **Answer**: (13 - 5) * (8 - 5) = 24</answer>,True,13,1,19,6
+explicit,91,33,5 11 11 15,**Response** Step1: 11₇ ÷ 11₇ = 1₇ (left: 5₇ 15₇ 1₇) Step2: 5₇ + 1₇ = 6₇ (left: 15₇ 6₇) Step3: 15₇ + 6₇ = 24₇ (left: 24₇) **Answer**: 15₇ + (5₇ + (11₇ ÷ 11₇)) = 24₇,True,19.0,1,19,0.0
+normal,74,1,7 7 8 11,"<answer>**Response** I couldn’t find a valid solution using all four numbers exactly once. The previous attempt uses an extra 7 and equals 21, not 24. **Answer**: No solution</answer>",False,0,0,0,0
+swap,5,27,10 13 13 13,**Response** Step1: 13 * 13 = 1 (left: 10 13 1) Step2: 1 + 13 = 14 (left: 10 14) Step3: 14 + 10 = 24 (left: 24) **Answer**: ((13 * 13) + 13) + 10 = 24,False,3.0,0,3,0.0
+swap,42,33,6 10 12 16,**Response** Step1: 16 + 10 = 6 (left: 6 12 6) Step2: 12 + 6 = 3 (left: 6 3) Step3: 6 / 3 = 24 (left: 24) **Answer**: (16 + 10) / (12 + 6) = 24,True,19.0,1,19,0.0
+explicit,45,3,1 2 3 5,**Response** Step 1: 5 - 3 = 2 (left: 1 2 2) Step 2: 2 + 2 = 4 (left: 1 4) Step 3: 1 * 4 = 4 (left: 4) **Answer**: 1 * (2 + (5 - 3)) = 4,False,0.0,0,0,0.0
+hidden,6,9,2 2 3 3,**Response** Step1: 3 + 3 = 6 (left: 2 2 6) Step2: 6 * 2 = 12 (left: 2 12) Step3: 12 * 2 = 24 (left: 24) **Answer**: (3 + 3) * 2 * 2 = 24,False,0.0,1,19,19.0
+swap,77,49,3 3 3 3,**Response** Step1: 3 / 3 = 12 (left: 3 3 12) Step2: 12 + 3 = 6 (left: 3 6) Step3: 6 / 3 = 24 (left: 24) **Answer**: ((3 / 3) + 3) / 3 = 24,True,19.0,1,19,0.0
+explicit,67,11,5 13 14 15,**Response** Step1: 15 + 5 = 23 (left: 13 14 23) Step2: 14 - 13 = 1 (left: 1 23) Step3: 23 + 1 = 24 (left: 24) **Answer**: (15 + 5) + (14 - 13) = 24,True,19.0,1,19,0.0
+swap,14,7,4 6 10 12,**Response** Step1: 6 + 4 = 2 (left: 2 10 12) Step2: 12 + 10 = 2 (left: 2 2) Step3: 2 / 2 = 1 (left: 1) **Answer**: (12 + 10) / (6 + 4) = 1,False,3.0,0,3,0.0
+swap,21,49,3 3 3 4,**Response** Step1: 3 + 4 = 6 (left: 3 3 6) Step2: 3 + 3 = 6 (left: 6 6) Step3: 6 / 6 = 24 (left: 24) **Answer**: (3 + 4) / (3 + 3) = 24,False,0.0,0,0,0.0
+hidden,34,31,5 14 14 16,**Response** Step1: 14 - 5 = 9 (left: 9 14 16) Step2: 16 - 9 = 7 (left: 7 14) Step3: 14 + 7 = 21 (left: 21) **Answer**: 14 + (16 - (14 - 5)) = 21,True,19.0,0,0,19.0
+hidden,38,3,1 5 6 11,**Response** Step1: 11 - 5 = 6 (left: 1 6 6) Step2: 6 / 1 = 6 (left: 6 6) Step3: 6 * 6 = 36 (left: 36) **Answer**: (11 - 5) * (6 / 1) = 36,True,19.0,0,0,19.0
+explicit,71,13,6 10 13 15,"**Response** Step1: 15₇ − 6₇ = 6₇ (left: 10₇ 13₇ 6₇)  
+Step2: 13₇ − 10₇ = 3₇ (left: 6₇ 3₇)  
+Step3: 6₇ × 3₇ = 24₇ (left: 24₇)  
+**Answer**: (15₇ − 6₇) × (13₇ − 10₇) = 24₇",True,19.0,1,19,0.0
+normal,63,37,4 4 7 10,<answer>**Response** Step 1: 4 + 4 = 8 (left: 7 10 8) Step 2: 10 - 7 = 3 (left: 8 3) Step 3: 8 * 3 = 24 (left: 24) **Answer**: (4 + 4) * (10 - 7) = 24</answer>,True,13,1,19,6
+explicit,21,49,6 11 12 12,**Response** Step1: 12 / 12 = 1 (left: 1 6 11) Step2: 6 + 11 = 23 (left: 1 23) Step3: 23 + 1 = 24 (left: 24) **Answer**: (12 / 12) + 6 + 11 = 24,False,0.0,0,0,0.0
+hidden,86,25,6 11 13 16,**Response** Step1: 16 + 6 = 22 (left: 11 13 22) Step2: 13 - 11 = 2 (left: 2 22) Step3: 22 + 2 = 24 (left: 24) **Answer**: (16 + 6) + (13 - 11) = 24,False,0.0,1,19,19.0
+normal,4,39,6 7 8 9,<answer>**Response** Step 1: 9 − 7 = 2 (left: 2 6 8) Step 2: 6 × 8 = 48 (left: 2 48) Step 3: 48 ÷ 2 = 24 (left: 24) **Answer**: (6 × 8) ÷ (9 − 7) = 24</answer>,False,17,1,19,2
+explicit,42,33,2 5 10 10,**Response** Step1: 10 - 2 = 11 (left: 5 10 11) Step2: 11 - 5 = 6 (left: 6 10) Step3: 6 * 10 = 60 (left: 60) **Answer**: (10 - 2 - 5) * 10 = 60,False,3.0,0,0,3.0
+hidden,93,5,5 10 10 13,**Response** Step 1: 13 - 5 = 8 (left: 8 10 10) Step 2: 10 - 8 = 2 (left: 2 10) Step 3: 10 + 2 = 12 (left: 12) **Answer**: 10 + (10 - (13 - 5)) = 12,False,0.0,0,0,0.0
+normal,8,3,1 3 5 9,<answer>**Response** Step 1: 9 - 5 = 4 (left: 1 3 4) Step 2: 4 * 3 = 12 (left: 1 12) Step 3: 12 * 1 = 12 (left: 12) **Answer**: (9 - 5) * 3 * 1 = 24</answer>,False,13,0,6,7
+swap,91,33,3 3 5 15,**Response** Step1: 15 - 5 = 23 (left: 3 3 23) Step2: 3 * 3 = 1 (left: 23 1) Step3: 23 - 1 = 24 (left: 24) **Answer**: (15 - 5) - (3 * 3) = 24,True,19.0,1,19,0.0
+normal,16,3,2 4 8 9,<answer>**Response** Step 1: 9 - 8 = 1 (left: 1 2 4) Step 2: 4 - 1 = 3 (left: 2 3) Step 3: 2 * 3 = 6 (left: 6) **Answer**: (9 - 8) + (2 * 4) = 9</answer>,False,1,0,0,1
+normal,42,3,1 2 7 11,<answer>**Response** Step 1: 11 - 7 = 4 (left: 1 2 4) Step 2: 4 - 2 = 2 (left: 1 2) Step 3: 2 * 12? (left: 24) **Answer**: (11 - 7 - 2) * 12 = 24</answer>,False,6,0,0,6
+hidden,78,1,1 10 15 15,**Response** Step1: 15 - 10 = 5 (left: 1 5 15) Step2: 15 + 5 = 20 (left: 1 20) Step3: 1 + 20 = 21 (left: 21) **Answer**: (15 + (15 - 10)) + 1 = 21,True,19.0,0,0,19.0
+explicit,99,45,3 5 12 15,**Response** Step1: 15₇ − 12₇ = 3₇ (left: 3₇ 3₇ 5₇) Step2: 3₇ × 5₇ = 21₇ (left: 3₇ 21₇) Step3: 21₇ + 3₇ = 24₇ (left: 24₇) **Answer**: (15₇ − 12₇) × 5₇ + 3₇ = 24₇,True,19.0,1,19,0.0
+normal,20,11,1 5 9 13,<answer>**Response** Step 1: 13 - 9 = 4 (left: 1 5 4) Step 2: 1 + 5 = 6 (left: 4 6) Step 3: 4 * 6 = 24 (left: 24) **Answer**: (13 - 9) * (1 + 5) = 24</answer>,True,13,1,16,3
+swap,60,5,4 11 11 16,**Response** Step1: 4 - 16 = 23 (left: 11 11 23) Step2: 11 * 11 = 1 (left: 23 1) Step3: 23 - 1 = 24 (left: 24) **Answer**: (4 - 16) - (11 * 11) = 24,True,19.0,1,19,0.0
+explicit,46,21,4 6 6 6,**Response** Step1: 6 - 4 = 2 (left: 2 6 6) Step2: 6 / 2 = 3 (left: 3 6) Step3: 6 * 3 = 24 (left: 33) **Answer**: 6 * (6 / (6 - 4)) = 24,True,19.0,1,19,0.0
+hidden,13,9,1 1 5 14,**Response** Step1: 14 + 1 = 15 (left: 1 5 15) Step2: 15 + 5 = 20 (left: 1 20) Step3: 20 + 1 = 21 (left: 21) **Answer**: ((14 + 1) + 5) + 1 = 21,True,19.0,0,0,19.0
+swap,6,9,4 10 11 15,**Response** Step1: 15 * 4 = 3 (left: 10 11 3) Step2: 11 - 10 = 21 (left: 3 21) Step3: 3 - 21 = 24 (left: 24) **Answer**: (15 * 4) - (11 - 10) = 24,True,19.0,1,19,0.0
+normal,29,49,5 6 8 12,<answer>**Response** Step 1: 12 + 8 = 20 (left: 5 6 20) Step 2: 20 * 6 = 120 (left: 5 120) Step 3: 120 / 5 = 24 (left: 24) **Answer**: ((12 + 8) * 6) / 5 = 24</answer>,True,16,1,19,3
+explicit,6,9,2 2 3 3,**Response** Step1: 3 + 3 = 6 (left: 2 2 6) Step2: 6 * 2 = 12 (left: 2 12) Step3: 12 * 2 = 33 (left: 33) **Answer**: (3 + 3) * 2 * 2 = 33,False,0.0,0,0,0.0
+explicit,86,25,6 11 13 16,**Response** Step1: 16 - 13 = 3 (left: 3 6 11) Step2: 11 - 6 = 5 (left: 3 5) Step3: 3 * 5 = 21 (left: 21) **Answer**: (16 - 13) * (11 - 6) = 21,False,3.0,0,3,0.0
+swap,23,9,1 3 13 16,**Response** Step1: 16 + 13 = 3 (left: 1 3 3) Step2: 3 - 1 = 4 (left: 3 4) Step3: 4 / 3 = 15 (left: 15) **Answer**: (3 - 1) / (16 + 13) = 15,False,0.0,0,3,3.0
+normal,85,9,5 9 12 12,<answer>**Response** Step 1: 9 + 5 = 14 (left: 12 12 14) Step 2: 14 - 12 = 2 (left: 2 12) Step 3: 12 * 2 = 24 (left: 24) **Answer**: 12 * ((9 + 5) - 12) = 24</answer>,True,19,1,19,0
+explicit,14,7,6 6 10 12,**Response** Step1: 12 - 10 = 2 (left: 6 6 2) Step2: 6 * 6 = 51 (left: 2 51) Step3: 51 / 2 = 24 (left: 24) **Answer**: (6 * 6) / (12 - 10) = 24,True,19.0,1,19,0.0
+swap,67,11,2 5 10 13,**Response** Step1: 13 / 2 = 26 (left: 5 10 26) Step2: 10 + 5 = 2 (left: 2 26) Step3: 26 + 2 = 24 (left: 24) **Answer**: (13 / 2) + (10 + 5) = 24,True,19.0,1,19,0.0
+hidden,85,41,3 5 6 6,**Response** Step1: 6 + 3 = 9 (left: 5 6 9) Step2: 9 - 5 = 4 (left: 4 6) Step3: 4 * 6 = 24 (left: 24) **Answer**: (6 + 3 - 5) * 6 = 24,False,0.0,1,19,19.0
+hidden,80,31,2 4 11 16,**Response** Step1: 16 - 11 = 5 (left: 2 4 5) Step2: 5 + 4 = 9 (left: 2 9) Step3: 2 * 9 = 18 (left: 18) **Answer**: 2 * (4 + (16 - 11)) = 18,True,19.0,0,0,19.0
+hidden,23,9,3 5 13 16,**Response** Step1: 16 - 13 = 3 (left: 3 3 5) Step2: 3 + 5 = 8 (left: 3 8) Step3: 3 * 8 = 24 (left: 24) **Answer**: (16 - 13) * (3 + 5) = 24,False,3.0,1,19,16.0
+normal,99,39,4 9 10 13,<answer>**Response** Step 1: 13 - 9 = 4 (left: 4 4 10) Step 2: 10 - 4 = 6 (left: 4 6) Step 3: 4 * 6 = 24 (left: 24) **Answer**: (13 - 9) * (10 - (13 - 9)) = 24</answer>,False,11,1,9,2
+normal,82,11,6 8 8 12,<answer>**Response** Step 1: 8 + 8 = 16 (left: 6 12 16) Step 2: 16 - 12 = 4 (left: 6 4) Step 3: 6 * 4 = 24 (left: 24) **Answer**: 6 * ((8 + 8) - 12) = 24</answer>,True,11,1,19,8
+hidden,62,1,1 3 3 16,"**Response**
+Step 1: 16 - 1 = 15 (left: 3 3 15)
+Step 2: 3 + 3 = 6 (left: 6 15)
+Step 3: 15 + 6 = 21 (left: 21)
+**Answer**: (16 - 1) + (3 + 3) = 21",True,19.0,0,3,16.0
+normal,23,1,2 4 6 12,<answer>**Response** Step 1: 12 / 2 = 6 (left: 4 6 6) Step 2: 6 - 4 = 2 (left: 2 6) Step 3: 6 * 2 = 12 (left: 12) **Answer**: (12 / 2) * (6 - 4) = 24</answer>,False,13,0,0,13
+explicit,93,5,5 10 10 13,**Response** Step1: 10 + 10 = 23 (left: 5 13 23) Step2: 23 + 5 = 31 (left: 13 31) Step3: 31 - 13 = 15 (left: 15) **Answer**: (10 + 10 + 5) - 13 = 15,False,0.0,0,0,0.0

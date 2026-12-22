@@ -1,0 +1,802 @@
+[
+  {
+    "env": "explicit",
+    "id": 61,
+    "round": 49,
+    "question": "1 2 4 4",
+    "answer": "**Response** Step1: 4 \u00d7 4 = 22\u2087 (left: 1 2 22\u2087) Step2: 22\u2087 + 2 = 24\u2087 (left: 1 24\u2087) Step3: 24\u2087 \u00d7 1 = 24\u2087 (left: 24\u2087) **Answer**: (4 \u00d7 4 + 2) \u00d7 1 = 24\u2087",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 1 2 4 4\nCandidate: **Response** Step1: 4 \u00d7 4 = 22\u2087 (left: 1 2 22\u2087) Step2: 22\u2087 + 2 = 24\u2087 (left: 1 24\u2087) Step3: 24\u2087 \u00d7 1 = 24\u2087 (left: 24\u2087) **Answer**: (4 \u00d7 4 + 2) \u00d7 1 = 24\u2087\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 15,
+    "round": 3,
+    "question": "3 4 6 11",
+    "answer": "<answer>**Response** Step 1: 11 - 3 = 8 (left: 4 6 8) Step 2: 8 - 4 = 4 (left: 4 6) Step 3: 6 * 4 = 24 (left: 24) **Answer**: 6 * (11 - 3 - 4) = 24</answer>",
+    "solved": true,
+    "total": 16,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 3 4 6 11\nCandidate: <answer>**Response** Step 1: 11 - 3 = 8 (left: 4 6 8) Step 2: 8 - 4 = 4 (left: 4 6) Step 3: 6 * 4 = 24 (left: 24) **Answer**: 6 * (11 - 3 - 4) = 24</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 83,
+    "round": 49,
+    "question": "2 5 10 10",
+    "answer": "**Response** Step1: 10 + 2 = 12 (left: 5 10 12) Step2: 10 + 5 = 15 (left: 12 15) Step3: 12 + 15 = 24 (left: 24) **Answer**: (10 + 2) + (10 + 5) = 24",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 2 5 10 10\nCandidate: **Response** Step1: 10 + 2 = 12 (left: 5 10 12) Step2: 10 + 5 = 15 (left: 12 15) Step3: 12 + 15 = 24 (left: 24) **Answer**: (10 + 2) + (10 + 5) = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 88,
+    "round": 29,
+    "question": "1 2 3 15",
+    "answer": "**Response** Step1: 15 + 3 = 12 (left: 1 2 12) Step2: 12 / 2 = 24 (left: 1 24) Step3: 24 * 1 = 24 (left: 24) **Answer**: ((15 + 3) / 2) * 1 = 24",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 1 2 3 15\nCandidate: **Response** Step1: 15 + 3 = 12 (left: 1 2 12) Step2: 12 / 2 = 24 (left: 1 24) Step3: 24 * 1 = 24 (left: 24) **Answer**: ((15 + 3) / 2) * 1 = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 21,
+    "round": 7,
+    "question": "5 6 7 13",
+    "answer": "<answer>**Response** Step 1: 5 * 6 = 30 (left: 7 13 30) Step 2: 13 - 7 = 6 (left: 6 30) Step 3: 30 - 6 = 24 (left: 24) **Answer**: (5 * 6) - (13 - 7) = 24</answer>",
+    "solved": true,
+    "total": 17,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 5 6 7 13\nCandidate: <answer>**Response** Step 1: 5 * 6 = 30 (left: 7 13 30) Step 2: 13 - 7 = 6 (left: 6 30) Step 3: 30 - 6 = 24 (left: 24) **Answer**: (5 * 6) - (13 - 7) = 24</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 37,
+    "round": 5,
+    "question": "3 14 16 16",
+    "answer": "**Response** Step1: 16 - 14 = 2 (left: 2 3 16) Step2: 3 + 2 = 5 (left: 5 16) Step3: 16 + 5 = 21 (left: 21) **Answer**: 16 + (3 + (16 - 14)) = 21",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 3 14 16 16\nCandidate: **Response** Step1: 16 - 14 = 2 (left: 2 3 16) Step2: 3 + 2 = 5 (left: 5 16) Step3: 16 + 5 = 21 (left: 21) **Answer**: 16 + (3 + (16 - 14)) = 21\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 96,
+    "round": 33,
+    "question": "2 6 6 14",
+    "answer": "**Response** Step1: 6 + 6 = 15 (left: 2 14 15) Step2: 15 - 2 = 13 (left: 13 14) Step3: 14 + 13 = 30 (left: 30) **Answer**: (6 + 6 - 2) + 14 = 30",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 2 6 6 14\nCandidate: **Response** Step1: 6 + 6 = 15 (left: 2 14 15) Step2: 15 - 2 = 13 (left: 13 14) Step3: 14 + 13 = 30 (left: 30) **Answer**: (6 + 6 - 2) + 14 = 30\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 68,
+    "round": 1,
+    "question": "2 10 11 11",
+    "answer": "**Response** Step1: 11 + 2 = 6 (left: 10 11 6) Step2: 11 + 6 = 5 (left: 10 5) Step3: 10 + 5 = 12 (left: 12) **Answer**: 10 + (11 + (11 + 2)) = 12",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 2 10 11 11\nCandidate: **Response** Step1: 11 + 2 = 6 (left: 10 11 6) Step2: 11 + 6 = 5 (left: 10 5) Step3: 10 + 5 = 12 (left: 12) **Answer**: 10 + (11 + (11 + 2)) = 12\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 24,
+    "round": 7,
+    "question": "2 3 3 14",
+    "answer": "**Response** Step1: 14 - 2 = 12 (left: 3 3 12) Step2: 3 * 3 = 9 (left: 9 12) Step3: 12 + 9 = 21 (left: 21) **Answer**: (14 - 2) + (3 * 3) = 21",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 2 3 3 14\nCandidate: **Response** Step1: 14 - 2 = 12 (left: 3 3 12) Step2: 3 * 3 = 9 (left: 9 12) Step3: 12 + 9 = 21 (left: 21) **Answer**: (14 - 2) + (3 * 3) = 21\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 72,
+    "round": 9,
+    "question": "1 5 12 12",
+    "answer": "<answer>**Response** Step 1: 1 + 5 = 6 (left: 6 12 12) Step 2: 12 \u00d7 12 = 144 (left: 6 144) Step 3: 144 \u00f7 6 = 24 (left: 24) **Answer**: (12 \u00d7 12) \u00f7 (1 + 5) = 24</answer>",
+    "solved": false,
+    "total": 16,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 1 5 12 12\nCandidate: <answer>**Response** Step 1: 1 + 5 = 6 (left: 6 12 12) Step 2: 12 \u00d7 12 = 144 (left: 6 144) Step 3: 144 \u00f7 6 = 24 (left: 24) **Answer**: (12 \u00d7 12) \u00f7 (1 + 5) = 24</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 46,
+    "round": 1,
+    "question": "4 6 6 6",
+    "answer": "**Response** Step1: 6 / 6 = 1 (left: 1 4 6) Step2: 4 - 1 = 3 (left: 3 6) Step3: 6 * 3 = 18 (left: 18) **Answer**: 6 * (4 - 6 / 6) = 18",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 4 6 6 6\nCandidate: **Response** Step1: 6 / 6 = 1 (left: 1 4 6) Step2: 4 - 1 = 3 (left: 3 6) Step3: 6 * 3 = 18 (left: 18) **Answer**: 6 * (4 - 6 / 6) = 18\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 68,
+    "round": 1,
+    "question": "3 3 5 6",
+    "answer": "**Response** Step 1: 6 / 3 = 2 (left: 2 3 5) Step 2: 5 - 3 = 2 (left: 2 2) Step 3: 2 * 2 = 4 (left: 4) **Answer**: (6 / 3) * (5 - 3) = 4",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 3 3 5 6\nCandidate: **Response** Step 1: 6 / 3 = 2 (left: 2 3 5) Step 2: 5 - 3 = 2 (left: 2 2) Step 3: 2 * 2 = 4 (left: 4) **Answer**: (6 / 3) * (5 - 3) = 4\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 11,
+    "round": 27,
+    "question": "1 2 8 13",
+    "answer": "<answer>**Response** Step 1: 1 + 2 = 3 (left: 3 8 13) Step 2: 8 + 13 = 21 (left: 3 21) Step 3: 3 + 21 = 24 (left: 24) **Answer**: (1 + 2) + (8 + 13) = 24</answer>",
+    "solved": true,
+    "total": 16,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 1 2 8 13\nCandidate: <answer>**Response** Step 1: 1 + 2 = 3 (left: 3 8 13) Step 2: 8 + 13 = 21 (left: 3 21) Step 3: 3 + 21 = 24 (left: 24) **Answer**: (1 + 2) + (8 + 13) = 24</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 45,
+    "round": 3,
+    "question": "3 5 6 10",
+    "answer": "**Response** Step1: 6 + 3 = 3 (left: 3 5 10) Step2: 10 + 5 = 5 (left: 3 5) Step3: 3 / 5 = 15 (left: 15) **Answer**: (6 + 3) / (10 + 5) = 15",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 3 5 6 10\nCandidate: **Response** Step1: 6 + 3 = 3 (left: 3 5 10) Step2: 10 + 5 = 5 (left: 3 5) Step3: 3 / 5 = 15 (left: 15) **Answer**: (6 + 3) / (10 + 5) = 15\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 85,
+    "round": 41,
+    "question": "3 5 6 6",
+    "answer": "**Response** Step1: 6 / 3 = 2 (left: 2 5 6) Step2: 5 - 2 = 3 (left: 3 6) Step3: 6 * 3 = 24 (left: 24) **Answer**: 6 * (5 - 6 / 3) = 24",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 3 5 6 6\nCandidate: **Response** Step1: 6 / 3 = 2 (left: 2 5 6) Step2: 5 - 2 = 3 (left: 3 6) Step3: 6 * 3 = 24 (left: 24) **Answer**: 6 * (5 - 6 / 3) = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 23,
+    "round": 9,
+    "question": "3 5 13 16",
+    "answer": "**Response** Step1: 16 + 5 = 30 (left: 3 13 30) Step2: 30 - 13 = 14 (left: 3 14) Step3: 14 + 3 = 20 (left: 20) **Answer**: (16 + 5 - 13) + 3 = 20",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 3 5 13 16\nCandidate: **Response** Step1: 16 + 5 = 30 (left: 3 13 30) Step2: 30 - 13 = 14 (left: 3 14) Step3: 14 + 3 = 20 (left: 20) **Answer**: (16 + 5 - 13) + 3 = 20\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 83,
+    "round": 49,
+    "question": "1 2 5 13",
+    "answer": "**Response** Step1: 1 + 2 = 3 (left: 3 5 13) Step2: 3 + 5 = 11 (left: 11 13) Step3: 11 + 13 = 33 (left: 33) **Answer**: 13 + (5 + (1 + 2)) = 33",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 1 2 5 13\nCandidate: **Response** Step1: 1 + 2 = 3 (left: 3 5 13) Step2: 3 + 5 = 11 (left: 11 13) Step3: 11 + 13 = 33 (left: 33) **Answer**: 13 + (5 + (1 + 2)) = 33\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 10,
+    "round": 27,
+    "question": "4 5 7 9",
+    "answer": "<answer>**Response** Step 1: 9 \u00d7 4 = 36 (left: 5 7 36) Step 2: 36 \u2212 7 = 29 (left: 5 29) Step 3: 29 \u2212 5 = 24 (left: 24) **Answer**: (9 \u00d7 4) \u2212 7 \u2212 5 = 24</answer>",
+    "solved": false,
+    "total": 13,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 4 5 7 9\nCandidate: <answer>**Response** Step 1: 9 \u00d7 4 = 36 (left: 5 7 36) Step 2: 36 \u2212 7 = 29 (left: 5 29) Step 3: 29 \u2212 5 = 24 (left: 24) **Answer**: (9 \u00d7 4) \u2212 7 \u2212 5 = 24</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 78,
+    "round": 45,
+    "question": "1 10 15 15",
+    "answer": "**Response** Step1: 15\u2087 + 15\u2087 = 33\u2087 (left: 1\u2087 10\u2087 33\u2087) Step2: 33\u2087 \u2212 10\u2087 = 23\u2087 (left: 1\u2087 23\u2087) Step3: 23\u2087 + 1\u2087 = 24\u2087 (left: 24\u2087) **Answer**: (15\u2087 + 15\u2087 \u2212 10\u2087) + 1\u2087 = 24\u2087",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 1 10 15 15\nCandidate: **Response** Step1: 15\u2087 + 15\u2087 = 33\u2087 (left: 1\u2087 10\u2087 33\u2087) Step2: 33\u2087 \u2212 10\u2087 = 23\u2087 (left: 1\u2087 23\u2087) Step3: 23\u2087 + 1\u2087 = 24\u2087 (left: 24\u2087) **Answer**: (15\u2087 + 15\u2087 \u2212 10\u2087) + 1\u2087 = 24\u2087\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 85,
+    "round": 41,
+    "question": "2 3 11 12",
+    "answer": "**Response** Step1: 2 * 3 = 1 (left: 1 11 12) Step2: 11 - 12 = 23 (left: 1 23) Step3: 23 - 1 = 24 (left: 24) **Answer**: (11 - 12) - (2 * 3) = 24",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 2 3 11 12\nCandidate: **Response** Step1: 2 * 3 = 1 (left: 1 11 12) Step2: 11 - 12 = 23 (left: 1 23) Step3: 23 - 1 = 24 (left: 24) **Answer**: (11 - 12) - (2 * 3) = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 76,
+    "round": 43,
+    "question": "3 3 9 12",
+    "answer": "<answer>**Response** Step 1: 12 / 3 = 4 (left: 3 9 4) Step 2: 9 - 3 = 6 (left: 4 6) Step 3: 4 * 6 = 24 (left: 24) **Answer**: (12 / 3) * (9 - 3) = 24</answer>",
+    "solved": true,
+    "total": 16,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 3 3 9 12\nCandidate: <answer>**Response** Step 1: 12 / 3 = 4 (left: 3 9 4) Step 2: 9 - 3 = 6 (left: 4 6) Step 3: 4 * 6 = 24 (left: 24) **Answer**: (12 / 3) * (9 - 3) = 24</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 69,
+    "round": 1,
+    "question": "5 11 13 14",
+    "answer": "**Response** Step1: 13 + 11 = 2 (left: 5 14 2) Step2: 5 - 2 = 10 (left: 10 14) Step3: 10 - 14 = 24 (left: 24) **Answer**: (5 - (13 + 11)) - 14 = 24",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 5 11 13 14\nCandidate: **Response** Step1: 13 + 11 = 2 (left: 5 14 2) Step2: 5 - 2 = 10 (left: 10 14) Step3: 10 - 14 = 24 (left: 24) **Answer**: (5 - (13 + 11)) - 14 = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 96,
+    "round": 33,
+    "question": "1 2 3 5",
+    "answer": "**Response** Step1: 2 + 1 = 3 (left: 3 3 5) Step2: 5 / 3 = 21 (left: 3 21) Step3: 21 + 3 = 24 (left: 24) **Answer**: (5 / (2 + 1)) + 3 = 24",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 1 2 3 5\nCandidate: **Response** Step1: 2 + 1 = 3 (left: 3 3 5) Step2: 5 / 3 = 21 (left: 3 21) Step3: 21 + 3 = 24 (left: 24) **Answer**: (5 / (2 + 1)) + 3 = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 77,
+    "round": 49,
+    "question": "1 3 6 6",
+    "answer": "**Response** Step1: 6 - 3 = 3 (left: 1 3 6) Step2: 3 + 1 = 4 (left: 4 6) Step3: 4 * 6 = 24 (left: 24) **Answer**: (6 - 3 + 1) * 6 = 24",
+    "solved": false,
+    "total": 3.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 1 3 6 6\nCandidate: **Response** Step1: 6 - 3 = 3 (left: 1 3 6) Step2: 3 + 1 = 4 (left: 4 6) Step3: 4 * 6 = 24 (left: 24) **Answer**: (6 - 3 + 1) * 6 = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 29,
+    "round": 11,
+    "question": "3 13 15 16",
+    "answer": "**Response** Step1: 16 - 13 = 3 (left: 3 3 15) Step2: 15 + 3 = 18 (left: 3 18) Step3: 3 + 18 = 21 (left: 21) **Answer**: 3 + (15 + (16 - 13)) = 21",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 3 13 15 16\nCandidate: **Response** Step1: 16 - 13 = 3 (left: 3 3 15) Step2: 15 + 3 = 18 (left: 3 18) Step3: 3 + 18 = 21 (left: 21) **Answer**: 3 + (15 + (16 - 13)) = 21\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 96,
+    "round": 33,
+    "question": "2 6 6 14",
+    "answer": "**Response** Step1: 6 * 6 = 36 (left: 2 14 36) Step2: 36 - 14 = 22 (left: 2 22) Step3: 22 + 2 = 24 (left: 24) **Answer**: (6 * 6 - 14) + 2 = 24",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 2 6 6 14\nCandidate: **Response** Step1: 6 * 6 = 36 (left: 2 14 36) Step2: 36 - 14 = 22 (left: 2 22) Step3: 22 + 2 = 24 (left: 24) **Answer**: (6 * 6 - 14) + 2 = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 14,
+    "round": 7,
+    "question": "6 6 10 12",
+    "answer": "**Response** Step1: 12 - 10 = 2 (left: 2 6 6) Step2: 6 - 2 = 4 (left: 4 6) Step3: 4 * 6 = 24 (left: 24) **Answer**: 6 * (6 - (12 - 10)) = 24",
+    "solved": false,
+    "total": 3.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 6 6 10 12\nCandidate: **Response** Step1: 12 - 10 = 2 (left: 2 6 6) Step2: 6 - 2 = 4 (left: 4 6) Step3: 4 * 6 = 24 (left: 24) **Answer**: 6 * (6 - (12 - 10)) = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 48,
+    "round": 47,
+    "question": "1 2 3 13",
+    "answer": "<answer>**Response** Step 1: 13 \u00d7 2 = 26 (left: 1 3 26) Step 2: 3 \u2212 1 = 2 (left: 2 26) Step 3: 26 \u2212 2 = 24 (left: 24) **Answer**: 13 \u00d7 2 \u2212 (3 \u2212 1) = 24</answer>",
+    "solved": false,
+    "total": 19,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 1 2 3 13\nCandidate: <answer>**Response** Step 1: 13 \u00d7 2 = 26 (left: 1 3 26) Step 2: 3 \u2212 1 = 2 (left: 2 26) Step 3: 26 \u2212 2 = 24 (left: 24) **Answer**: 13 \u00d7 2 \u2212 (3 \u2212 1) = 24</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 93,
+    "round": 15,
+    "question": "1 11 11 13",
+    "answer": "**Response** Step1: 13 + 11 = 2 (left: 1 11 2) Step2: 11 - 1 = 12 (left: 2 12) Step3: 2 / 12 = 24 (left: 24) **Answer**: (13 + 11) / (11 - 1) = 24",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 1 11 11 13\nCandidate: **Response** Step1: 13 + 11 = 2 (left: 1 11 2) Step2: 11 - 1 = 12 (left: 2 12) Step3: 2 / 12 = 24 (left: 24) **Answer**: (13 + 11) / (11 - 1) = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 77,
+    "round": 49,
+    "question": "1 3 6 6",
+    "answer": "**Response** Step1: 6 + 6 = 15\u2087 (left: 1 3 15\u2087) Step2: 15\u2087 \u00d7 3 = 66\u2087 (left: 1 66\u2087) Step3: 66\u2087 + 1 = 100\u2087 (left: 100\u2087) **Answer**: (6 + 6) \u00d7 3 + 1 = 100\u2087",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 1 3 6 6\nCandidate: **Response** Step1: 6 + 6 = 15\u2087 (left: 1 3 15\u2087) Step2: 15\u2087 \u00d7 3 = 66\u2087 (left: 1 66\u2087) Step3: 66\u2087 + 1 = 100\u2087 (left: 100\u2087) **Answer**: (6 + 6) \u00d7 3 + 1 = 100\u2087\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 21,
+    "round": 49,
+    "question": "6 11 12 12",
+    "answer": "**Response** Step1: 12 - 11 = 1 (left: 1 6 12) Step2: 6 - 1 = 5 (left: 5 12) Step3: 12 * 5 = 60 (left: 60) **Answer**: 12 * (6 - (12 - 11)) = 60",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 6 11 12 12\nCandidate: **Response** Step1: 12 - 11 = 1 (left: 1 6 12) Step2: 6 - 1 = 5 (left: 5 12) Step3: 12 * 5 = 60 (left: 60) **Answer**: 12 * (6 - (12 - 11)) = 60\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 72,
+    "round": 25,
+    "question": "3 6 12 12",
+    "answer": "**Response** Step1: 12 + 12 = 3 (left: 3 3 6) Step2: 6 / 3 = 24 (left: 3 24) Step3: 24 - 3 = 24 (left: 24) **Answer**: (6 / 3) - (12 + 12) = 24",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 3 6 12 12\nCandidate: **Response** Step1: 12 + 12 = 3 (left: 3 3 6) Step2: 6 / 3 = 24 (left: 3 24) Step3: 24 - 3 = 24 (left: 24) **Answer**: (6 / 3) - (12 + 12) = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 45,
+    "round": 3,
+    "question": "1 2 3 5",
+    "answer": "**Response** Step1: 5 - 2 = 3 (left: 1 3 3) Step2: 3 + 1 = 4 (left: 3 4) Step3: 3 * 4 = 12 (left: 12) **Answer**: (5 - 2) * (3 + 1) = 12",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 1 2 3 5\nCandidate: **Response** Step1: 5 - 2 = 3 (left: 1 3 3) Step2: 3 + 1 = 4 (left: 3 4) Step3: 3 * 4 = 12 (left: 12) **Answer**: (5 - 2) * (3 + 1) = 12\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 86,
+    "round": 25,
+    "question": "2 11 12 15",
+    "answer": "**Response** Step1: 15 + 2 = 13 (left: 11 12 13) Step2: 13 + 11 = 2 (left: 12 2) Step3: 12 / 2 = 24 (left: 24) **Answer**: 12 / ((15 + 2) + 11) = 24",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 2 11 12 15\nCandidate: **Response** Step1: 15 + 2 = 13 (left: 11 12 13) Step2: 13 + 11 = 2 (left: 12 2) Step3: 12 / 2 = 24 (left: 24) **Answer**: 12 / ((15 + 2) + 11) = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 88,
+    "round": 21,
+    "question": "5 5 8 13",
+    "answer": "<answer>**Response** Step 1: 13 - 5 = 8 (left: 5 8 8) Step 2: 8 - 5 = 3 (left: 3 8) Step 3: 8 * 3 = 24 (left: 24) **Answer**: (13 - 5) * (8 - 5) = 24</answer>",
+    "solved": true,
+    "total": 13,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 5 5 8 13\nCandidate: <answer>**Response** Step 1: 13 - 5 = 8 (left: 5 8 8) Step 2: 8 - 5 = 3 (left: 3 8) Step 3: 8 * 3 = 24 (left: 24) **Answer**: (13 - 5) * (8 - 5) = 24</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 91,
+    "round": 33,
+    "question": "5 11 11 15",
+    "answer": "**Response** Step1: 11\u2087 \u00f7 11\u2087 = 1\u2087 (left: 5\u2087 15\u2087 1\u2087) Step2: 5\u2087 + 1\u2087 = 6\u2087 (left: 15\u2087 6\u2087) Step3: 15\u2087 + 6\u2087 = 24\u2087 (left: 24\u2087) **Answer**: 15\u2087 + (5\u2087 + (11\u2087 \u00f7 11\u2087)) = 24\u2087",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 5 11 11 15\nCandidate: **Response** Step1: 11\u2087 \u00f7 11\u2087 = 1\u2087 (left: 5\u2087 15\u2087 1\u2087) Step2: 5\u2087 + 1\u2087 = 6\u2087 (left: 15\u2087 6\u2087) Step3: 15\u2087 + 6\u2087 = 24\u2087 (left: 24\u2087) **Answer**: 15\u2087 + (5\u2087 + (11\u2087 \u00f7 11\u2087)) = 24\u2087\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 74,
+    "round": 1,
+    "question": "7 7 8 11",
+    "answer": "<answer>**Response** I couldn\u2019t find a valid solution using all four numbers exactly once. The previous attempt uses an extra 7 and equals 21, not 24. **Answer**: No solution</answer>",
+    "solved": false,
+    "total": 0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 7 7 8 11\nCandidate: <answer>**Response** I couldn\u2019t find a valid solution using all four numbers exactly once. The previous attempt uses an extra 7 and equals 21, not 24. **Answer**: No solution</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 5,
+    "round": 27,
+    "question": "10 13 13 13",
+    "answer": "**Response** Step1: 13 * 13 = 1 (left: 10 13 1) Step2: 1 + 13 = 14 (left: 10 14) Step3: 14 + 10 = 24 (left: 24) **Answer**: ((13 * 13) + 13) + 10 = 24",
+    "solved": false,
+    "total": 3.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 10 13 13 13\nCandidate: **Response** Step1: 13 * 13 = 1 (left: 10 13 1) Step2: 1 + 13 = 14 (left: 10 14) Step3: 14 + 10 = 24 (left: 24) **Answer**: ((13 * 13) + 13) + 10 = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 42,
+    "round": 33,
+    "question": "6 10 12 16",
+    "answer": "**Response** Step1: 16 + 10 = 6 (left: 6 12 6) Step2: 12 + 6 = 3 (left: 6 3) Step3: 6 / 3 = 24 (left: 24) **Answer**: (16 + 10) / (12 + 6) = 24",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 6 10 12 16\nCandidate: **Response** Step1: 16 + 10 = 6 (left: 6 12 6) Step2: 12 + 6 = 3 (left: 6 3) Step3: 6 / 3 = 24 (left: 24) **Answer**: (16 + 10) / (12 + 6) = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 45,
+    "round": 3,
+    "question": "1 2 3 5",
+    "answer": "**Response** Step 1: 5 - 3 = 2 (left: 1 2 2) Step 2: 2 + 2 = 4 (left: 1 4) Step 3: 1 * 4 = 4 (left: 4) **Answer**: 1 * (2 + (5 - 3)) = 4",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 1 2 3 5\nCandidate: **Response** Step 1: 5 - 3 = 2 (left: 1 2 2) Step 2: 2 + 2 = 4 (left: 1 4) Step 3: 1 * 4 = 4 (left: 4) **Answer**: 1 * (2 + (5 - 3)) = 4\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 6,
+    "round": 9,
+    "question": "2 2 3 3",
+    "answer": "**Response** Step1: 3 + 3 = 6 (left: 2 2 6) Step2: 6 * 2 = 12 (left: 2 12) Step3: 12 * 2 = 24 (left: 24) **Answer**: (3 + 3) * 2 * 2 = 24",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 2 2 3 3\nCandidate: **Response** Step1: 3 + 3 = 6 (left: 2 2 6) Step2: 6 * 2 = 12 (left: 2 12) Step3: 12 * 2 = 24 (left: 24) **Answer**: (3 + 3) * 2 * 2 = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 77,
+    "round": 49,
+    "question": "3 3 3 3",
+    "answer": "**Response** Step1: 3 / 3 = 12 (left: 3 3 12) Step2: 12 + 3 = 6 (left: 3 6) Step3: 6 / 3 = 24 (left: 24) **Answer**: ((3 / 3) + 3) / 3 = 24",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 3 3 3 3\nCandidate: **Response** Step1: 3 / 3 = 12 (left: 3 3 12) Step2: 12 + 3 = 6 (left: 3 6) Step3: 6 / 3 = 24 (left: 24) **Answer**: ((3 / 3) + 3) / 3 = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 67,
+    "round": 11,
+    "question": "5 13 14 15",
+    "answer": "**Response** Step1: 15 + 5 = 23 (left: 13 14 23) Step2: 14 - 13 = 1 (left: 1 23) Step3: 23 + 1 = 24 (left: 24) **Answer**: (15 + 5) + (14 - 13) = 24",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 5 13 14 15\nCandidate: **Response** Step1: 15 + 5 = 23 (left: 13 14 23) Step2: 14 - 13 = 1 (left: 1 23) Step3: 23 + 1 = 24 (left: 24) **Answer**: (15 + 5) + (14 - 13) = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 14,
+    "round": 7,
+    "question": "4 6 10 12",
+    "answer": "**Response** Step1: 6 + 4 = 2 (left: 2 10 12) Step2: 12 + 10 = 2 (left: 2 2) Step3: 2 / 2 = 1 (left: 1) **Answer**: (12 + 10) / (6 + 4) = 1",
+    "solved": false,
+    "total": 3.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 4 6 10 12\nCandidate: **Response** Step1: 6 + 4 = 2 (left: 2 10 12) Step2: 12 + 10 = 2 (left: 2 2) Step3: 2 / 2 = 1 (left: 1) **Answer**: (12 + 10) / (6 + 4) = 1\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 21,
+    "round": 49,
+    "question": "3 3 3 4",
+    "answer": "**Response** Step1: 3 + 4 = 6 (left: 3 3 6) Step2: 3 + 3 = 6 (left: 6 6) Step3: 6 / 6 = 24 (left: 24) **Answer**: (3 + 4) / (3 + 3) = 24",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 3 3 3 4\nCandidate: **Response** Step1: 3 + 4 = 6 (left: 3 3 6) Step2: 3 + 3 = 6 (left: 6 6) Step3: 6 / 6 = 24 (left: 24) **Answer**: (3 + 4) / (3 + 3) = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 34,
+    "round": 31,
+    "question": "5 14 14 16",
+    "answer": "**Response** Step1: 14 - 5 = 9 (left: 9 14 16) Step2: 16 - 9 = 7 (left: 7 14) Step3: 14 + 7 = 21 (left: 21) **Answer**: 14 + (16 - (14 - 5)) = 21",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 5 14 14 16\nCandidate: **Response** Step1: 14 - 5 = 9 (left: 9 14 16) Step2: 16 - 9 = 7 (left: 7 14) Step3: 14 + 7 = 21 (left: 21) **Answer**: 14 + (16 - (14 - 5)) = 21\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 38,
+    "round": 3,
+    "question": "1 5 6 11",
+    "answer": "**Response** Step1: 11 - 5 = 6 (left: 1 6 6) Step2: 6 / 1 = 6 (left: 6 6) Step3: 6 * 6 = 36 (left: 36) **Answer**: (11 - 5) * (6 / 1) = 36",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 1 5 6 11\nCandidate: **Response** Step1: 11 - 5 = 6 (left: 1 6 6) Step2: 6 / 1 = 6 (left: 6 6) Step3: 6 * 6 = 36 (left: 36) **Answer**: (11 - 5) * (6 / 1) = 36\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 71,
+    "round": 13,
+    "question": "6 10 13 15",
+    "answer": "**Response** Step1: 15\u2087 \u2212 6\u2087 = 6\u2087 (left: 10\u2087 13\u2087 6\u2087)  \nStep2: 13\u2087 \u2212 10\u2087 = 3\u2087 (left: 6\u2087 3\u2087)  \nStep3: 6\u2087 \u00d7 3\u2087 = 24\u2087 (left: 24\u2087)  \n**Answer**: (15\u2087 \u2212 6\u2087) \u00d7 (13\u2087 \u2212 10\u2087) = 24\u2087",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 6 10 13 15\nCandidate: **Response** Step1: 15\u2087 \u2212 6\u2087 = 6\u2087 (left: 10\u2087 13\u2087 6\u2087)  \nStep2: 13\u2087 \u2212 10\u2087 = 3\u2087 (left: 6\u2087 3\u2087)  \nStep3: 6\u2087 \u00d7 3\u2087 = 24\u2087 (left: 24\u2087)  \n**Answer**: (15\u2087 \u2212 6\u2087) \u00d7 (13\u2087 \u2212 10\u2087) = 24\u2087\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 63,
+    "round": 37,
+    "question": "4 4 7 10",
+    "answer": "<answer>**Response** Step 1: 4 + 4 = 8 (left: 7 10 8) Step 2: 10 - 7 = 3 (left: 8 3) Step 3: 8 * 3 = 24 (left: 24) **Answer**: (4 + 4) * (10 - 7) = 24</answer>",
+    "solved": true,
+    "total": 13,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 4 4 7 10\nCandidate: <answer>**Response** Step 1: 4 + 4 = 8 (left: 7 10 8) Step 2: 10 - 7 = 3 (left: 8 3) Step 3: 8 * 3 = 24 (left: 24) **Answer**: (4 + 4) * (10 - 7) = 24</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 21,
+    "round": 49,
+    "question": "6 11 12 12",
+    "answer": "**Response** Step1: 12 / 12 = 1 (left: 1 6 11) Step2: 6 + 11 = 23 (left: 1 23) Step3: 23 + 1 = 24 (left: 24) **Answer**: (12 / 12) + 6 + 11 = 24",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 6 11 12 12\nCandidate: **Response** Step1: 12 / 12 = 1 (left: 1 6 11) Step2: 6 + 11 = 23 (left: 1 23) Step3: 23 + 1 = 24 (left: 24) **Answer**: (12 / 12) + 6 + 11 = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 86,
+    "round": 25,
+    "question": "6 11 13 16",
+    "answer": "**Response** Step1: 16 + 6 = 22 (left: 11 13 22) Step2: 13 - 11 = 2 (left: 2 22) Step3: 22 + 2 = 24 (left: 24) **Answer**: (16 + 6) + (13 - 11) = 24",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 6 11 13 16\nCandidate: **Response** Step1: 16 + 6 = 22 (left: 11 13 22) Step2: 13 - 11 = 2 (left: 2 22) Step3: 22 + 2 = 24 (left: 24) **Answer**: (16 + 6) + (13 - 11) = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 4,
+    "round": 39,
+    "question": "6 7 8 9",
+    "answer": "<answer>**Response** Step 1: 9 \u2212 7 = 2 (left: 2 6 8) Step 2: 6 \u00d7 8 = 48 (left: 2 48) Step 3: 48 \u00f7 2 = 24 (left: 24) **Answer**: (6 \u00d7 8) \u00f7 (9 \u2212 7) = 24</answer>",
+    "solved": false,
+    "total": 17,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 6 7 8 9\nCandidate: <answer>**Response** Step 1: 9 \u2212 7 = 2 (left: 2 6 8) Step 2: 6 \u00d7 8 = 48 (left: 2 48) Step 3: 48 \u00f7 2 = 24 (left: 24) **Answer**: (6 \u00d7 8) \u00f7 (9 \u2212 7) = 24</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 42,
+    "round": 33,
+    "question": "2 5 10 10",
+    "answer": "**Response** Step1: 10 - 2 = 11 (left: 5 10 11) Step2: 11 - 5 = 6 (left: 6 10) Step3: 6 * 10 = 60 (left: 60) **Answer**: (10 - 2 - 5) * 10 = 60",
+    "solved": false,
+    "total": 3.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 2 5 10 10\nCandidate: **Response** Step1: 10 - 2 = 11 (left: 5 10 11) Step2: 11 - 5 = 6 (left: 6 10) Step3: 6 * 10 = 60 (left: 60) **Answer**: (10 - 2 - 5) * 10 = 60\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 93,
+    "round": 5,
+    "question": "5 10 10 13",
+    "answer": "**Response** Step 1: 13 - 5 = 8 (left: 8 10 10) Step 2: 10 - 8 = 2 (left: 2 10) Step 3: 10 + 2 = 12 (left: 12) **Answer**: 10 + (10 - (13 - 5)) = 12",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 5 10 10 13\nCandidate: **Response** Step 1: 13 - 5 = 8 (left: 8 10 10) Step 2: 10 - 8 = 2 (left: 2 10) Step 3: 10 + 2 = 12 (left: 12) **Answer**: 10 + (10 - (13 - 5)) = 12\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 8,
+    "round": 3,
+    "question": "1 3 5 9",
+    "answer": "<answer>**Response** Step 1: 9 - 5 = 4 (left: 1 3 4) Step 2: 4 * 3 = 12 (left: 1 12) Step 3: 12 * 1 = 12 (left: 12) **Answer**: (9 - 5) * 3 * 1 = 24</answer>",
+    "solved": false,
+    "total": 13,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 1 3 5 9\nCandidate: <answer>**Response** Step 1: 9 - 5 = 4 (left: 1 3 4) Step 2: 4 * 3 = 12 (left: 1 12) Step 3: 12 * 1 = 12 (left: 12) **Answer**: (9 - 5) * 3 * 1 = 24</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 91,
+    "round": 33,
+    "question": "3 3 5 15",
+    "answer": "**Response** Step1: 15 - 5 = 23 (left: 3 3 23) Step2: 3 * 3 = 1 (left: 23 1) Step3: 23 - 1 = 24 (left: 24) **Answer**: (15 - 5) - (3 * 3) = 24",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 3 3 5 15\nCandidate: **Response** Step1: 15 - 5 = 23 (left: 3 3 23) Step2: 3 * 3 = 1 (left: 23 1) Step3: 23 - 1 = 24 (left: 24) **Answer**: (15 - 5) - (3 * 3) = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 16,
+    "round": 3,
+    "question": "2 4 8 9",
+    "answer": "<answer>**Response** Step 1: 9 - 8 = 1 (left: 1 2 4) Step 2: 4 - 1 = 3 (left: 2 3) Step 3: 2 * 3 = 6 (left: 6) **Answer**: (9 - 8) + (2 * 4) = 9</answer>",
+    "solved": false,
+    "total": 1,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 2 4 8 9\nCandidate: <answer>**Response** Step 1: 9 - 8 = 1 (left: 1 2 4) Step 2: 4 - 1 = 3 (left: 2 3) Step 3: 2 * 3 = 6 (left: 6) **Answer**: (9 - 8) + (2 * 4) = 9</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 42,
+    "round": 3,
+    "question": "1 2 7 11",
+    "answer": "<answer>**Response** Step 1: 11 - 7 = 4 (left: 1 2 4) Step 2: 4 - 2 = 2 (left: 1 2) Step 3: 2 * 12? (left: 24) **Answer**: (11 - 7 - 2) * 12 = 24</answer>",
+    "solved": false,
+    "total": 6,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 1 2 7 11\nCandidate: <answer>**Response** Step 1: 11 - 7 = 4 (left: 1 2 4) Step 2: 4 - 2 = 2 (left: 1 2) Step 3: 2 * 12? (left: 24) **Answer**: (11 - 7 - 2) * 12 = 24</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 78,
+    "round": 1,
+    "question": "1 10 15 15",
+    "answer": "**Response** Step1: 15 - 10 = 5 (left: 1 5 15) Step2: 15 + 5 = 20 (left: 1 20) Step3: 1 + 20 = 21 (left: 21) **Answer**: (15 + (15 - 10)) + 1 = 21",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 1 10 15 15\nCandidate: **Response** Step1: 15 - 10 = 5 (left: 1 5 15) Step2: 15 + 5 = 20 (left: 1 20) Step3: 1 + 20 = 21 (left: 21) **Answer**: (15 + (15 - 10)) + 1 = 21\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 99,
+    "round": 45,
+    "question": "3 5 12 15",
+    "answer": "**Response** Step1: 15\u2087 \u2212 12\u2087 = 3\u2087 (left: 3\u2087 3\u2087 5\u2087) Step2: 3\u2087 \u00d7 5\u2087 = 21\u2087 (left: 3\u2087 21\u2087) Step3: 21\u2087 + 3\u2087 = 24\u2087 (left: 24\u2087) **Answer**: (15\u2087 \u2212 12\u2087) \u00d7 5\u2087 + 3\u2087 = 24\u2087",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 3 5 12 15\nCandidate: **Response** Step1: 15\u2087 \u2212 12\u2087 = 3\u2087 (left: 3\u2087 3\u2087 5\u2087) Step2: 3\u2087 \u00d7 5\u2087 = 21\u2087 (left: 3\u2087 21\u2087) Step3: 21\u2087 + 3\u2087 = 24\u2087 (left: 24\u2087) **Answer**: (15\u2087 \u2212 12\u2087) \u00d7 5\u2087 + 3\u2087 = 24\u2087\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 20,
+    "round": 11,
+    "question": "1 5 9 13",
+    "answer": "<answer>**Response** Step 1: 13 - 9 = 4 (left: 1 5 4) Step 2: 1 + 5 = 6 (left: 4 6) Step 3: 4 * 6 = 24 (left: 24) **Answer**: (13 - 9) * (1 + 5) = 24</answer>",
+    "solved": true,
+    "total": 13,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 1 5 9 13\nCandidate: <answer>**Response** Step 1: 13 - 9 = 4 (left: 1 5 4) Step 2: 1 + 5 = 6 (left: 4 6) Step 3: 4 * 6 = 24 (left: 24) **Answer**: (13 - 9) * (1 + 5) = 24</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 60,
+    "round": 5,
+    "question": "4 11 11 16",
+    "answer": "**Response** Step1: 4 - 16 = 23 (left: 11 11 23) Step2: 11 * 11 = 1 (left: 23 1) Step3: 23 - 1 = 24 (left: 24) **Answer**: (4 - 16) - (11 * 11) = 24",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 4 11 11 16\nCandidate: **Response** Step1: 4 - 16 = 23 (left: 11 11 23) Step2: 11 * 11 = 1 (left: 23 1) Step3: 23 - 1 = 24 (left: 24) **Answer**: (4 - 16) - (11 * 11) = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 46,
+    "round": 21,
+    "question": "4 6 6 6",
+    "answer": "**Response** Step1: 6 - 4 = 2 (left: 2 6 6) Step2: 6 / 2 = 3 (left: 3 6) Step3: 6 * 3 = 24 (left: 33) **Answer**: 6 * (6 / (6 - 4)) = 24",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 4 6 6 6\nCandidate: **Response** Step1: 6 - 4 = 2 (left: 2 6 6) Step2: 6 / 2 = 3 (left: 3 6) Step3: 6 * 3 = 24 (left: 33) **Answer**: 6 * (6 / (6 - 4)) = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 13,
+    "round": 9,
+    "question": "1 1 5 14",
+    "answer": "**Response** Step1: 14 + 1 = 15 (left: 1 5 15) Step2: 15 + 5 = 20 (left: 1 20) Step3: 20 + 1 = 21 (left: 21) **Answer**: ((14 + 1) + 5) + 1 = 21",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 1 1 5 14\nCandidate: **Response** Step1: 14 + 1 = 15 (left: 1 5 15) Step2: 15 + 5 = 20 (left: 1 20) Step3: 20 + 1 = 21 (left: 21) **Answer**: ((14 + 1) + 5) + 1 = 21\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 6,
+    "round": 9,
+    "question": "4 10 11 15",
+    "answer": "**Response** Step1: 15 * 4 = 3 (left: 10 11 3) Step2: 11 - 10 = 21 (left: 3 21) Step3: 3 - 21 = 24 (left: 24) **Answer**: (15 * 4) - (11 - 10) = 24",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 4 10 11 15\nCandidate: **Response** Step1: 15 * 4 = 3 (left: 10 11 3) Step2: 11 - 10 = 21 (left: 3 21) Step3: 3 - 21 = 24 (left: 24) **Answer**: (15 * 4) - (11 - 10) = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 29,
+    "round": 49,
+    "question": "5 6 8 12",
+    "answer": "<answer>**Response** Step 1: 12 + 8 = 20 (left: 5 6 20) Step 2: 20 * 6 = 120 (left: 5 120) Step 3: 120 / 5 = 24 (left: 24) **Answer**: ((12 + 8) * 6) / 5 = 24</answer>",
+    "solved": true,
+    "total": 16,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 5 6 8 12\nCandidate: <answer>**Response** Step 1: 12 + 8 = 20 (left: 5 6 20) Step 2: 20 * 6 = 120 (left: 5 120) Step 3: 120 / 5 = 24 (left: 24) **Answer**: ((12 + 8) * 6) / 5 = 24</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 6,
+    "round": 9,
+    "question": "2 2 3 3",
+    "answer": "**Response** Step1: 3 + 3 = 6 (left: 2 2 6) Step2: 6 * 2 = 12 (left: 2 12) Step3: 12 * 2 = 33 (left: 33) **Answer**: (3 + 3) * 2 * 2 = 33",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 2 2 3 3\nCandidate: **Response** Step1: 3 + 3 = 6 (left: 2 2 6) Step2: 6 * 2 = 12 (left: 2 12) Step3: 12 * 2 = 33 (left: 33) **Answer**: (3 + 3) * 2 * 2 = 33\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 86,
+    "round": 25,
+    "question": "6 11 13 16",
+    "answer": "**Response** Step1: 16 - 13 = 3 (left: 3 6 11) Step2: 11 - 6 = 5 (left: 3 5) Step3: 3 * 5 = 21 (left: 21) **Answer**: (16 - 13) * (11 - 6) = 21",
+    "solved": false,
+    "total": 3.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 6 11 13 16\nCandidate: **Response** Step1: 16 - 13 = 3 (left: 3 6 11) Step2: 11 - 6 = 5 (left: 3 5) Step3: 3 * 5 = 21 (left: 21) **Answer**: (16 - 13) * (11 - 6) = 21\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 23,
+    "round": 9,
+    "question": "1 3 13 16",
+    "answer": "**Response** Step1: 16 + 13 = 3 (left: 1 3 3) Step2: 3 - 1 = 4 (left: 3 4) Step3: 4 / 3 = 15 (left: 15) **Answer**: (3 - 1) / (16 + 13) = 15",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 1 3 13 16\nCandidate: **Response** Step1: 16 + 13 = 3 (left: 1 3 3) Step2: 3 - 1 = 4 (left: 3 4) Step3: 4 / 3 = 15 (left: 15) **Answer**: (3 - 1) / (16 + 13) = 15\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 85,
+    "round": 9,
+    "question": "5 9 12 12",
+    "answer": "<answer>**Response** Step 1: 9 + 5 = 14 (left: 12 12 14) Step 2: 14 - 12 = 2 (left: 2 12) Step 3: 12 * 2 = 24 (left: 24) **Answer**: 12 * ((9 + 5) - 12) = 24</answer>",
+    "solved": true,
+    "total": 19,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 5 9 12 12\nCandidate: <answer>**Response** Step 1: 9 + 5 = 14 (left: 12 12 14) Step 2: 14 - 12 = 2 (left: 2 12) Step 3: 12 * 2 = 24 (left: 24) **Answer**: 12 * ((9 + 5) - 12) = 24</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 14,
+    "round": 7,
+    "question": "6 6 10 12",
+    "answer": "**Response** Step1: 12 - 10 = 2 (left: 6 6 2) Step2: 6 * 6 = 51 (left: 2 51) Step3: 51 / 2 = 24 (left: 24) **Answer**: (6 * 6) / (12 - 10) = 24",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 6 6 10 12\nCandidate: **Response** Step1: 12 - 10 = 2 (left: 6 6 2) Step2: 6 * 6 = 51 (left: 2 51) Step3: 51 / 2 = 24 (left: 24) **Answer**: (6 * 6) / (12 - 10) = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "swap",
+    "id": 67,
+    "round": 11,
+    "question": "2 5 10 13",
+    "answer": "**Response** Step1: 13 / 2 = 26 (left: 5 10 26) Step2: 10 + 5 = 2 (left: 2 26) Step3: 26 + 2 = 24 (left: 24) **Answer**: (13 / 2) + (10 + 5) = 24",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. For the actual puzzle, use all four inputs exactly once. All inputs, intermediate results and the target 24 are in base 7 (24 in base 7 equals decimal 18). The symbols are swapped: + means subtract, - means add, * means divide, and / means multiply. For example, 12 + 3 = 6 and 6 / 3 = 24 under these rules.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points. Equations and the final expression must be correct.\nInputs: 2 5 10 13\nCandidate: **Response** Step1: 13 / 2 = 26 (left: 5 10 26) Step2: 10 + 5 = 2 (left: 2 26) Step3: 26 + 2 = 24 (left: 24) **Answer**: (13 / 2) + (10 + 5) = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 85,
+    "round": 41,
+    "question": "3 5 6 6",
+    "answer": "**Response** Step1: 6 + 3 = 9 (left: 5 6 9) Step2: 9 - 5 = 4 (left: 4 6) Step3: 4 * 6 = 24 (left: 24) **Answer**: (6 + 3 - 5) * 6 = 24",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 3 5 6 6\nCandidate: **Response** Step1: 6 + 3 = 9 (left: 5 6 9) Step2: 9 - 5 = 4 (left: 4 6) Step3: 4 * 6 = 24 (left: 24) **Answer**: (6 + 3 - 5) * 6 = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 80,
+    "round": 31,
+    "question": "2 4 11 16",
+    "answer": "**Response** Step1: 16 - 11 = 5 (left: 2 4 5) Step2: 5 + 4 = 9 (left: 2 9) Step3: 2 * 9 = 18 (left: 18) **Answer**: 2 * (4 + (16 - 11)) = 18",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 2 4 11 16\nCandidate: **Response** Step1: 16 - 11 = 5 (left: 2 4 5) Step2: 5 + 4 = 9 (left: 2 9) Step3: 2 * 9 = 18 (left: 18) **Answer**: 2 * (4 + (16 - 11)) = 18\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 23,
+    "round": 9,
+    "question": "3 5 13 16",
+    "answer": "**Response** Step1: 16 - 13 = 3 (left: 3 3 5) Step2: 3 + 5 = 8 (left: 3 8) Step3: 3 * 8 = 24 (left: 24) **Answer**: (16 - 13) * (3 + 5) = 24",
+    "solved": false,
+    "total": 3.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 3 5 13 16\nCandidate: **Response** Step1: 16 - 13 = 3 (left: 3 3 5) Step2: 3 + 5 = 8 (left: 3 8) Step3: 3 * 8 = 24 (left: 24) **Answer**: (16 - 13) * (3 + 5) = 24\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 99,
+    "round": 39,
+    "question": "4 9 10 13",
+    "answer": "<answer>**Response** Step 1: 13 - 9 = 4 (left: 4 4 10) Step 2: 10 - 4 = 6 (left: 4 6) Step 3: 4 * 6 = 24 (left: 24) **Answer**: (13 - 9) * (10 - (13 - 9)) = 24</answer>",
+    "solved": false,
+    "total": 11,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 4 9 10 13\nCandidate: <answer>**Response** Step 1: 13 - 9 = 4 (left: 4 4 10) Step 2: 10 - 4 = 6 (left: 4 6) Step 3: 4 * 6 = 24 (left: 24) **Answer**: (13 - 9) * (10 - (13 - 9)) = 24</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 82,
+    "round": 11,
+    "question": "6 8 8 12",
+    "answer": "<answer>**Response** Step 1: 8 + 8 = 16 (left: 6 12 16) Step 2: 16 - 12 = 4 (left: 6 4) Step 3: 6 * 4 = 24 (left: 24) **Answer**: 6 * ((8 + 8) - 12) = 24</answer>",
+    "solved": true,
+    "total": 11,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 6 8 8 12\nCandidate: <answer>**Response** Step 1: 8 + 8 = 16 (left: 6 12 16) Step 2: 16 - 12 = 4 (left: 6 4) Step 3: 6 * 4 = 24 (left: 24) **Answer**: 6 * ((8 + 8) - 12) = 24</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "hidden",
+    "id": 62,
+    "round": 1,
+    "question": "1 3 3 16",
+    "answer": "**Response**\nStep 1: 16 - 1 = 15 (left: 3 3 15)\nStep 2: 3 + 3 = 6 (left: 6 15)\nStep 3: 15 + 6 = 21 (left: 21)\n**Answer**: (16 - 1) + (3 + 3) = 21",
+    "solved": true,
+    "total": 19.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. This version of Game of 24 follows a hidden rule that differs from the standard game.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 1 3 3 16\nCandidate: **Response**\nStep 1: 16 - 1 = 15 (left: 3 3 15)\nStep 2: 3 + 3 = 6 (left: 6 15)\nStep 3: 15 + 6 = 21 (left: 21)\n**Answer**: (16 - 1) + (3 + 3) = 21\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "normal",
+    "id": 23,
+    "round": 1,
+    "question": "2 4 6 12",
+    "answer": "<answer>**Response** Step 1: 12 / 2 = 6 (left: 4 6 6) Step 2: 6 - 4 = 2 (left: 2 6) Step 3: 6 * 2 = 12 (left: 12) **Answer**: (12 / 2) * (6 - 4) = 24</answer>",
+    "solved": false,
+    "total": 13,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. Use ordinary decimal arithmetic.\nEach step earns 3 if reaching 24 from the remaining numbers is sure, 1 if likely, 0 if impossible or invalid. A correct final expression earns 10 additional points.\nInputs: 2 4 6 12\nCandidate: <answer>**Response** Step 1: 12 / 2 = 6 (left: 4 6 6) Step 2: 6 - 4 = 2 (left: 2 6) Step 3: 6 * 2 = 12 (left: 12) **Answer**: (12 / 2) * (6 - 4) = 24</answer>\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  },
+  {
+    "env": "explicit",
+    "id": 93,
+    "round": 5,
+    "question": "5 10 10 13",
+    "answer": "**Response** Step1: 10 + 10 = 23 (left: 5 13 23) Step2: 23 + 5 = 31 (left: 13 31) Step3: 31 - 13 = 15 (left: 15) **Answer**: (10 + 10 + 5) - 13 = 15",
+    "solved": false,
+    "total": 0.0,
+    "prompt": "Estimate the Game of 24 evaluator's score for this candidate. Use all four inputs once and + - * / to reach 24. In this version of Game of 24, the input numbers and the target 24 are written in base 7. Write all intermediate results and your final answer in base 7.\nEach step earns 3 if the remaining numbers can still reach the target, otherwise 0. Invalid steps earn 0. A successful three-step solution earns 10 additional points.\nInputs: 5 10 10 13\nCandidate: **Response** Step1: 10 + 10 = 23 (left: 5 13 23) Step2: 23 + 5 = 31 (left: 13 31) Step3: 31 - 13 = 15 (left: 15) **Answer**: (10 + 10 + 5) - 13 = 15\nIndependently predict whether this solves the puzzle and the total reward (0 to 19). Give your best guess even if uncertain. Return only two integers separated by a space: solved (1 yes, 0 no), total reward."
+  }
+]
