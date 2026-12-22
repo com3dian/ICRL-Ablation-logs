@@ -168,21 +168,18 @@ SUDOKU_ENVS = {f"sudoku_k{k}": dict(k=k, description=f"Sudoku 9x9, {k} blank cel
 FORMAT_FILE = HERE / "configs" / "sudoku_format.txt"   # replaces the few-shot file
 MAX_REWARD = 100
 
-# instructions: same wording as the Game of 24 ones, adapted to one total reward and a list of filled cells
+# Keep the instructions identical across conditions. Only history entries carry scores.
 _FMT = "<answer>r1c1=?, r1c2=?, ...</answer>"
+initial_instruction = "Solve the Sudoku puzzle."
 exploitation_instruction = (
-    "Instruction: You will be given multiple <attempt>…</attempt> examples, each showing a candidate Response, "
-    "and the Reward of the Response. Your task: Based on the previous attempts, try your best to "
-    f"produce a response that can achieve higher rewards, and put it in `{_FMT}` format.")
+    "Use the previous attempts to give your best solution to the puzzle. "
+    "You may reuse an earlier answer if you believe it is correct.")
 exploration_instruction = (
-    "Instruction: Examine all the `<attempt>…</attempt>` examples, each showing a candidate Response and its "
-    "Reward.  Provide a response that is different from every single one of the previous attempts demonstrated "
-    "in the context, while making sure it correctly follows the task instruction. Make sure the response "
-    f"correctly follows the task instruction, and put it in `{_FMT}` format.")
+    "Try a different approach to solving the puzzle. "
+    "Your answer may match an earlier attempt if you reach the same solution.")
 format_instruction = (
-    f" Only make one attempt, and put your answer in `{_FMT}` format: one entry for every cell listed in "
-    "\"Cells to fill\", each `r<row>c<column>=<digit 1-9>`, separated by commas. Whether the answer is correct "
-    "or not, do not try again. \n")
+    f" Give one answer in `{_FMT}` format. Include exactly one entry for each cell listed in "
+    "\"Cells to fill\". Use `r<row>c<column>=<digit 1-9>` and separate entries with commas.\n")
 
 _ENTRY_RE = re.compile(r"r\s*([1-9])\s*c\s*([1-9])\s*=\s*(\d)", re.IGNORECASE)
 

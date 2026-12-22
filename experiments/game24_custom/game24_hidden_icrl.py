@@ -250,7 +250,10 @@ def build_prompt(few_shot, sample, round_idx, args):
         prompt += format_attempt(demo, args)
     prompt += "<instructions>\n"
     ins = gamebox24 if args.env in GAMEBOX_ENVS else sudoku if is_sudoku else globals_instr
-    prompt += ins.exploitation_instruction if round_idx % 2 == 1 else ins.exploration_instruction
+    if is_sudoku and not demos:
+        prompt += sudoku.initial_instruction
+    else:
+        prompt += ins.exploitation_instruction if round_idx % 2 == 1 else ins.exploration_instruction
     if args.extra_instruction:
         prompt += " " + args.extra_instruction
     prompt += ins.format_instruction

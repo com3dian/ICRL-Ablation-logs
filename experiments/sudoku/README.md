@@ -21,8 +21,9 @@ The ICRL loop itself is the shared runner `../game24_custom/game24_hidden_icrl.p
 - **Prompt:** the grid with row and column labels, plus the list of cells to fill.
   - The model answers `<answer>r1c1=?, r1c2=?, ...</answer>` with one entry per blank.
   - It may reason in free text first. Only the parsed entries go into the history.
-- **Explore and exploit instructions:** the same wording as the Game of 24 instructions.
-  - Odd rounds exploit, even rounds explore.
+- **Default instructions:** both conditions use identical wording. For a fixed history, only the reward lines differ.
+  - With no visible history (including round 0), the model simply solves the puzzle.
+  - Odd rounds use earlier attempts to find the best solution. Even rounds encourage a different approach. Both allow the same correct answer.
   - 100 puzzles × 51 rounds.
   - Each puzzle has its own context.
 
@@ -38,7 +39,9 @@ reward       = round(100 × #scored units complete with digits 1–9 / #scored u
 - `reward = 100` ⇔ solved, because the solution is unique. The code asserts this.
 - The model sees only this total. It never sees a per-unit or per-cell breakdown, which would give away which cells are wrong.
 
-## Experiment (Qwen4-35B-A3B UD-IQ4_XS, llama.cpp, thinking off, 4096 max tokens)
+## Original experiment (Qwen4-35B-A3B UD-IQ4_XS, llama.cpp, thinking off, 4096 max tokens)
+
+The results below use the original prompts at commit `84129f0`. Those prompts referred to rewards in both groups, assumed prior attempts even in round 0, and required a different answer during exploration. Start a fresh run to evaluate the revised prompts.
 
 Two groups ran on the same 100 puzzles:
 
