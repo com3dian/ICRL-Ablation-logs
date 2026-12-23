@@ -1,3 +1,9 @@
 ablation/outputs/**/events.jsonl filter=lfs diff=lfs merge=lfs -text
 experiments/game24_custom/outputs/extend10-slurm-45034573_*/*/outputs.json filter=lfs diff=lfs merge=lfs -text
 slurm-game24-base7-extend10-45034573_*.out filter=lfs diff=lfs merge=lfs -text
+experiments/sciworld_custom/outputs/**/events.jsonl filter=lfs diff=lfs merge=lfs -text
+experiments/sudoku/outputs/*_slurm-450*_*/outputs.json filter=lfs diff=lfs merge=lfs -text
+experiments/sudoku/outputs/*_slurm-450*_*/trajectories.jsonl filter=lfs diff=lfs merge=lfs -text
+experiments/sudoku/outputs/*_slurm-450*_*/trajectory.log filter=lfs diff=lfs merge=lfs -text
+slurm-sudoku-*-luna-45054633_*.out filter=lfs diff=lfs merge=lfs -text
+slurm-sudoku-*-luna-45057380_*.out filter=lfs diff=lfs merge=lfs -text
