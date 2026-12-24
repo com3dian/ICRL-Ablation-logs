@@ -6,3 +6,6 @@ Command: python -u -m ablation.run --task sciworld --sciworld-variant moderate30
 Starting sciworld / gpt6luna / numeric / flipped: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/experiments/sciworld_custom/outputs/moderate30/gpt6luna/numeric/flipped/20261223T045732Z-88bd576f
 Monkey Patched ScienceWorldEnv.step
 ScienceWorld BadRequestError: backing up to step 1 in round 4, task 22 (1/5)
+ScienceWorld BadRequestError: backing up to step 1 in round 22, task 22 (1/5)
+ScienceWorld BadRequestError: backing up to step 1 in round 22, task 22 (2/5)
+Finished: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/experiments/sciworld_custom/outputs/moderate30/gpt6luna/numeric/flipped/20261223T045732Z-88bd576f (plot: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/experiments/sciworld_custom/outputs/moderate30/gpt6luna/numeric/flipped/20261223T045732Z-88bd576f/reward.png)

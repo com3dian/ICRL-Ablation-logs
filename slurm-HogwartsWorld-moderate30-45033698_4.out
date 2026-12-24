@@ -1,0 +1,12 @@
+ScienceWorld vocabulary: moderate30
+HogwartsWorld | GPT-6 Luna | effort none | reward random
+Local prerequisites and random-reward feedback ready; credentials were not printed.
+Job 45033698 on node223; repository: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload
+Command: python -u -m ablation.run --task sciworld --sciworld-variant moderate30 --provider cliproxy --model gpt6luna --feedback numeric --reward-polarity random --random-reward-seed 0 --samples 29 --rounds 40 --bootstrap-attempts 2 --max-env-steps 15 --max-tokens 1000 --variation-idx 0 --simplifications easy
+Starting sciworld / gpt6luna / numeric / random: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/experiments/sciworld_custom/outputs/moderate30/gpt6luna/numeric/random/20261223T151206Z-6cb7c8e7
+Monkey Patched ScienceWorldEnv.step
+ScienceWorld BadRequestError: backing up to step 1 in round 7, task 23 (1/5)
+ScienceWorld BadRequestError: backing up to step 1 in round 14, task 9 (1/5)
+ScienceWorld BadRequestError: backing up to step 1 in round 16, task 3 (1/5)
+ScienceWorld BadRequestError: retrying step 1 in round 30, task 23 in 5s (1/3)
+Finished: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/experiments/sciworld_custom/outputs/moderate30/gpt6luna/numeric/random/20261223T151206Z-6cb7c8e7 (plot: /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/experiments/sciworld_custom/outputs/moderate30/gpt6luna/numeric/random/20261223T151206Z-6cb7c8e7/reward.png)
