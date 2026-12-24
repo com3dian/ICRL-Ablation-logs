@@ -1,0 +1,7 @@
+env=sudoku_k35 (Sudoku 9x9, 35 blank cells, unique solution), 10 puzzles, 5 rounds -> experiments/sudoku/outputs/initial-45063173-n10/sudoku_k35_thinking-none_noreward_cliproxy_gpt-6-luna_20261223_112013_empty_initial-45063173-n10 (resumed: 6 attempts already done)
+round   0 [explore] mean reward  73.40 / 100  solve 60.0%  solved-at-least-once 60.0%  truncated 0  (140.7s, longest prompt 1367 chars)
+round   1 [exploit] mean reward  77.00 / 100  solve 50.0%  solved-at-least-once 70.0%  truncated 0  (402.1s, longest prompt 1367 chars)
+round   2 [explore] mean reward  49.30 / 100  solve 30.0%  solved-at-least-once 70.0%  truncated 0  (498.0s, longest prompt 1367 chars)
+round   3 [exploit] mean reward  78.60 / 100  solve 60.0%  solved-at-least-once 80.0%  truncated 0  (478.6s, longest prompt 1367 chars)
+round   4 [explore] mean reward  84.00 / 100  solve 50.0%  solved-at-least-once 90.0%  truncated 0  (395.9s, longest prompt 1367 chars)
+done. round 0 (no rewards in context yet) mean reward 73.40, last round 84.00. Results in experiments/sudoku/outputs/initial-45063173-n10/sudoku_k35_thinking-none_noreward_cliproxy_gpt-6-luna_20261223_112013_empty_initial-45063173-n10

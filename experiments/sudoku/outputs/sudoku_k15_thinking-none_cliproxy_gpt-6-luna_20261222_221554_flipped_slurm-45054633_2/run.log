@@ -44,3 +44,11 @@ round  41 [exploit] mean reward  98.07 / 100  solve 86.0%  solved-at-least-once 
 round  42 [explore] mean reward  98.82 / 100  solve 91.0%  solved-at-least-once 100.0%  truncated 0  (429.4s, longest prompt 8450 chars)
 round  43 [exploit] mean reward  98.29 / 100  solve 88.0%  solved-at-least-once 100.0%  truncated 0  (392.9s, longest prompt 8628 chars)
 round  44 [explore] mean reward  99.05 / 100  solve 93.0%  solved-at-least-once 100.0%  truncated 0  (412.4s, longest prompt 8788 chars)
+env=sudoku_k15 (Sudoku 9x9, 15 blank cells, unique solution), 100 puzzles, 51 rounds -> experiments/sudoku/outputs/sudoku_k15_thinking-none_cliproxy_gpt-6-luna_20261222_221554_flipped_slurm-45054633_2 (resumed: 4500 attempts already done)
+round  45 [exploit] mean reward  98.08 / 100  solve 90.0%  solved-at-least-once 100.0%  truncated 0  (392.2s, longest prompt 8965 chars)
+round  46 [explore] mean reward  97.88 / 100  solve 88.0%  solved-at-least-once 100.0%  truncated 0  (411.6s, longest prompt 9124 chars)
+round  47 [exploit] mean reward  98.54 / 100  solve 89.0%  solved-at-least-once 100.0%  truncated 0  (373.3s, longest prompt 9302 chars)
+round  48 [explore] mean reward  98.37 / 100  solve 89.0%  solved-at-least-once 100.0%  truncated 0  (395.7s, longest prompt 9462 chars)
+round  49 [exploit] mean reward  98.36 / 100  solve 88.0%  solved-at-least-once 100.0%  truncated 0  (377.6s, longest prompt 9639 chars)
+round  50 [explore] mean reward  98.08 / 100  solve 88.0%  solved-at-least-once 100.0%  truncated 0  (389.8s, longest prompt 9798 chars)
+done. round 0 (no rewards in context yet) mean reward 98.86, last round 98.08. Results in experiments/sudoku/outputs/sudoku_k15_thinking-none_cliproxy_gpt-6-luna_20261222_221554_flipped_slurm-45054633_2

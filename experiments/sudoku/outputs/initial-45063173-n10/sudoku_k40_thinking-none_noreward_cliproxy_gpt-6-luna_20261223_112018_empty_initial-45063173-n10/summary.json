@@ -1,0 +1,47 @@
+[
+  {
+    "round": 0,
+    "mode": "explore",
+    "mean_reward": 62.0,
+    "solve_rate": 0.2,
+    "prompt_chars_max": 1392,
+    "seconds": 195.4,
+    "truncated": 0
+  },
+  {
+    "round": 1,
+    "mode": "exploit",
+    "mean_reward": 61.1,
+    "solve_rate": 0.2,
+    "prompt_chars_max": 1392,
+    "seconds": 467.6,
+    "truncated": 0
+  },
+  {
+    "round": 2,
+    "mode": "explore",
+    "mean_reward": 64.4,
+    "solve_rate": 0.2,
+    "prompt_chars_max": 1392,
+    "seconds": 467.3,
+    "truncated": 0
+  },
+  {
+    "round": 3,
+    "mode": "exploit",
+    "mean_reward": 61.8,
+    "solve_rate": 0.3,
+    "prompt_chars_max": 1392,
+    "seconds": 480.3,
+    "truncated": 0
+  },
+  {
+    "round": 4,
+    "mode": "explore",
+    "mean_reward": 72.6,
+    "solve_rate": 0.3,
+    "prompt_chars_max": 1392,
+    "seconds": 406.7,
+    "truncated": 0
+  }
+]
