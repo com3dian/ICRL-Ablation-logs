@@ -38,7 +38,8 @@ def write_json_atomic(path: Path, value: dict, *, durable: bool = True, indent: 
 class EventLog:
     def __init__(self, task: str, model_alias: str, feedback: str, config: dict):
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        self.path = OUTPUT_ROOT / task / model_alias / feedback
+        folder = "hogwarts_hard10" if task == "sciworld" and config.get("sciworld_variant") == "hogwarts_hard10" else task
+        self.path = OUTPUT_ROOT / folder / model_alias / feedback
         polarity = config.get("reward_polarity", "normal")
         if polarity != "normal":
             self.path /= polarity

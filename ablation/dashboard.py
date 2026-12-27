@@ -93,7 +93,7 @@ th,td{text-align:left;padding:.55rem;border-bottom:1px solid #e2e8f0;vertical-al
 </style></head><body>
 <h1>ICRL reward ablations</h1><p class="muted">Local runs · refreshes every 2 seconds · curves update after each evaluated puzzle</p>
 <div class="card"><div class="controls">
-<label>Task<select id="task"><option value="game24">Game24</option><option value="creative_writing">Creative Writing</option><option value="sciworld">ScienceWorld</option></select></label>
+<label>Task<select id="task"><option value="game24">Game24</option><option value="creative_writing">Creative Writing</option><option value="sciworld">ScienceWorld</option><option value="hogwarts_hard10">HogwartsWorld Hard 10</option></select></label>
 <label>Uncertainty band<select id="band"><option value="sem">Standard error</option><option value="std">Standard deviation</option><option value="none">None</option></select></label>
 <label>Band multiplier<select id="bandScale"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label>
 <label>Curve<select id="smoothing"><option value="raw">Raw means</option><option value="ema">EMA · all iterations</option><option value="odd">EMA · odd iterations (1, 3, 5, …)</option></select></label>
@@ -101,7 +101,7 @@ th,td{text-align:left;padding:.55rem;border-bottom:1px solid #e2e8f0;vertical-al
 </div>
 <p class="muted">Select runs to overlay within the selected task.</p>
 <div id="run" class="run-list"></div>
-<label class="run-filter"><input id="completedOnly" type="checkbox">Completed runs only (iteration 50 reached)</label>
+<label class="run-filter"><input id="completedOnly" type="checkbox">Completed runs only (Hard 10: 40 rounds, others: 51)</label>
 <div id="legend" class="legend"></div><div id="status" class="meta"></div></div>
 <div class="card"><h2 id="chartTitle">Performance by trial</h2><p id="chartNote" class="muted"></p>
 <canvas id="chart" width="1000" height="330"></canvas></div>
@@ -133,7 +133,7 @@ function syncSelection(){
   const chosen=selectedRuns();
   document.getElementById('legend').innerHTML=chosen.map(r=>`<span><i class="swatch" style="background:${colorFor(r)}"></i>${esc(runLabel(r))}</span>`).join('');
   statusBox.innerHTML=chosen.map(r=>`<p>${esc(r.model)} · ${esc(r.reward_polarity)} · ${esc(r.status)}</p>`).join('');
-  if(!runs.length)statusBox.textContent=completedOnly.checked?'No runs have completed iteration 50 yet.':'No runs yet for this task.';
+  if(!runs.length)statusBox.textContent=completedOnly.checked?'No completed runs yet.':'No runs yet for this task.';
   const previous=eventRun;
   eventPicker.innerHTML=chosen.map(r=>`<option value="${esc(r.id)}">${esc(runLabel(r))}</option>`).join('');
   eventRun=selected.has(previous)?previous:(chosen[0]?.id??'');
@@ -144,7 +144,7 @@ async function refreshRuns(){
   const res=await fetch('/api/runs');
   if(!res.ok)throw new Error('Run list request failed');
   const allRuns=await res.json();
-  runs=allRuns.filter(r=>r.task===taskPicker.value&&(!completedOnly.checked||r.reached_iteration_50));
+  runs=allRuns.filter(r=>r.task===taskPicker.value&&(!completedOnly.checked||r.reached_completion));
   selected=new Set([...selected].filter(id=>runs.some(r=>r.id===id)));
   if(!initialized&&runs.length){selected.add(runs[0].id);initialized=true;}
   const markup=runs.map(r=>`<label><input type="checkbox" value="${esc(r.id)}"${selected.has(r.id)?' checked':''}><span>${esc(r.task)} / ${esc(runLabel(r))} · ${esc(r.status)}</span></label>`).join('');
@@ -342,13 +342,13 @@ def _last_event(path: Path, kind: str | None = None) -> dict | None:
     return None
 
 
-def _reached_iteration_50(run_dir: Path) -> bool:
+def _reached_iteration_50(run_dir: Path, iteration: int = 50) -> bool:
     summary = run_dir / "summary.json"
     if summary.is_file():
         # Rounds are zero-based: a completed iteration 50 means 51 rounds.
-        return json.loads(summary.read_text(encoding="utf-8")).get("rounds_completed", 0) > 50
+        return json.loads(summary.read_text(encoding="utf-8")).get("rounds_completed", 0) > iteration
     event = _last_event(run_dir / "events.jsonl", "round_end")
-    return event is not None and event.get("round", -1) >= 50
+    return event is not None and event.get("round", -1) >= iteration
 
 
 def _run_status(run_dir: Path) -> str:
@@ -388,15 +388,18 @@ def runs():
         for config_file in OUTPUT_ROOT.rglob("config.json"):
             config = json.loads(config_file.read_text(encoding="utf-8"))
             run_dir = config_file.parent
+            hard = config.get("sciworld_variant") == "hogwarts_hard10"
+            reached_50 = _reached_iteration_50(run_dir)
             items.append({
                 "id": str(run_dir.relative_to(OUTPUT_ROOT)),
-                "task": config["task"], "model": config["model"],
+                "task": "hogwarts_hard10" if hard else config["task"], "model": config["model"],
                 "model_alias": config.get("model_alias", config["model"]),
                 "feedback": config["feedback"], "reward_polarity": config.get("reward_polarity", "normal"),
                 "started_at": _started_at(run_dir, config_file),
                 "status": _run_status(run_dir),
                 "finished": (run_dir / "summary.json").exists(),
-                "reached_iteration_50": _reached_iteration_50(run_dir),
+                "reached_iteration_50": reached_50,
+                "reached_completion": reached_50 or (hard and _reached_iteration_50(run_dir, 39)),
             })
     items.sort(key=lambda item: (item["started_at"], item["id"]), reverse=True)
     return jsonify(items)

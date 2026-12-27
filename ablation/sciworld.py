@@ -159,7 +159,10 @@ def _attempt(env, history, config, settings, client, log, *, sample_id: int, rou
 
 def _attempt_once(env, history, config, settings, client, log, *, sample_id: int, round_idx: int, bootstrap: bool, raw_icl, saved):
     env.reset()
+    hard = settings.get("sciworld_variant") == "hogwarts_hard10"
     task_description = env.env.taskdescription()
+    if hard:
+        task_description = f"You have {settings['max_env_steps']} commands per attempt.\n" + task_description
     reward_polarity = settings.get("reward_polarity", "normal")
     include_rewards = reward_polarity != "empty"
     if bootstrap:
@@ -175,6 +178,8 @@ def _attempt_once(env, history, config, settings, client, log, *, sample_id: int
     else:
         if round_idx % 2 == 0:
             instruction = config.exploration_instruction
+        elif hard:
+            instruction = "Use what you learned from previous attempts." + config.neutral_round_instruction
         elif include_rewards:
             instruction = config.exploitation_instruction
         else:
@@ -231,6 +236,9 @@ def _attempt_once(env, history, config, settings, client, log, *, sample_id: int
         if state.finished:
             break
         feedback = f" (Reward: {format_feedback(shown)})" if include_rewards else ""
+        if hard:
+            messages.append({"role": "user", "content": observation + feedback + "\n" + config.available_actions})
+            continue
         messages.append({
             "role": "user", "content": observation + feedback + "\nAvailable objects: "
             + ", ".join(env.env.get_possible_objects()) + "\n" + config.available_actions,
@@ -249,7 +257,11 @@ def _attempt_once(env, history, config, settings, client, log, *, sample_id: int
 
 
 def run(settings: dict, client, log):
-    SciWorldConfig, load_envs, raw_icl = _original_components()
+    if settings.get("sciworld_variant") == "hogwarts_hard10":
+        from experiments.hogwartsworld_hard10 import load_envs
+        from experiments.hogwartsworld_hard10.runner import Config as SciWorldConfig, raw_icl
+    else:
+        SciWorldConfig, load_envs, raw_icl = _original_components()
     config = SciWorldConfig()
     config.max_env_steps = settings["max_env_steps"]
     config.use_openai_embedding = False
