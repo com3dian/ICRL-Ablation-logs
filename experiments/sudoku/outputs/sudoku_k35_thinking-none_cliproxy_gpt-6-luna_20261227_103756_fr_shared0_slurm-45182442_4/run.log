@@ -1,0 +1,17 @@
+env=sudoku_k35 (Sudoku 9x9, 35 blank cells, unique solution), 100 puzzles, 51 rounds -> /home/WUR/lu087/Github/ICRL-Ablation-logs-upload/experiments/sudoku/outputs/sudoku_k35_thinking-none_cliproxy_gpt-6-luna_20261227_103756_fr_shared0_slurm-45182442_4
+Replayed round zero from experiments/sudoku/outputs/sudoku_k35_thinking-none_cliproxy_gpt-6-luna_20261223_164952_numeric_slurm-45067934_0
+round   0 [explore] mean reward  76.91 / 100  solve 44.0%  solved-at-least-once 44.0%  truncated 0  (0.0s, longest prompt 1367 chars)
+round   1 [exploit] mean reward  92.64 / 100  solve 71.0%  solved-at-least-once 71.0%  truncated 0  (887.6s, longest prompt 1818 chars)
+round   2 [explore] mean reward  95.26 / 100  solve 81.0%  solved-at-least-once 81.0%  truncated 0  (640.4s, longest prompt 2155 chars)
+round   3 [exploit] mean reward  98.29 / 100  solve 89.0%  solved-at-least-once 91.0%  truncated 0  (600.7s, longest prompt 2510 chars)
+round   4 [explore] mean reward  98.06 / 100  solve 89.0%  solved-at-least-once 91.0%  truncated 0  (673.3s, longest prompt 2841 chars)
+round   5 [exploit] mean reward  98.88 / 100  solve 93.0%  solved-at-least-once 94.0%  truncated 0  (583.5s, longest prompt 3194 chars)
+round   6 [explore] mean reward  98.95 / 100  solve 93.0%  solved-at-least-once 95.0%  truncated 0  (649.2s, longest prompt 3527 chars)
+round   7 [exploit] mean reward  98.61 / 100  solve 91.0%  solved-at-least-once 95.0%  truncated 0  (577.6s, longest prompt 3880 chars)
+round   8 [explore] mean reward  97.84 / 100  solve 93.0%  solved-at-least-once 96.0%  truncated 0  (659.2s, longest prompt 4215 chars)
+round   9 [exploit] mean reward  99.03 / 100  solve 93.0%  solved-at-least-once 97.0%  truncated 0  (595.8s, longest prompt 4563 chars)
+round  10 [explore] mean reward  98.77 / 100  solve 92.0%  solved-at-least-once 97.0%  truncated 0  (642.4s, longest prompt 4898 chars)
+round  11 [exploit] mean reward  98.69 / 100  solve 92.0%  solved-at-least-once 97.0%  truncated 0  (586.6s, longest prompt 5251 chars)
+round  12 [explore] mean reward  98.77 / 100  solve 92.0%  solved-at-least-once 97.0%  truncated 0  (604.7s, longest prompt 5586 chars)
+round  13 [exploit] mean reward  98.81 / 100  solve 93.0%  solved-at-least-once 97.0%  truncated 0  (557.3s, longest prompt 5939 chars)
+round  14 [explore] mean reward  98.61 / 100  solve 91.0%  solved-at-least-once 97.0%  truncated 0  (779.2s, longest prompt 6274 chars)
