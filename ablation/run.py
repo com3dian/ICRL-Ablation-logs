@@ -21,6 +21,14 @@ DEFAULT_ROUNDS = {"game24": 51, "creative_writing": 51, "sciworld": 40}
 DATA_ROOT = Path(__file__).resolve().parent / "data"
 
 
+def _world_reward_policy(variant):
+    if variant == "hogwarts_hard30":
+        return "hogwarts_hard30_delta_v2"
+    if variant == "hogwarts_hard10":
+        return "hogwarts_hard10_delta_v1"
+    return REWARD_POLICY
+
+
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task", choices=(*TASKS, "all"))
@@ -38,7 +46,7 @@ def parse_args():
     parser.add_argument("--resume", type=Path, help="Resume one unfinished Game24 or ScienceWorld run")
     parser.add_argument("--sciworld-resume-mode", choices=("auto", "strict", "restart-attempt"),
                         help="ScienceWorld resume: replay with fallback (auto, default), require exact replay, or restart only the unfinished attempt")
-    parser.add_argument("--sciworld-variant", choices=("hogwarts_hard10",))
+    parser.add_argument("--sciworld-variant", choices=("hogwarts_hard10", "hogwarts_hard30"))
     parser.add_argument("--sciworld-tasks", nargs="+", help="Exact ScienceWorld task names; defaults to the original sorted 29-task selection")
     parser.add_argument("--variation-idx", type=int, help="ScienceWorld variation index (default: 0)")
     parser.add_argument("--sciworld-split", choices=("train", "dev", "test"),
@@ -88,15 +96,18 @@ def parse_args():
     tasks = TASKS if args.task == "all" else (args.task,)
     if "sciworld" not in tasks and (args.sciworld_variant or args.sciworld_split or args.sciworld_tasks or args.variation_idx is not None or args.simplifications is not None):
         parser.error("ScienceWorld selection options require --task sciworld or all")
-    if args.sciworld_variant == "hogwarts_hard10":
-        from experiments.hogwartsworld_hard10 import TASKS as hard_tasks
+    if args.sciworld_variant in ("hogwarts_hard10", "hogwarts_hard30"):
+        if args.sciworld_variant == "hogwarts_hard30":
+            from experiments.hogwartsworld_hard30 import TASKS as hard_tasks
+        else:
+            from experiments.hogwartsworld_hard10 import TASKS as hard_tasks
         if args.sciworld_split or args.simplifications is not None:
-            parser.error("Hard 10 does not use splits or simplifications")
+            parser.error("HogwartsWorld does not use splits or simplifications")
         if args.samples and args.samples > len(hard_tasks):
-            parser.error("Hard 10 has ten tasks")
+            parser.error(f"{args.sciworld_variant} has {len(hard_tasks)} tasks")
         for name in args.sciworld_tasks or []:
             if name not in hard_tasks:
-                parser.error(f"Unknown Hard 10 task {name}")
+                parser.error(f"Unknown HogwartsWorld task {name}")
     if args.sciworld_tasks:
         if "sciworld" not in tasks or len(set(args.sciworld_tasks)) != len(args.sciworld_tasks):
             parser.error("--sciworld-tasks requires ScienceWorld and unique task names")
@@ -138,7 +149,8 @@ def _resume_settings(run_dir: Path, game24_data: Path | None = None) -> dict:
     if settings["task"] == "sciworld":
         if game24_data is not None:
             raise ValueError("--game24-data does not apply to ScienceWorld")
-        expected = "hogwarts_hard10_delta_v1" if settings.get("sciworld_variant") == "hogwarts_hard10" else REWARD_POLICY
+        variant = settings.get("sciworld_variant")
+        expected = _world_reward_policy(variant)
         if settings.get("sciworld_reward_policy") != expected:
             raise ValueError("This ScienceWorld run predates the corrected reward policy; start a new matched run")
         for package, saved_version in settings.get("sciworld_dependencies", {}).items():
@@ -228,17 +240,18 @@ def main():
                     "max_env_steps": args.max_env_steps,
                 }
                 if task == "sciworld":
-                    hard = args.sciworld_variant == "hogwarts_hard10"
+                    hard = args.sciworld_variant in ("hogwarts_hard10", "hogwarts_hard30")
                     if hard:
-                        settings.update(sciworld_variant=args.sciworld_variant, prompt_variant="hogwarts_hard10_v1",
-                                        samples=args.samples or 10, sciworld_prompt_policy="matched_instructions_v1")
+                        settings.update(sciworld_variant=args.sciworld_variant, prompt_variant=("hogwarts_hard30_v2" if args.sciworld_variant == "hogwarts_hard30" else "hogwarts_hard10_v1"),
+                                        samples=args.samples or (30 if args.sciworld_variant == "hogwarts_hard30" else 10),
+                                        sciworld_prompt_policy="matched_instructions_v1")
                     settings.update(sciworld_tasks=args.sciworld_tasks,
                                     variation_idx=args.variation_idx if args.variation_idx is not None else 0,
                                     simplifications="none" if hard else args.simplifications if args.simplifications is not None else "easy",
                                     sciworld_split=args.sciworld_split,
                                     sciworld_dependencies={} if hard else {p: version(p) for p in
                                                           ("scienceworld", "sentence-transformers", "transformers", "nltk")},
-                                    sciworld_reward_policy="hogwarts_hard10_delta_v1" if hard else REWARD_POLICY,
+                                    sciworld_reward_policy=_world_reward_policy(args.sciworld_variant),
                                     sciworld_api400_backtracks=API400_BACKTRACK_LIMIT,
                                     sciworld_first_step_400_retry_delays=list(API400_FIRST_STEP_RETRY_DELAYS))
                     if args.sciworld_tasks:
