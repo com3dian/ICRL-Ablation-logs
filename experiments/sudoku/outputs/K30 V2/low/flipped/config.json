@@ -1,0 +1,18 @@
+{
+  "env": "sudoku_k30",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "temperature": null,
+  "top_p": null,
+  "max_tokens": 8192,
+  "num_samples": 100,
+  "prompt_variant": "official",
+  "max_attempts_in_context": null,
+  "condition": "flipped",
+  "no_reward": false,
+  "random_reward_seed": 0,
+  "concurrency": 16,
+  "planned_rounds": 51,
+  "completed_rounds": 8,
+  "partial_attempts": 38
+}
