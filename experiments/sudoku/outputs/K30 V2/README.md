@@ -1,5 +1,7 @@
 # K30 V2
 
+[View the continuation through round 50 and the partial flipped run](continuation/).
+
 GPT-6 Luna attempted 100 Sudoku puzzles with 30 blanks per puzzle. Each reasoning setting used its own shared round 0. Odd rounds prompted exploitation and even rounds after round 0 prompted exploration.
 
 These runs stopped early. Solve rates below cover the last complete round in each run. The partial column counts saved attempts from the following round.
