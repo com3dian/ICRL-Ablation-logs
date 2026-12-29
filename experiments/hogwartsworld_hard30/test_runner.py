@@ -13,6 +13,17 @@ from .audit import paths
 
 
 class Runner(unittest.TestCase):
+    def test_old_policy_cannot_resume(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old = {
+                "task": "sciworld",
+                "sciworld_variant": "hogwarts_hard30",
+                "sciworld_reward_policy": "hogwarts_hard30_delta_v2",
+            }
+            (Path(tmp) / "config.json").write_text(json.dumps(old))
+            with self.assertRaisesRegex(ValueError, "reward policy"):
+                run._resume_settings(Path(tmp))
+
     def test_polarities_and_resume(self):
         with (
             tempfile.TemporaryDirectory() as tmp,
@@ -58,8 +69,8 @@ class Runner(unittest.TestCase):
                 )
                 config = json.loads((directory / "config.json").read_text())
                 self.assertEqual(config["samples"], 30)
-                self.assertEqual(config["prompt_variant"], "hogwarts_hard30_v2")
-                self.assertEqual(config["sciworld_reward_policy"], "hogwarts_hard30_delta_v2")
+                self.assertEqual(config["prompt_variant"], "hogwarts_hard30_v3")
+                self.assertEqual(config["sciworld_reward_policy"], "hogwarts_hard30_delta_v3")
                 records = [
                     json.loads(line) for line in (directory / "events.jsonl").read_text().splitlines()
                 ]

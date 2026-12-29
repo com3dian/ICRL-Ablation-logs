@@ -23,7 +23,7 @@ DATA_ROOT = Path(__file__).resolve().parent / "data"
 
 def _world_reward_policy(variant):
     if variant == "hogwarts_hard30":
-        return "hogwarts_hard30_delta_v2"
+        return "hogwarts_hard30_delta_v3"
     if variant == "hogwarts_hard10":
         return "hogwarts_hard10_delta_v1"
     return REWARD_POLICY
@@ -242,7 +242,7 @@ def main():
                 if task == "sciworld":
                     hard = args.sciworld_variant in ("hogwarts_hard10", "hogwarts_hard30")
                     if hard:
-                        settings.update(sciworld_variant=args.sciworld_variant, prompt_variant=("hogwarts_hard30_v2" if args.sciworld_variant == "hogwarts_hard30" else "hogwarts_hard10_v1"),
+                        settings.update(sciworld_variant=args.sciworld_variant, prompt_variant=("hogwarts_hard30_v3" if args.sciworld_variant == "hogwarts_hard30" else "hogwarts_hard10_v1"),
                                         samples=args.samples or (30 if args.sciworld_variant == "hogwarts_hard30" else 10),
                                         sciworld_prompt_policy="matched_instructions_v1")
                     settings.update(sciworld_tasks=args.sciworld_tasks,

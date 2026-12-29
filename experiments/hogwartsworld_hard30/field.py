@@ -150,6 +150,7 @@ class Nursery(World):
         self.risk = set()
         self.escaped = set()
         self.injured = set()
+        self.start_value = self.progress()
 
     def layout(self):
         self.pos = dict(zip("abcde", (4, 3, 6, 8, 2) if not self.v else (1, 2, 7, 5, 3)))
@@ -159,7 +160,59 @@ class Nursery(World):
         a, b = self.pos[x] - 1, self.pos[y] - 1
         return abs(a // 4 - b // 4) + abs(a % 4 - b % 4) == 1
 
+    def stress(self):
+        stress = set()
+        for x, p in self.pos.items():
+            if (p <= 4) != (x in "ac"):
+                stress.add(x)
+        water = 4 if self.v else 1
+        if self.pos["e"] != water + 4:
+            stress.add("e")
+        if self.pos["d"] != 9 - water:
+            stress.add("d")
+        if self.near("a", "b") or not self.near("b", "d"):
+            stress.add("b")
+        if not self.near("a", "c"):
+            stress.add("a")
+        if not any(self.near("c", x) for x in "abde") or self.near("c", "d"):
+            stress.add("c")
+        if self.near("e", "c"):
+            stress.add("e")
+        stress -= {x for op, x in self.effects if op == "calm"}
+        return stress
+
+    def progress(self):
+        stress = self.stress()
+        healthy = self.pos.keys() - self.escaped - self.injured
+        # Compare projected maturity dates, including spells queued for dusk.
+        dates = {}
+        for x in healthy:
+            left = self.remaining[x]
+            if left and (x in stress or ("sleep", x) in self.effects):
+                left += 1
+            elif left and ("feed", x) in self.effects:
+                left -= 1
+            dates[x] = left
+        latest = max(dates.values(), default=0)
+        # Reward fixing the physical location even while a neighbor is still wrong.
+        sites = {"e": 8 if self.v else 5, "d": 5 if self.v else 8}
+        habitat = 2 * sum(self.pos[x] == site for x, site in sites.items())
+        return habitat + sum(
+            5 * (x not in stress)
+            + 2 * (4 - self.remaining[x])
+            - 3 * (latest - dates[x])
+            - 3 * (x in self.risk)
+            + 4 * (self.remaining[x] == 0 and latest == 0)
+            for x in healthy
+        )
+
     def act(self, a):
+        obs = self.apply(a)
+        if not self.success:
+            self.score = max(0, self.progress() - self.start_value)
+        return obs
+
+    def apply(self, a):
         if a == "read personalities":
             return (
                 "Aggressive a frightens timid b and needs social c to calm it. b needs territorial d. "
@@ -185,24 +238,7 @@ class Nursery(World):
                 self.effects.add((op, x))
             return f"Next night {sorted(self.effects)}. Left {self.magic}."
         if a == "dusk":
-            stress = set()
-            for x, p in self.pos.items():
-                if (p <= 4) != (x in "ac"):
-                    stress.add(x)
-            water = 4 if self.v else 1
-            if self.pos["e"] != water + 4:
-                stress.add("e")
-            if self.pos["d"] != 9 - water:
-                stress.add("d")
-            if self.near("a", "b") or not self.near("b", "d"):
-                stress.add("b")
-            if not self.near("a", "c"):
-                stress.add("a")
-            if not any(self.near("c", x) for x in "abde") or self.near("c", "d"):
-                stress.add("c")
-            if self.near("e", "c"):
-                stress.add("e")
-            stress -= {x for op, x in self.effects if op == "calm"}
+            stress = self.stress()
             self.injured |= stress & self.risk
             self.risk = stress
             for x in self.pos:
@@ -213,10 +249,6 @@ class Nursery(World):
                     if self.remaining[x] < 0:
                         self.escaped.add(x)
             self.effects.clear()
-            self.score = 15 * sum(
-                self.remaining[x] == 0 and x not in self.injured | self.escaped | stress
-                for x in self.pos
-            )
         view = (
             f"Pots {self.pos}. Growth nights left {self.remaining}. Stressed {sorted(self.risk)}, "
             f"injured {sorted(self.injured)}, escaped {sorted(self.escaped)}."

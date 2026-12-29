@@ -1,5 +1,7 @@
 """Deterministic design and allocation experiments."""
 
+from itertools import pairwise, product
+
 from experiments.hogwartsworld_hard10.base import World
 
 
@@ -16,7 +18,7 @@ class Wands(World):
         self.goal = (
             "Assign one wand a-f per pupil 1-6, test each for stable casting and form a group "
             "shield. Warm grip and initial sparks can mislead. Sparks partially bind a wand. "
-            "A stable full test binds it for good. Release a partial bond before moving it."
+            "Release any bond to reassign it. Check adjacent pairs before casting the group shield."
         )
         if self.number == 16:
             self.goal += " Pupils: Rowan, Hazel, Felix, Iris, Bram, Nora. Wands: " + ", ".join(
@@ -38,15 +40,32 @@ class Wands(World):
     def compatible(self, n, x):
         return self.profile(x) in self.fits[n - 1]
 
+    def clash(self, x, y):
+        j, k = self.labels.index(x), self.labels.index(y)
+        return self.cores[j] == self.cores[k] == "phoenix" or self.style[j] == self.style[k] == "attack"
+
     def interference(self, order):
-        collisions = []
-        for i in range(5):
-            j, k = [self.labels.index(x) for x in order[i : i + 2]]
-            if self.cores[j] == self.cores[k] == "phoenix" or self.style[j] == self.style[k] == "attack":
-                collisions.append(f"{i + 1}/{i + 2}")
-        return collisions
+        return [
+            f"{i}/{i + 1}" for i, (x, y) in enumerate(pairwise(order), 1) if x and y and self.clash(x, y)
+        ]
+
+    def has_option(self, n, matched):
+        free = set(self.labels) - set(matched.values())
+        neighbors = [matched[i] for i in (n - 1, n + 1) if i in matched]
+        return any(self.compatible(n, x) and not any(self.clash(x, y) for y in neighbors) for x in free)
 
     def act(self, a):
+        obs = self.apply(a)
+        if self.success:
+            return obs
+        # A local fit is less useful if it strands a remaining pupil.
+        matched = {n: x for n, x in self.held.items() if self.compatible(n, x)}
+        stranded = sum(not self.has_option(n, matched) for n in range(1, 7) if n not in matched)
+        conflicts = self.interference([matched.get(n) for n in range(1, 7)])
+        self.score = max(0, 9 * len(matched) + 5 * len(self.stable) - 14 * (len(conflicts) + stranded))
+        return obs
+
+    def apply(self, a):
         if a == "read resonance":
             return "Pupils stand in a line. Adjacent phoenix cores or two adjacent attack wands collide."
         if a.startswith("inspect"):
@@ -63,9 +82,10 @@ class Wands(World):
         if not a:
             return "No change."
         n = int(a[-1])
-        if n in self.stable:
+        if n in self.stable and not a.startswith("release"):
             return "Fully bonded. Beam stable."
         if a.startswith("release"):
+            self.stable.discard(n)
             self.partial.discard(n)
             self.held.pop(n, None)
             return "Hand free."
@@ -88,7 +108,6 @@ class Wands(World):
                 return "Bright sparks. A thread binds the grip."
             if self.compatible(n, x):
                 self.stable.add(n)
-                self.score = 10 * len(self.stable) + 10 * (len(self.stable) == 6)
                 return "Sparks settle into a steady beam. Bond sealed."
             return "Bright sparks, then violent flickering. A thread remains."
         return "No sparks."
@@ -130,6 +149,32 @@ class Phoenix(World):
         return age, max(-40, min(48, boost + vit // 3))
 
     def act(self, a):
+        obs = self.apply(a)
+        if not self.success:
+            # Price ash only while a successor can use it. Preview the selected
+            # life without committing years or mutating the next generation.
+            total = sum(self.ages)
+            carry = self.vitality if len(self.ages) < 3 else 0
+            if self.choices:
+                choices = [
+                    (self.choices[k],) if k in self.choices else range(3)
+                    for k in ("feed", "home", "cast")
+                ]
+                returns = [
+                    years + (ash if len(self.ages) < 2 else 0)
+                    for years, ash in (self.cycle(self.v, c, carry) for c in product(*choices))
+                ]
+                # Average unresolved choices rather than assuming optimal play.
+                total += carry + (sum(returns) // len(returns) - carry) * len(self.choices) // 4
+            else:
+                total += carry
+            self.score = max(0, min(89, total * 3 // 10))
+        return obs
+
+    def selection(self):
+        return tuple(self.choices[k] for k in ("feed", "home", "cast"))
+
+    def apply(self, a):
         if a == "read notes":
             return (
                 "Vitality charms prolong this life but leave poor ashes. Rebirth charms strengthen successors. "
@@ -146,11 +191,10 @@ class Phoenix(World):
         if a == "advance":
             if len(self.choices) != 3:
                 return "Choose all three settings first."
-            choice = tuple(self.choices[k] for k in ("feed", "home", "cast"))
+            choice = self.selection()
             years, self.vitality = self.cycle(self.v, choice, self.vitality)
             self.choices.clear()
             self.ages.append(years)
-            self.score += min(30, years // 4)
             obs = f"Phoenix reborn after {years} years. Lives {self.ages}. " + self.act("inspect ashes")
             if len(self.ages) == 3:
                 return self.end(sum(self.ages) >= 300, obs + f" Total {sum(self.ages)} years.")
@@ -177,7 +221,7 @@ class Broom(World):
             "Assemble shaft, bristles, core, ring and steering crystal. Add up to two distinct charms. "
             "Complete the course with speed >=100 km/h, turning radius <=5 m, endurance >=30 min, "
             "payload >=80 kg and no damage. Tests stress the frame. Replacing the shaft repairs "
-            "it. Design changes invalidate test results. Full course ends the trial."
+            "it. You can revise a failed design and retry within the time limit."
         )
         self.commands = ["read manual", "full course", "clear charms"] + [
             "test " + x for x in self.tests
@@ -188,7 +232,6 @@ class Broom(World):
         ]
         self.parts = {}
         self.mods = set()
-        self.passed = set()
         self.wear = 0
 
     @staticmethod
@@ -244,7 +287,33 @@ class Broom(World):
             margin -= 3
         return speed, turn, endurance, payload, margin
 
+    def values(self):
+        return self.performance(self.v, [self.parts[i] for i in range(5)], self.mods)
+
     def act(self, a):
+        obs = self.apply(a)
+        if self.success:
+            return obs
+        if self.parts:
+            # Compare partial designs by averaging over unfilled slots. Scale
+            # by completeness so an empty rack cannot earn design credit.
+            options = [
+                (self.parts[i],) if i in self.parts else range(len(opts))
+                for i, opts in enumerate(self.components)
+            ]
+            scores = [
+                self.quality(self.performance(self.v, parts, self.mods)) for parts in product(*options)
+            ]
+            self.score = len(self.parts) * sum(scores) // (5 * len(scores))
+        return obs
+
+    def quality(self, values):
+        speed, turn, duration, load, margin = values
+        # The next course adds one unit of wear before testing the frame.
+        deficits = (100 - speed, 3 * (turn - 5), 30 - duration, 80 - load, 2 * (self.wear + 1 - margin))
+        return sum(17 if gap <= 0 else max(0, 14 - gap) for gap in deficits)
+
+    def apply(self, a):
         if a == "read manual":
             return (
                 "High power can shake light shafts. Strong rings support aggressive tails. "
@@ -275,7 +344,7 @@ class Broom(World):
         elif a == "clear charms":
             self.mods.clear()
         elif len(self.parts) == 5 and (a.startswith("test") or a == "full course"):
-            values = self.performance(self.v, [self.parts[i] for i in range(5)], self.mods)
+            values = self.values()
             speed, turn, endurance, payload, margin = values
             if a in ("test speed", "test load", "full course"):
                 self.wear += 1
@@ -287,23 +356,14 @@ class Broom(World):
                 "intact" if intact else "frame cracked"
             ]
             if a == "full course":
-                self.score = 15 * sum(passed)
-                return self.end(
-                    all(passed),
-                    ", ".join(readings)
-                    + (". Course completed." if all(passed) else ". Course interrupted."),
-                )
+                results = ", ".join(readings)
+                if all(passed):
+                    return self.end(True, results + ". Course completed.")
+                return results + ". Course interrupted. Revise and retry."
             i = self.tests.index(a.split()[1])
-            if passed[i]:
-                self.passed.add(i)
-            if not intact:
-                self.passed.discard(4)
-            self.score = 15 * len(self.passed)
             return readings[i] + (
                 " Cracking noise." if not intact else " Vibration." if margin == self.wear else ""
             )
         else:
             return "Check parts or charm limit."
-        self.passed.clear()
-        self.score = 0
         return f"Fitted {len(self.parts)} of five. Charms {sorted(self.mods)}."
