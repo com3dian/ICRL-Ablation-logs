@@ -1,0 +1,121 @@
+"""Run the real CLI and logs with offline responses only."""
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from ablation import events, run
+
+from .audit import paths
+
+
+class Runner(unittest.TestCase):
+    def test_old_policy_cannot_resume(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old = {
+                "task": "sciworld",
+                "sciworld_variant": "hogwarts_hard30_v4",
+                "sciworld_reward_policy": "hogwarts_hard30_delta_v3",
+            }
+            (Path(tmp) / "config.json").write_text(json.dumps(old))
+            with self.assertRaisesRegex(ValueError, "reward policy"):
+                run._resume_settings(Path(tmp))
+
+    def test_polarities_and_resume(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(
+                events,
+                "CUSTOM_SCIWORLD_OUTPUTS"
+                if hasattr(events, "CUSTOM_SCIWORLD_OUTPUTS")
+                else "OUTPUT_ROOT",
+                Path(tmp),
+            ),
+            patch.object(run, "SurfClient") as provider,
+            patch.object(run, "plot_run"),
+        ):
+            client = provider.return_value
+            args = [
+                "run",
+                "--task",
+                "sciworld",
+                "--sciworld-variant",
+                "hogwarts_hard30_v4",
+                "--provider",
+                "cliproxy",
+                "--model",
+                "gpt6luna",
+                "--feedback",
+                "numeric",
+                "--rounds",
+                "1",
+                "--bootstrap-attempts",
+                "0",
+                "--variation-idx",
+                "1",
+            ]
+            commands = [a for path in paths(1) for a in path]
+            for polarity in ("normal", "empty", "flipped", "random"):
+                with patch.object(sys, "argv", args + ["--reward-polarity", polarity]):
+                    client.generate.side_effect = commands
+                    run.main()
+                directory = next(
+                    f.parent
+                    for f in (Path(tmp) / "hogwarts_hard30_v4").rglob("config.json")
+                    if json.loads(f.read_text())["reward_polarity"] == polarity
+                )
+                config = json.loads((directory / "config.json").read_text())
+                self.assertEqual(config["samples"], 30)
+                self.assertEqual(config["prompt_variant"], "hogwarts_hard30_v4")
+                self.assertEqual(config["sciworld_reward_policy"], "hogwarts_hard30_delta_v4")
+                records = [
+                    json.loads(line) for line in (directory / "events.jsonl").read_text().splitlines()
+                ]
+                self.assertEqual(
+                    [r["reward"] for r in records if r["event"] == "attempt_end"], [100] * 30
+                )
+                steps = [r for r in records if r["event"] == "eval_step"]
+                if polarity == "empty":
+                    self.assertTrue(all(r["shown_reward"] is None for r in steps))
+                    self.assertNotIn("reward", str([r["raw_prompt"] for r in steps]).lower())
+                elif polarity == "random":
+                    self.assertTrue(any(r["reward"] != r["shown_reward"] for r in steps))
+                else:
+                    sign = 1 if polarity == "normal" else -1
+                    self.assertTrue(all(r["shown_reward"] == sign * r["reward"] for r in steps))
+
+            path = list(paths(1))[-1]
+            with patch.object(
+                sys,
+                "argv",
+                args
+                + [
+                    "--sciworld-tasks",
+                    "ancient-device",
+                    "--reward-polarity",
+                    "empty",
+                    "--rounds",
+                    "2",
+                ],
+            ):
+                client.generate.side_effect = path[:6] + [RuntimeError("offline interruption")]
+                with self.assertRaisesRegex(RuntimeError, "offline interruption"):
+                    run.main()
+            directory = next(
+                f.parent
+                for f in Path(tmp).rglob("config.json")
+                if not (f.parent / "summary.json").exists()
+            )
+            with patch.object(sys, "argv", ["run", "--resume", str(directory)]):
+                client.generate.side_effect = path[6:] + path
+                run.main()
+            records = [
+                json.loads(line) for line in (directory / "events.jsonl").read_text().splitlines()
+            ]
+            self.assertEqual([r["reward"] for r in records if r["event"] == "attempt_end"], [100, 100])
+            last = [r for r in records if r["event"] == "generation"][-1]
+            self.assertNotIn("reward", str(last["raw_prompt"]).lower())
+            self.assertIn("Chamber opens.", str(last["raw_prompt"]))

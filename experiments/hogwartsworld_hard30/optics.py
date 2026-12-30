@@ -62,7 +62,7 @@ class Optics(World):
     def stock(self):
         return {k: n - sum(t == k for t, _ in self.tools.values()) for k, n in self.limits.items()}
 
-    def trace(self):
+    def trace(self, observer=None):
         color, energy, penetrates = self.sources[self.source]
         beams = [(2, 0, 0, 1, color, energy, penetrates, 0)]
         hits = {}
@@ -91,6 +91,8 @@ class Optics(World):
             through_dark |= x != "c2"
             target = {"red": "R", "green": "G", "blue": "B"}.get(color)
             if target:
+                if observer is not None:
+                    observer(target, r, c, dr, dc, energy, magic, bounces)
                 row, col = self.targets[target]
                 distance = abs(row - r) + abs(col - c)
                 # Progress is per color, never per bounce or beam copy.

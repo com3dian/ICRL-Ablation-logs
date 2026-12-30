@@ -159,7 +159,7 @@ def _attempt(env, history, config, settings, client, log, *, sample_id: int, rou
 
 def _attempt_once(env, history, config, settings, client, log, *, sample_id: int, round_idx: int, bootstrap: bool, raw_icl, saved):
     env.reset()
-    hard = settings.get("sciworld_variant") in ("hogwarts_hard10", "hogwarts_hard30")
+    hard = settings.get("sciworld_variant") in ("hogwarts_hard10", "hogwarts_hard30", "hogwarts_hard30_v4")
     task_description = env.env.taskdescription()
     if hard:
         task_description = f"You have {settings['max_env_steps']} commands per attempt.\n" + task_description
@@ -257,8 +257,10 @@ def _attempt_once(env, history, config, settings, client, log, *, sample_id: int
 
 
 def run(settings: dict, client, log):
-    if settings.get("sciworld_variant") in ("hogwarts_hard10", "hogwarts_hard30"):
-        if settings["sciworld_variant"] == "hogwarts_hard30":
+    if settings.get("sciworld_variant") in ("hogwarts_hard10", "hogwarts_hard30", "hogwarts_hard30_v4"):
+        if settings["sciworld_variant"] == "hogwarts_hard30_v4":
+            from experiments.hogwartsworld_hard30_v4 import load_envs
+        elif settings["sciworld_variant"] == "hogwarts_hard30":
             from experiments.hogwartsworld_hard30 import load_envs
         else:
             from experiments.hogwartsworld_hard10 import load_envs

@@ -116,6 +116,7 @@ class Stairs(World):
 
 
 class Mission(World):
+    ward_drain = 2
     effects = ("gills", "invisibility", "strength", "ward", "speed", "restoration")
     delays = (1, 2, 0, 1, 0, 0)
     lengths = (8, 5, 3, 4, 3, 0)
@@ -235,7 +236,7 @@ class Mission(World):
                     if self.active(0):
                         self.timers[0][1] += 8
                     if self.active(3):
-                        self.timers[3][1] -= 2
+                        self.timers[3][1] -= self.ward_drain
         if self.stage and not self.active(0):
             return self.end(False, "Gills close underwater. Rescue team intervenes.")
         if self.stage >= 5 and self.steps - self.current > 3:

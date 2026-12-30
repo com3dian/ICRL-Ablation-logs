@@ -93,7 +93,7 @@ th,td{text-align:left;padding:.55rem;border-bottom:1px solid #e2e8f0;vertical-al
 </style></head><body>
 <h1>ICRL reward ablations</h1><p class="muted">Local runs · refreshes every 2 seconds · curves update after each evaluated puzzle</p>
 <div class="card"><div class="controls">
-<label>Task<select id="task"><option value="game24">Game24</option><option value="creative_writing">Creative Writing</option><option value="sciworld">ScienceWorld</option><option value="hogwarts_hard10">HogwartsWorld Hard 10</option><option value="hogwarts_hard30">HogwartsWorld Hard 30</option></select></label>
+<label>Task<select id="task"><option value="game24">Game24</option><option value="creative_writing">Creative Writing</option><option value="sciworld">ScienceWorld</option><option value="hogwarts_hard10">HogwartsWorld Hard 10</option><option value="hogwarts_hard30">HogwartsWorld Hard 30</option><option value="hogwarts_hard30_v4">HogwartsWorld Hard 30 V4</option></select></label>
 <label>Uncertainty band<select id="band"><option value="sem">Standard error</option><option value="std">Standard deviation</option><option value="none">None</option></select></label>
 <label>Band multiplier<select id="bandScale"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label>
 <label>Curve<select id="smoothing"><option value="raw">Raw means</option><option value="ema">EMA · all iterations</option><option value="odd">EMA · odd iterations (1, 3, 5, …)</option></select></label>
@@ -388,7 +388,7 @@ def runs():
         for config_file in OUTPUT_ROOT.rglob("config.json"):
             config = json.loads(config_file.read_text(encoding="utf-8"))
             run_dir = config_file.parent
-            hard = config.get("sciworld_variant") in ("hogwarts_hard10", "hogwarts_hard30")
+            hard = config.get("sciworld_variant") in ("hogwarts_hard10", "hogwarts_hard30", "hogwarts_hard30_v4")
             reached_50 = _reached_iteration_50(run_dir)
             items.append({
                 "id": str(run_dir.relative_to(OUTPUT_ROOT)),
