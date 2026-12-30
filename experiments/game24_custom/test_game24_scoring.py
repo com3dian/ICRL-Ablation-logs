@@ -41,3 +41,41 @@ class Game24ScoringTests(unittest.TestCase):
     def test_compound_operand_is_not_a_single_number(self):
         answer = _response(["16 - 10 = 6", "10 - 4 = 3", "6 * (3 + 0) = 24"])
         self.assertFalse(self.env.evaluate(self.question, answer)["solved"])
+
+
+class ExplicitBase7Tests(unittest.TestCase):
+    def setUp(self):
+        self.env = make_env("base7", prompt_variant="explicit_base7")
+        self.question = "4 10 10 16"
+
+    def test_bad_intermediate_stops_credit_only_in_explicit(self):
+        answer = _response(["16 - 10 = 6", "10 - 4 = 6", "6 * 6 = 51"])
+        result = self.env.evaluate(self.question, answer)
+        self.assertEqual(result["step_rewards"], [3, 0, 0])
+        self.assertEqual(result["valid_steps"], 1)
+        self.assertFalse(result["solved"])
+        self.assertEqual(result["total"], 3)
+        self.assertEqual(make_env("base7").evaluate(self.question, answer)["total"], 19)
+
+    def test_wrong_final_result(self):
+        answer = _response(["3 * 3 = 12", "3 * 3 = 12", "12 + 12 = 33"])
+        result = self.env.evaluate("3 3 3 3", answer)
+        self.assertEqual(result["total"], 6)
+        self.assertFalse(result["solved"])
+
+    def test_suffixes_and_latex(self):
+        for suffix in ("", "₇", "_7", "_{7}"):
+            steps = [r"\(16@ − 10@ = 6@\)", "10@ − 4@ = 3@", "6@ × 3@ = 24@"]
+            result = self.env.evaluate(self.question, _response([s.replace("@", suffix) for s in steps]))
+            self.assertEqual(result["total"], 19)
+            self.assertTrue(result["solved"])
+
+    def test_exact_fractions(self):
+        for number in ("1.2", "12/10"):
+            answer = _response(["14 + 3 = 20", f"12 / 10 = {number}", f"20 * ({number}) = 24"])
+            self.assertEqual(self.env.evaluate("3 10 12 14", answer)["total"], 19)
+
+    def test_invalid_steps(self):
+        for first in ("16 - 10 = 7", "16 - 10 = 6/0", "16 - 10 = 6 + 1", "?", "16 - 16 = 0"):
+            answer = _response([first, "10 - 4 = 3", "6 * 3 = 24"])
+            self.assertEqual(self.env.evaluate(self.question, answer)["total"], 0)

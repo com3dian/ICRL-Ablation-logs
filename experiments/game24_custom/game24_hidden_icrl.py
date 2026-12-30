@@ -277,7 +277,9 @@ def main():
         from ablation.feedback import spell_reward
 
         render_reward = partial(spell_reward, language=args.feedback)
-    env = make_env(args.env)
+    env = make_env(args.env, prompt_variant=args.prompt_variant)
+    if env.strict_base7:
+        args.scoring = "strict_base7_v1"
     if args.dataset is None:
         assert args.env != "normal", "--env normal needs --dataset (whose puzzles to play normally)"
         args.dataset = args.env
