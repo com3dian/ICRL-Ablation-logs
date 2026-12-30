@@ -17,3 +17,6 @@ experiments/sudoku/outputs/sudoku_k35_*_slurm-451*_*/outputs.json filter=lfs dif
 experiments/sudoku/outputs/sudoku_k35_*_slurm-451*_*/trajectories.jsonl filter=lfs diff=lfs merge=lfs -text
 experiments/sudoku/outputs/sudoku_k35_*_slurm-451*_*/trajectory.log filter=lfs diff=lfs merge=lfs -text
 slurm-sudoku-k35-*-451*.out filter=lfs diff=lfs merge=lfs -text
+experiments/game24_custom/outputs/base7_cliproxy_*/outputs.json filter=lfs diff=lfs merge=lfs -text
+experiments/game24_custom/outputs/base7_prompt-*/outputs.json filter=lfs diff=lfs merge=lfs -text
+experiments/game24_custom/outputs/base7_effort-*/outputs.json filter=lfs diff=lfs merge=lfs -text

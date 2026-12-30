@@ -44,15 +44,16 @@ class EmptyResponseError(RuntimeError):
 
 
 class SurfClient:
-    def __init__(self, provider: str = "surf"):
-        load_dotenv(ROOT / ".env", override=False)
+    def __init__(self, provider: str = "surf", *, env_file: str | Path | None = None):
+        credentials_file = ROOT / ".env" if env_file is None else env_file
+        load_dotenv(credentials_file, override=False)
         if provider not in ("surf", "cliproxy"):
             raise ValueError(f"Unknown provider: {provider}")
         self.provider = provider
         env_name = "SURF_API_KEY" if provider == "surf" else "CLIPROXY_API_KEY"
         key = os.getenv(env_name)
         if not key:
-            raise RuntimeError(f"{env_name} is missing from {ROOT / '.env'}")
+            raise RuntimeError(f"Set {env_name} in the environment or in {credentials_file}")
         base_url = (os.getenv("SURF_API_BASE", SURF_BASE_URL) if provider == "surf"
                     else os.getenv("CLIPROXY_API_BASE", CLIPROXY_BASE_URL))
         options = {"default_headers": {"X-API-KEY": key}} if provider == "surf" else {}
@@ -61,20 +62,20 @@ class SurfClient:
 
     def generate(
         self, model: str, prompt: str | list[dict], *, temperature: float,
-        max_tokens: int, reasoning_effort: str | None = None,
+        max_tokens: int, top_p: float | None = None, reasoning_effort: str | None = None,
         retry_empty_budgets: tuple[int, ...] = (), on_response=None,
     ) -> str:
         """Retry transient failures and empty answers without changing the prompt."""
-        delays = (0, 5, 15, 30)
+        delays = (5, 15, 30)
         budgets = (max_tokens, *retry_empty_budgets)
         if any(budget < 1 for budget in budgets):
             raise ValueError("Completion budgets must be positive")
         for budget_index, budget in enumerate(budgets):
-            for attempt, delay in enumerate(delays):
-                if delay:
-                    time.sleep(delay)
+            for attempt in range(len(delays) + 1):
                 try:
                     options = generation_options(model)
+                    if top_p is not None:
+                        options["top_p"] = top_p
                     if reasoning_effort is not None:
                         options["reasoning_effort"] = reasoning_effort
                     limit_name = "max_completion_tokens" if getattr(self, "provider", "surf") == "cliproxy" else "max_tokens"
@@ -92,6 +93,9 @@ class SurfClient:
                     details = getattr(result.usage, "completion_tokens_details", None) if result.usage else None
                     report = {
                         "model": model, "budget": budget, "finish_reason": choice.finish_reason,
+                        "prompt_tokens": getattr(result.usage, "prompt_tokens", None),
+                        "cached_tokens": getattr(getattr(result.usage, "prompt_tokens_details", None),
+                                                 "cached_tokens", None),
                         "completion_tokens": result.usage.completion_tokens if result.usage else None,
                         "reasoning_tokens": getattr(details, "reasoning_tokens", None),
                         "reasoning_present": bool(extra.get("reasoning") or extra.get("reasoning_content")),
@@ -109,16 +113,33 @@ class SurfClient:
                         f"reasoning_present={report['reasoning_present']}, budget={budget}"
                     )
                 except EmptyResponseError as exc:
-                    if attempt == len(delays) - 1:
+                    if attempt == len(delays):
                         raise
                     logger.warning("%s; retrying in %ss (%s/%s)", exc,
-                                   delays[attempt + 1], attempt + 1, len(delays) - 1)
+                                   delays[attempt], attempt + 1, len(delays))
+                    time.sleep(delays[attempt])
                 except (APIConnectionError, APITimeoutError):
-                    if attempt == len(delays) - 1:
+                    if attempt == len(delays):
                         raise
+                    time.sleep(delays[attempt])
                 except APIStatusError as exc:
-                    if exc.status_code not in (408, 429, 500, 502, 503, 504) or attempt == len(delays) - 1:
+                    if attempt == len(delays):
                         raise
+                    status = exc.status_code
+                    if status in (520, 522):
+                        delay = (60 if status == 520 else 120) * 2**attempt
+                        body = exc.body if isinstance(exc.body, dict) else {}
+                        for hint in (exc.response.headers.get("Retry-After"), body.get("retry_after")):
+                            try:
+                                delay = max(delay, int(hint))
+                            except (TypeError, ValueError, OverflowError):
+                                continue
+                        print(f"HTTP {status}, retry {attempt + 1}/{len(delays)} in {delay}s", flush=True)
+                    elif status in (408, 429, 500, 502, 503, 504):
+                        delay = delays[attempt]
+                    else:
+                        raise
+                    time.sleep(delay)
             else:
                 raise AssertionError("Retry loop ended unexpectedly")
         raise AssertionError("Completion budgets ended unexpectedly")

@@ -1,0 +1,26 @@
+[
+  {
+    "round": 0,
+    "mode": "explore",
+    "mean_reward": 1.52,
+    "solve_rate": 0.02,
+    "prompt_chars_max": 3040,
+    "seconds": 661.8
+  },
+  {
+    "round": 1,
+    "mode": "exploit",
+    "mean_reward": 1.66,
+    "solve_rate": 0.01,
+    "prompt_chars_max": 3139,
+    "seconds": 536.4
+  },
+  {
+    "round": 2,
+    "mode": "explore",
+    "mean_reward": 1.16,
+    "solve_rate": 0.02,
+    "prompt_chars_max": 3577,
+    "seconds": 1075.0
+  }
+]

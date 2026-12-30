@@ -16,7 +16,8 @@ How a response is scored (same reward structure as the original game24 ICRL):
   - Each step: the env takes the two numbers the model picked and the symbol it
     used, and computes the TRUE result under the hidden rules. The result the
     model wrote ("10") is kept only as a label, so a later step that says "10"
-    refers to the true result of this step.
+    refers to the true result of this step. With explicit_base7, every operand
+    and result must instead have the correct base-7 value.
   - Step reward: 3 if the TRUE remaining numbers can still reach the target, else 0.
   - Final reward: 10 if after 3 valid steps the TRUE value equals the target.
   - The `**Answer**:` line is ignored.
@@ -74,6 +75,8 @@ DATA_DIR = Path(__file__).parent / "data"
 
 _SYMBOL_ALIASES = {"×": "*", "÷": "/", "−": "-", "–": "-"}
 _NUM = r"-?\d+(?:\.\d+)?(?:/\d+)?"
+_BASE7_SUFFIX = re.compile(r"(?<=\d)(?:₇|_7|_\{7\})(?![\d₀-₉])")
+_GROUPED_NUMBER = re.compile(rf"\(\s*({_NUM})\s*\)")
 _STEP_RE = re.compile(rf"({_NUM})\s*([-+*/])\s*({_NUM})\s*=\s*({_NUM})")
 
 
@@ -93,6 +96,24 @@ def to_base(n: int, base: int) -> str:
 
 def fmt(x: Fraction) -> str:
     return str(x.numerator) if x.denominator == 1 else f"{x.numerator}/{x.denominator}"
+
+
+def _base7_value(token: str) -> Fraction:
+    """Parse a signed base-7 integer, radix fraction or ratio exactly."""
+    numerator, _, denominator = token.partition("/")
+    whole, _, digits = numerator.partition(".")
+    return Fraction(int(whole + digits, 7), 7 ** len(digits) * int(denominator or "1", 7))
+
+
+def _explicit_steps(text):
+    # Keep a malformed step in its own slot so later steps cannot replace it.
+    parts = re.split(r"\bStep\s*(\d+)\s*:", text, flags=re.I)
+    for i, (number, body) in enumerate(zip(parts[1::2], parts[2::2]), 1):
+        equation = re.split(r"\(\s*left\s*:", body, maxsplit=1, flags=re.I)[0].strip()
+        if equation.startswith(r"\(") and equation.endswith(r"\)"):
+            equation = equation[2:-2].strip()
+        match = _STEP_RE.fullmatch(equation)
+        yield match.groups() if match and number == str(i) else None
 
 
 def _apply(ops, sym, a, b):
@@ -117,7 +138,8 @@ def _take(pool, label):
 # Environment
 # ---------------------------------------------------------------------------
 class HiddenRuleGame24Env:
-    def __init__(self, name, ops=NORMAL_OPS, base=10, target=24, description=""):
+    def __init__(self, name, ops=NORMAL_OPS, base=10, target=24, description="", *, strict_base7=False):
+        self.strict_base7 = strict_base7
         assert 2 <= base <= 10
         self.name = name
         self.ops = ops
@@ -172,6 +194,7 @@ class HiddenRuleGame24Env:
 
         Returns:
             step_rewards: list of NUM_STEPS floats (missing steps padded with 0)
+            valid_steps: number of consecutive executable steps
             final_reward, total, solved
             final_value: TRUE final value (str) or None
             debug_log:   per-step explanation with TRUE values.
@@ -184,20 +207,47 @@ class HiddenRuleGame24Env:
         text = text.split("**Answer**", 1)[0]
         for k, v in _SYMBOL_ALIASES.items():
             text = text.replace(k, v)
+        # Normalize notation only. Labels still refer to the true values in the pool.
+        if self.base == 7:
+            text = _BASE7_SUFFIX.sub("", text)
+        # Keep compound expressions intact and separate adjacent numeric tokens.
+        text = _GROUPED_NUMBER.sub(r" \1 ", text)
 
-        pool = [[lab, tru] for lab, tru in zip(self.labels(question), self.true_values(question))]
-        steps = _STEP_RE.findall(text)[:NUM_STEPS]
+        values = self.true_values(question)
+        labels = values if self.strict_base7 else self.labels(question)
+        pool = list(zip(labels, values))
+        if self.strict_base7:
+            steps = list(_explicit_steps(text))
+            if len(steps) > NUM_STEPS:
+                steps = steps[:NUM_STEPS - 1] + [None]
+        else:
+            steps = _STEP_RE.findall(text)[:NUM_STEPS]
 
         step_rewards, debug_log = [], []
+        valid_steps = 0
         valid = True
-        for a_s, sym, b_s, c_s in steps:
+        for step in steps:
+            if step is None:
+                valid = False
+                step_rewards.append(STEP_REWARD_INVALID)
+                debug_log.append("invalid step format or extra step")
+                continue
+            a_s, sym, b_s, c_s = step
             desc = f"{a_s} {sym} {b_s} = {c_s}"
             if not valid:
                 step_rewards.append(STEP_REWARD_INVALID)
                 debug_log.append(f"{desc}: skipped (previous step invalid)")
                 continue
-            trial = [list(p) for p in pool]
-            a, b = _take(trial, Fraction(a_s)), _take(trial, Fraction(b_s))
+            parse = _base7_value if self.strict_base7 else Fraction
+            try:
+                left, right, claimed = map(parse, (a_s, b_s, c_s))
+            except (ValueError, ZeroDivisionError):
+                valid = False
+                step_rewards.append(STEP_REWARD_INVALID)
+                debug_log.append(f"{desc}: invalid number")
+                continue
+            trial = pool.copy()
+            a, b = _take(trial, left), _take(trial, right)
             if a is None or b is None:
                 valid = False
                 step_rewards.append(STEP_REWARD_INVALID)
@@ -209,7 +259,13 @@ class HiddenRuleGame24Env:
                 step_rewards.append(STEP_REWARD_INVALID)
                 debug_log.append(f"{desc}: undefined (true {fmt(a)} {sym} {fmt(b)})")
                 continue
-            pool = trial + [[Fraction(c_s), true_r]]
+            if self.strict_base7 and claimed != true_r:
+                valid = False
+                step_rewards.append(STEP_REWARD_INVALID)
+                debug_log.append(f"{desc}: incorrect base-7 result (true value {fmt(true_r)})")
+                continue
+            pool = trial + [(claimed, true_r)]
+            valid_steps += 1
             true_left = [p[1] for p in pool]
             reachable = self.solve_values(true_left) is not None
             step_rewards.append(STEP_REWARD_SOLVABLE if reachable else STEP_REWARD_DEAD_END)
@@ -228,6 +284,7 @@ class HiddenRuleGame24Env:
         final_reward = FINAL_REWARD_CORRECT if solved else FINAL_REWARD_WRONG
         return {
             "step_rewards": step_rewards,
+            "valid_steps": valid_steps,
             "final_reward": final_reward,
             "total": sum(step_rewards) + final_reward,
             "solved": solved,
@@ -306,8 +363,9 @@ class HiddenRuleGame24Env:
         return puzzles, stats
 
 
-def make_env(name: str) -> HiddenRuleGame24Env:
-    return HiddenRuleGame24Env(name, **ENVS[name])
+def make_env(name: str, *, prompt_variant="official") -> HiddenRuleGame24Env:
+    strict = name == "base7" and prompt_variant == "explicit_base7"
+    return HiddenRuleGame24Env(name, strict_base7=strict, **ENVS[name])
 
 
 def load_dataset(name: str):
