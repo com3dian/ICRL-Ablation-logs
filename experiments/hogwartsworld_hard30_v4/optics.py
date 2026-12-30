@@ -49,11 +49,6 @@ class Optics(Base):
         lit, _, alarm, logs = super().trace(lambda *args: rays.append(args))
         if self.source not in (0, 2):
             return lit, 0, alarm, logs
-        score = 12 if self.source == 0 else 8
-        if (self.source == 2 and rays) or self.tools.get("c2", ("",))[0] == "converter":
-            score += 8
-        if rays:
-            score += 8
         progress = dict.fromkeys("RGB", 0)
         stock = self.stock()
         for k, r, c, dr, dc, energy, magic, n in rays:
@@ -63,10 +58,35 @@ class Optics(Base):
                 progress[k] = 15
             elif self.possible(k, r, c, dr, dc, energy, magic, n, (stock["mirror"], stock["magic"])):
                 progress[k] = max(progress[k], min(12, 4 + 4 * n))
-        return lit, max(0, score + sum(progress.values()) - 20 * alarm), alarm, logs
+        score = self.setup_credit(rays, progress) + sum(progress.values())
+        return lit, max(0, score - 20 * alarm), alarm, logs
+
+    def setup_credit(self, rays, progress):
+        score = 12 if self.source == 0 else 8
+        if (self.source == 2 and rays) or self.tools.get("c2", ("",))[0] == "converter":
+            score += 8
+        if rays:
+            score += 8
+        return score
 
     def act(self, a):
         obs = super().act(a)
         if a == "activate" and len(self.lit) == 3 and not self.finished:
             self.score += 1
         return obs
+
+
+class NamedOptics(Optics):
+    def setup_credit(self, rays, progress):
+        # A prism at the entrance blocks conversion or sends a ray into the wall.
+        # Removing it must improve the score even before the next test shot.
+        entrance = self.tools.get("c2", ("",))[0]
+        if entrance == "prism":
+            return 0
+        score = 12 if self.source == 0 else 8
+        if self.source == 0 and entrance == "converter":
+            score += 8
+        # Independent ray checks are guidance, not a joint feasibility proof.
+        if all(progress.values()):
+            score += 8
+        return score

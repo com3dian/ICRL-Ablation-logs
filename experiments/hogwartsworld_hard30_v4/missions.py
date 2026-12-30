@@ -119,6 +119,30 @@ class Mission(v3.Mission):
         return obs
 
 
+class NamedMission(Mission):
+    # Cumulative credit for completed legs. Vial bonuses follow effect IDs,
+    # independent of the variation's vial labels and the chosen route.
+    milestones = (0, 5, 10, 15, 25, 35, 40)
+    bonuses = dict(gills=3, invisibility=3, strength=15, ward=3, speed=3, restoration=20)
+
+    def setup(self):
+        super().setup()
+        self.viable = True
+
+    def act(self, a):
+        previous_stage = self.stage
+        obs = self.transition(a)
+        if self.success or not self.viable:
+            return obs
+        self.viable = not self.finished and self.can_finish(self.limit - self.steps)
+        if self.viable:
+            self.score = self.milestones[self.stage] + sum(self.bonuses[self.effects[i]] for i in self.used)
+        else:
+            # A leg that exhausts the remaining budget cannot earn a bonus.
+            self.score = self.milestones[previous_stage]
+        return obs
+
+
 @lru_cache(maxsize=60000)
 def attainable(v, stage, step, current, timers, budget):
     """Simulate only progress, unused vials and waits. Other actions are waits."""

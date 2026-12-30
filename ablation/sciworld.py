@@ -259,7 +259,11 @@ def _attempt_once(env, history, config, settings, client, log, *, sample_id: int
 def run(settings: dict, client, log):
     if settings.get("sciworld_variant") in ("hogwarts_hard10", "hogwarts_hard30", "hogwarts_hard30_v4"):
         if settings["sciworld_variant"] == "hogwarts_hard30_v4":
+            from functools import partial
             from experiments.hogwartsworld_hard30_v4 import load_envs
+
+            if "sciworld_reward_policy" in settings:
+                load_envs = partial(load_envs, policy=settings["sciworld_reward_policy"])
         elif settings["sciworld_variant"] == "hogwarts_hard30":
             from experiments.hogwartsworld_hard30 import load_envs
         else:

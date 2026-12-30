@@ -23,7 +23,8 @@ DATA_ROOT = Path(__file__).resolve().parent / "data"
 
 def _world_reward_policy(variant):
     if variant == "hogwarts_hard30_v4":
-        return "hogwarts_hard30_delta_v4"
+        from experiments.hogwartsworld_hard30_v4 import CURRENT_POLICY
+        return CURRENT_POLICY
     if variant == "hogwarts_hard30":
         return "hogwarts_hard30_delta_v3"
     if variant == "hogwarts_hard10":
@@ -154,8 +155,11 @@ def _resume_settings(run_dir: Path, game24_data: Path | None = None) -> dict:
         if game24_data is not None:
             raise ValueError("--game24-data does not apply to ScienceWorld")
         variant = settings.get("sciworld_variant")
-        expected = _world_reward_policy(variant)
-        if settings.get("sciworld_reward_policy") != expected:
+        policies = {_world_reward_policy(variant)}
+        if variant == "hogwarts_hard30_v4":
+            from experiments.hogwartsworld_hard30_v4 import SCORER_OVERRIDES
+            policies.update(SCORER_OVERRIDES)
+        if settings.get("sciworld_reward_policy") not in policies:
             raise ValueError("This ScienceWorld run predates the corrected reward policy; start a new matched run")
         for package, saved_version in settings.get("sciworld_dependencies", {}).items():
             if version(package) != saved_version:

@@ -70,7 +70,7 @@ class Runner(unittest.TestCase):
                 config = json.loads((directory / "config.json").read_text())
                 self.assertEqual(config["samples"], 30)
                 self.assertEqual(config["prompt_variant"], "hogwarts_hard30_v4")
-                self.assertEqual(config["sciworld_reward_policy"], "hogwarts_hard30_delta_v4")
+                self.assertEqual(config["sciworld_reward_policy"], "hogwarts_hard30_delta_v4_2")
                 records = [
                     json.loads(line) for line in (directory / "events.jsonl").read_text().splitlines()
                 ]

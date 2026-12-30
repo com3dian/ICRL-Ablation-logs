@@ -15,7 +15,7 @@ class Ballot:
         return sum(25 if x == y else 10 if x in target else 0 for x, y in zip(self.entries, target))
 
 
-class Unicorn(Ballot, v3.Unicorn):
+class OriginalUnicorn(Ballot, v3.Unicorn):
     def observe(self, a):
         s = self.labels
         if a == "read diary":
@@ -32,6 +32,12 @@ class Unicorn(Ballot, v3.Unicorn):
         )
 
 
+class Unicorn(OriginalUnicorn):
+    def credit(self):
+        # Undo restores the previous ballot, including any clipped penalty.
+        return max(0, sum(10 if x == y else -5 for x, y in zip(self.entries, self.labels)))
+
+
 class Lifespans(Ballot, v3.Lifespans):
     def top(self):
         return sorted(self.bounds, key=self.bounds.get, reverse=True)[:3]
@@ -43,6 +49,26 @@ class Lifespans(Ballot, v3.Lifespans):
             base = 75 if lo >= 100 else 50 if hi > 75 else 25
             return f"Between {base} and {base + 75} biological years."
         return super().observe(a)
+
+
+class EvidenceLifespans(Lifespans):
+    required = {"registry", "medical", "temporal", "witness"}
+
+    def setup(self):
+        super().setup()
+        self.files = {}
+
+    def observe(self, a):
+        if a and a != "read manual":
+            op, label = a.split()
+            self.files.setdefault(label, set()).add(op)
+        return super().observe(a)
+
+    def credit(self):
+        # Remains provide a coarse bound but cannot replace a missing event file.
+        evidence = sum(2 + 3 * (self.required <= files) for files in self.files.values())
+        ranking = sum(20 if x == y else -5 for x, y in zip(self.entries, self.top()))
+        return max(0, min(15, evidence) + ranking)
 
 
 class Sampling(Ballot, v3.Sampling):

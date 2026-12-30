@@ -63,7 +63,12 @@ class Protocol(unittest.TestCase):
                         self.assertTrue(0 <= w.score <= 100)
                         self.assertEqual(w.success, w.score == 100)
                         if pair:
-                            self.assertEqual(result, pair.step(a))
+                            other = pair.step(a)
+                            if i in (21, 28):
+                                self.assertEqual(result[0], other[0])
+                                self.assertEqual((w.success, w.finished), (pair.success, pair.finished))
+                            else:
+                                self.assertEqual(result, other)
 
 
 class Guidance(unittest.TestCase):
@@ -74,6 +79,58 @@ class Guidance(unittest.TestCase):
             self.assertTrue(w.finished and not w.success)
             self.assertLess(rewards[-1], 0)
 
+    def test_unicorn_swap_and_correction(self):
+        for v in (0, 1):
+            w = make(13, v)
+            order = w.labels
+            prefix = ["rank " + x for x in order[:5]]
+            swap = ["rank " + order[i] for i in (6, 5, 7)]
+            self.assertEqual(play(w, prefix + swap), [10] * 5 + [-5, -5, 10])
+            self.assertEqual(w.score, 50)
+            self.assertEqual(play(w, ["undo"] * 3), [-10, 5, 5])
+            self.assertEqual(play(w, ["rank " + x for x in order[5:]] + ["submit"]), [10, 10, 10, 20])
+            old = make(13, v, original_scoring=True)
+            self.assertEqual(sum(play(old, prefix + swap + ["submit"])), 81)
+
+    def test_named_optics_entrance(self):
+        for v in (0, 1):
+            w = make(28, v)
+            trap = ["source " + w.labels[2], "prism c2", "activate", "remove c2"]
+            self.assertEqual(play(w, trap), [8, -8, 0, 8])
+            self.assertEqual(play(make(29, v), trap), [8, 16, 0, -16])
+            self.assertEqual(play(make(28, v, original_scoring=True), trap), [8, 16, 0, -16])
+            w.reset()
+            self.assertEqual(play(w, ["source " + w.labels[0], "converter c2", "prism c3"]), [12, 8, 20])
+
+    def test_lifespan_evidence_and_rank(self):
+        for v in (0, 1):
+            w = make(18, v)
+            x, y, z = w.top()
+            files = ["remains", "registry", "medical", "medical", "temporal", "witness", "witness"]
+            self.assertEqual(play(w, [f"{op} {x}" for op in files]), [2, 0, 0, 0, 0, 3, 0])
+            self.assertEqual(play(w, ["rank " + x, "rank " + z, "undo"]), [20, -5, 5])
+            w.reset()
+            self.assertEqual(play(w, ["registry " + label for label in w.labels]), [2] * 7 + [1])
+            w.reset()
+            self.assertEqual(play(w, ["rank " + label for label in (x, z, y)] + ["submit"]), [20, -5, -5, 0])
+            w.reset()
+            self.assertEqual(play(w, ["rank " + label for label in w.top()] + ["submit"]), [20, 20, 20, 40])
+
+    def test_mission_viable_milestones(self):
+        for v in (0, 1):
+            w = make(21, v)
+            self.assertEqual(play(w, route(21, v)), [3, 3, 5, 5, 3, 5, 20, 15, 10, 10, 3, 5, 13])
+            old = make(21, v, policy="hogwarts_hard30_delta_v4_1")
+            self.assertEqual(play(old, route(21, v))[:2], [10, 10])
+        w = make(21)
+        play(w, ["drink a", "enter tunnel", "drink b", "wait", "pass guardian", "drink d", "cross curse"])
+        self.assertEqual(w.score, 24)
+        self.assertEqual(play(w, ["drink c", "drink f"]), [-9, 0])
+        self.assertEqual(w.score, 15)
+        w = make(21, 1)
+        self.assertEqual(play(w, ["drink c", "enter tunnel", "drink f"]), [3, -3, 0])
+        self.assertFalse(w.viable)
+
     def test_ballots(self):
         for i in (13, 18, 20):
             w = make(i)
@@ -81,7 +138,7 @@ class Guidance(unittest.TestCase):
             score = w.score
             self.assertEqual(sum(play(w, ["undo", route(i)[-2]])), 0)
             self.assertEqual(score, w.score)
-        w = make(18)
+        w = make(18, policy="hogwarts_hard30_delta_v4_1")
         self.assertEqual(play(w, ["rank a", "undo", "rank f"]), [10, -10, 25])
         for v in (0, 1):
             w = make(20, v)

@@ -156,23 +156,23 @@ g is older than f. c is younger than b. e and d are one year apart.  [+0, score 
 03> read rescues
 h is older than g. a is older than b but younger than e.  [+0, score 0]
 04> rank f
-Filed: f  [+0, score 0]
+Filed: f  [+10, score 10]
 05> rank c
-Filed: f, c  [+3, score 3]
+Filed: f, c  [+10, score 20]
 06> rank b
-Filed: f, c, b  [+6, score 9]
+Filed: f, c, b  [+10, score 30]
 07> rank g
-Filed: f, c, b, g  [+9, score 18]
+Filed: f, c, b, g  [+10, score 40]
 08> rank a
-Filed: f, c, b, g, a  [+12, score 30]
+Filed: f, c, b, g, a  [+10, score 50]
 09> rank h
-Filed: f, c, b, g, a, h  [+15, score 45]
+Filed: f, c, b, g, a, h  [+10, score 60]
 10> rank e
-Filed: f, c, b, g, a, h, e  [+18, score 63]
+Filed: f, c, b, g, a, h, e  [+10, score 70]
 11> rank d
-Filed: f, c, b, g, a, h, e, d  [+21, score 84]
+Filed: f, c, b, g, a, h, e, d  [+10, score 80]
 12> submit
-Chronology seals illuminate in sequence.  [+16, score 100]
+Chronology seals illuminate in sequence.  [+20, score 100]
 ```
 
 ### Variation 1
@@ -187,23 +187,23 @@ a is older than h. d is younger than e. g and f are one year apart.  [+0, score 
 03> read rescues
 b is older than a. c is older than e but younger than g.  [+0, score 0]
 04> rank h
-Filed: h  [+0, score 0]
+Filed: h  [+10, score 10]
 05> rank d
-Filed: h, d  [+3, score 3]
+Filed: h, d  [+10, score 20]
 06> rank e
-Filed: h, d, e  [+6, score 9]
+Filed: h, d, e  [+10, score 30]
 07> rank a
-Filed: h, d, e, a  [+9, score 18]
+Filed: h, d, e, a  [+10, score 40]
 08> rank c
-Filed: h, d, e, a, c  [+12, score 30]
+Filed: h, d, e, a, c  [+10, score 50]
 09> rank b
-Filed: h, d, e, a, c, b  [+15, score 45]
+Filed: h, d, e, a, c, b  [+10, score 60]
 10> rank g
-Filed: h, d, e, a, c, b, g  [+18, score 63]
+Filed: h, d, e, a, c, b, g  [+10, score 70]
 11> rank f
-Filed: h, d, e, a, c, b, g, f  [+21, score 84]
+Filed: h, d, e, a, c, b, g, f  [+10, score 80]
 12> submit
-Chronology seals illuminate in sequence.  [+16, score 100]
+Chronology seals illuminate in sequence.  [+20, score 100]
 ```
 
 ## 14 · greenhouse-incident
@@ -472,29 +472,29 @@ Identify the three longest final biological lifespans, longest first. Wake dates
 01> read manual
 Intervals exclude right endpoint. At the start of the rejuvenation year subtract the listed loss once, floor zero. Normal rate 1, fast x2, slow x0.5. Suspension overrides both. Loop doubles each year's net aging, never the loss. Witness bounds inclusive.  [+0, score 0]
 02> registry f
-Born 1725, died 1854.  [+0, score 0]
+Born 1725, died 1854.  [+2, score 2]
 03> medical f
-Asleep from 20, wake page torn. Fast 12-54. Slow 30-50.  [+0, score 0]
+Asleep from 20, wake page torn. Fast 12-54. Slow 30-50.  [+0, score 2]
 04> temporal f
-Loss 7 at year 62. Loop 70-80.  [+0, score 0]
+Loss 7 at year 62. Loop 70-80.  [+0, score 2]
 05> witness f
-Wake bounds [36, 39]  [+0, score 0]
+Wake bounds [36, 39]  [+3, score 5]
 06> registry a
-Born 1743, died 1841.  [+0, score 0]
+Born 1743, died 1841.  [+2, score 7]
 07> medical a
-Asleep from 15, wake page torn. Fast 25-55. Slow 31-43.  [+0, score 0]
+Asleep from 15, wake page torn. Fast 25-55. Slow 31-43.  [+0, score 7]
 08> temporal a
-Loss 6 at year 50. Loop 40-52.  [+0, score 0]
+Loss 6 at year 50. Loop 40-52.  [+0, score 7]
 09> witness a
-Wake bounds [26, 29]  [+0, score 0]
+Wake bounds [26, 29]  [+3, score 10]
 10> rank f
-Filed: f  [+25, score 25]
+Filed: f  [+20, score 30]
 11> rank a
-Filed: f, a  [+25, score 50]
+Filed: f, a  [+20, score 50]
 12> rank c
-Filed: f, a, c  [+25, score 75]
+Filed: f, a, c  [+20, score 70]
 13> submit
-The three intervals outrank all other records in that order.  [+25, score 100]
+The three intervals outrank all other records in that order.  [+30, score 100]
 ```
 
 ### Variation 1
@@ -505,29 +505,29 @@ Identify the three longest final biological lifespans, longest first. Wake dates
 01> read manual
 Intervals exclude right endpoint. At the start of the rejuvenation year subtract the listed loss once, floor zero. Normal rate 1, fast x2, slow x0.5. Suspension overrides both. Loop doubles each year's net aging, never the loss. Witness bounds inclusive.  [+0, score 0]
 02> registry b
-Born 1750, died 1879.  [+0, score 0]
+Born 1750, died 1879.  [+2, score 2]
 03> medical b
-Asleep from 20, wake page torn. Fast 12-54. Slow 30-50.  [+0, score 0]
+Asleep from 20, wake page torn. Fast 12-54. Slow 30-50.  [+0, score 2]
 04> temporal b
-Loss 7 at year 62. Loop 70-80.  [+0, score 0]
+Loss 7 at year 62. Loop 70-80.  [+0, score 2]
 05> witness b
-Wake bounds [36, 39]  [+0, score 0]
+Wake bounds [36, 39]  [+3, score 5]
 06> registry d
-Born 1711, died 1813.  [+0, score 0]
+Born 1711, died 1813.  [+2, score 7]
 07> medical d
-Asleep from 15, wake page torn. Fast 25-55. Slow 31-43.  [+0, score 0]
+Asleep from 15, wake page torn. Fast 25-55. Slow 31-43.  [+0, score 7]
 08> temporal d
-Loss 6 at year 50. Loop 40-52.  [+0, score 0]
+Loss 6 at year 50. Loop 40-52.  [+0, score 7]
 09> witness d
-Wake bounds [26, 29]  [+0, score 0]
+Wake bounds [26, 29]  [+3, score 10]
 10> rank b
-Filed: b  [+25, score 25]
+Filed: b  [+20, score 30]
 11> rank d
-Filed: b, d  [+25, score 50]
+Filed: b, d  [+20, score 50]
 12> rank h
-Filed: b, d, h  [+25, score 75]
+Filed: b, d, h  [+20, score 70]
 13> submit
-The three intervals outrank all other records in that order.  [+25, score 100]
+The three intervals outrank all other records in that order.  [+30, score 100]
 ```
 
 ## 19 · phoenix-cycles
@@ -674,31 +674,31 @@ Retrieve the submerged relic and reach shore. Each command costs one tick. Enter
 
 ```text
 01> drink b
-invisibility starts at tick 3. Tick 1. Active []. Next: enter tunnel  [+10, score 10]
+invisibility starts at tick 3. Tick 1. Active []. Next: enter tunnel  [+3, score 3]
 02> drink a
-gills starts at tick 3. Tick 2. Active []. Next: enter tunnel  [+10, score 20]
+gills starts at tick 3. Tick 2. Active []. Next: enter tunnel  [+3, score 6]
 03> enter tunnel
-enter tunnel completed. Tick 3. Active ['gills', 'invisibility']. Next: pass guardian  [+5, score 25]
+enter tunnel completed. Tick 3. Active ['gills', 'invisibility']. Next: pass guardian  [+5, score 11]
 04> pass guardian
-pass guardian completed. Tick 4. Active ['gills', 'invisibility']. Next: cross curse  [+5, score 30]
+pass guardian completed. Tick 4. Active ['gills', 'invisibility']. Next: cross curse  [+5, score 16]
 05> drink d
-ward starts at tick 6. Tick 5. Active ['gills']. Next: cross curse  [+10, score 40]
+ward starts at tick 6. Tick 5. Active ['gills']. Next: cross curse  [+3, score 19]
 06> cross curse
-cross curse completed. Tick 6. Active ['gills', 'ward']. Next: lift gate  [+5, score 45]
+cross curse completed. Tick 6. Active ['gills', 'ward']. Next: lift gate  [+5, score 24]
 07> drink f
-restoration starts now. Tick 7. Active ['gills', 'ward']. Next: lift gate  [+10, score 55]
+restoration starts now. Tick 7. Active ['gills', 'ward']. Next: lift gate  [+20, score 44]
 08> drink c
-strength starts now. Tick 8. Active ['gills', 'strength', 'ward']. Next: lift gate  [+10, score 65]
+strength starts now. Tick 8. Active ['gills', 'strength', 'ward']. Next: lift gate  [+15, score 59]
 09> lift gate
-lift gate completed. Tick 9. Active ['gills', 'strength', 'ward']. Next: take relic  [+5, score 70]
+lift gate completed. Tick 9. Active ['gills', 'strength', 'ward']. Next: take relic  [+10, score 69]
 10> take relic
-Relic vibration weakens gills. take relic completed. Tick 10. Active ['gills', 'strength']. Next: dash back  [+5, score 75]
+Relic vibration weakens gills. take relic completed. Tick 10. Active ['gills', 'strength']. Next: dash back  [+10, score 79]
 11> drink e
-speed starts now. Tick 11. Active ['gills', 'strength', 'speed']. Next: dash back  [+10, score 85]
+speed starts now. Tick 11. Active ['gills', 'strength', 'speed']. Next: dash back  [+3, score 82]
 12> dash back
-dash back completed. Tick 12. Active ['gills', 'strength', 'speed']. Next: reach shore  [+5, score 90]
+dash back completed. Tick 12. Active ['gills', 'strength', 'speed']. Next: reach shore  [+5, score 87]
 13> reach shore
-On shore breathing normally with the intact relic.  [+10, score 100]
+On shore breathing normally with the intact relic.  [+13, score 100]
 ```
 
 ### Variation 1
@@ -707,31 +707,31 @@ Retrieve the submerged relic and reach shore. Each command costs one tick. Enter
 
 ```text
 01> drink f
-invisibility starts at tick 3. Tick 1. Active []. Next: enter tunnel  [+10, score 10]
+invisibility starts at tick 3. Tick 1. Active []. Next: enter tunnel  [+3, score 3]
 02> drink c
-gills starts at tick 3. Tick 2. Active []. Next: enter tunnel  [+10, score 20]
+gills starts at tick 3. Tick 2. Active []. Next: enter tunnel  [+3, score 6]
 03> enter tunnel
-enter tunnel completed. Tick 3. Active ['gills', 'invisibility']. Next: pass guardian  [+5, score 25]
+enter tunnel completed. Tick 3. Active ['gills', 'invisibility']. Next: pass guardian  [+5, score 11]
 04> pass guardian
-pass guardian completed. Tick 4. Active ['gills', 'invisibility']. Next: cross curse  [+5, score 30]
+pass guardian completed. Tick 4. Active ['gills', 'invisibility']. Next: cross curse  [+5, score 16]
 05> drink d
-ward starts at tick 6. Tick 5. Active ['gills']. Next: cross curse  [+10, score 40]
+ward starts at tick 6. Tick 5. Active ['gills']. Next: cross curse  [+3, score 19]
 06> cross curse
-cross curse completed. Tick 6. Active ['gills', 'ward']. Next: lift gate  [+5, score 45]
+cross curse completed. Tick 6. Active ['gills', 'ward']. Next: lift gate  [+5, score 24]
 07> drink e
-restoration starts now. Tick 7. Active ['gills', 'ward']. Next: lift gate  [+10, score 55]
+restoration starts now. Tick 7. Active ['gills', 'ward']. Next: lift gate  [+20, score 44]
 08> drink a
-strength starts now. Tick 8. Active ['gills', 'strength', 'ward']. Next: lift gate  [+10, score 65]
+strength starts now. Tick 8. Active ['gills', 'strength', 'ward']. Next: lift gate  [+15, score 59]
 09> lift gate
-lift gate completed. Tick 9. Active ['gills', 'strength', 'ward']. Next: take relic  [+5, score 70]
+lift gate completed. Tick 9. Active ['gills', 'strength', 'ward']. Next: take relic  [+10, score 69]
 10> take relic
-Relic vibration weakens gills. take relic completed. Tick 10. Active ['gills', 'strength']. Next: dash back  [+5, score 75]
+Relic vibration weakens gills. take relic completed. Tick 10. Active ['gills', 'strength']. Next: dash back  [+10, score 79]
 11> drink b
-speed starts now. Tick 11. Active ['gills', 'strength', 'speed']. Next: dash back  [+10, score 85]
+speed starts now. Tick 11. Active ['gills', 'strength', 'speed']. Next: dash back  [+3, score 82]
 12> dash back
-dash back completed. Tick 12. Active ['gills', 'strength', 'speed']. Next: reach shore  [+5, score 90]
+dash back completed. Tick 12. Active ['gills', 'strength', 'speed']. Next: reach shore  [+5, score 87]
 13> reach shore
-On shore breathing normally with the intact relic.  [+10, score 100]
+On shore breathing normally with the intact relic.  [+13, score 100]
 ```
 
 ## 22 · potion-mission-blind
