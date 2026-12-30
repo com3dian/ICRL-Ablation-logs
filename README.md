@@ -56,6 +56,8 @@ uv pip install -r requirements/requirements_creative_writing_game24.txt
 
 [HogwartsWorld Hard 30](experiments/hogwartsworld_hard30/README.md) includes Hard 10 and twenty additional tasks. Select `--sciworld-variant hogwarts_hard30` or replay all 60 instances offline with `python -m experiments.hogwartsworld_hard30.audit`.
 
+[HogwartsWorld Hard 30 V4](experiments/hogwartsworld_hard30_v4/README.md) keeps tasks 1–11 and revises tasks 12–30. Select `--sciworld-variant hogwarts_hard30_v4`. Its logs and resume policy are separate from V3.
+
 [HogwartsWorld Hard 10](experiments/hogwartsworld_hard10/README.md) runs ten tasks with `--task sciworld --sciworld-variant hogwarts_hard10`. Replay all 20 instances offline with `python -m experiments.hogwartsworld_hard10.audit`.
 
 The separate [`ablation/`](ablation/) runner tests the three integer-reward tasks—Game of 24, Creative Writing, and ScienceWorld—with the reward *shown to the model* as a number (`numeric` baseline) or written in English (`en`), French (`fr`), or Chinese (`zh`). It uses [`dowhen`](https://pypi.org/project/dowhen/) at the reward-label boundary. Evaluation and aggregation retain the original integer value; only the feedback rendered in the model prompt changes. Game24's separate accuracy and format diagnostics are logged but are not added to its judge-return reward. Math is excluded because its soft reward is not always an integer.

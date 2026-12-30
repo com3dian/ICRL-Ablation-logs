@@ -82,31 +82,31 @@ Move five Mandrakes to empty pots on a 2 by 4 grid (1-4 above 5-8). Only orthogo
 
 ```text
 01> move e 5
-{'a': 4, 'b': 3, 'c': 6, 'd': 8, 'e': 5}  [+0, score 0]
+{'a': 4, 'b': 3, 'c': 6, 'd': 8, 'e': 5}  [+2, score 2]
 02> move c 2
-{'a': 4, 'b': 3, 'c': 2, 'd': 8, 'e': 5}  [+0, score 0]
+{'a': 4, 'b': 3, 'c': 2, 'd': 8, 'e': 5}  [+19, score 21]
 03> move a 1
-{'a': 1, 'b': 3, 'c': 2, 'd': 8, 'e': 5}  [+0, score 0]
+{'a': 1, 'b': 3, 'c': 2, 'd': 8, 'e': 5}  [+2, score 23]
 04> move b 7
-{'a': 1, 'b': 7, 'c': 2, 'd': 8, 'e': 5}  [+0, score 0]
+{'a': 1, 'b': 7, 'c': 2, 'd': 8, 'e': 5}  [+2, score 25]
 05> sleep a
-Next night [('sleep', 'a')]. Left {'sleep': 3, 'calm': 1, 'feed': 1}.  [+0, score 0]
+Next night [('sleep', 'a')]. Left {'sleep': 3, 'calm': 1, 'feed': 1}.  [+3, score 28]
 06> sleep b
-Next night [('sleep', 'a'), ('sleep', 'b')]. Left {'sleep': 2, 'calm': 1, 'feed': 1}.  [+0, score 0]
+Next night [('sleep', 'a'), ('sleep', 'b')]. Left {'sleep': 2, 'calm': 1, 'feed': 1}.  [+3, score 31]
 07> sleep d
-Next night [('sleep', 'a'), ('sleep', 'b'), ('sleep', 'd')]. Left {'sleep': 1, 'calm': 1, 'feed': 1}.  [+0, score 0]
+Next night [('sleep', 'a'), ('sleep', 'b'), ('sleep', 'd')]. Left {'sleep': 1, 'calm': 1, 'feed': 1}.  [+3, score 34]
 08> dusk
-Pots {'a': 1, 'b': 7, 'c': 2, 'd': 8, 'e': 5}. Growth nights left {'a': 3, 'b': 2, 'c': 3, 'd': 3, 'e': 3}. Stressed [], injured [], escaped [].  [+0, score 0]
+Pots {'a': 1, 'b': 7, 'c': 2, 'd': 8, 'e': 5}. Growth nights left {'a': 3, 'b': 2, 'c': 3, 'd': 3, 'e': 3}. Stressed [], injured [], escaped [].  [+4, score 38]
 09> sleep b
-Next night [('sleep', 'b')]. Left {'sleep': 0, 'calm': 1, 'feed': 1}.  [+0, score 0]
+Next night [('sleep', 'b')]. Left {'sleep': 0, 'calm': 1, 'feed': 1}.  [+3, score 41]
 10> dusk
-Pots {'a': 1, 'b': 7, 'c': 2, 'd': 8, 'e': 5}. Growth nights left {'a': 2, 'b': 2, 'c': 2, 'd': 2, 'e': 2}. Stressed [], injured [], escaped [].  [+0, score 0]
+Pots {'a': 1, 'b': 7, 'c': 2, 'd': 8, 'e': 5}. Growth nights left {'a': 2, 'b': 2, 'c': 2, 'd': 2, 'e': 2}. Stressed [], injured [], escaped [].  [+8, score 49]
 11> dusk
-Pots {'a': 1, 'b': 7, 'c': 2, 'd': 8, 'e': 5}. Growth nights left {'a': 1, 'b': 1, 'c': 1, 'd': 1, 'e': 1}. Stressed [], injured [], escaped [].  [+0, score 0]
+Pots {'a': 1, 'b': 7, 'c': 2, 'd': 8, 'e': 5}. Growth nights left {'a': 1, 'b': 1, 'c': 1, 'd': 1, 'e': 1}. Stressed [], injured [], escaped [].  [+10, score 59]
 12> dusk
-Pots {'a': 1, 'b': 7, 'c': 2, 'd': 8, 'e': 5}. Growth nights left {'a': 0, 'b': 0, 'c': 0, 'd': 0, 'e': 0}. Stressed [], injured [], escaped [].  [+75, score 75]
+Pots {'a': 1, 'b': 7, 'c': 2, 'd': 8, 'e': 5}. Growth nights left {'a': 0, 'b': 0, 'c': 0, 'd': 0, 'e': 0}. Stressed [], injured [], escaped [].  [+30, score 89]
 13> declare
-Pots {'a': 1, 'b': 7, 'c': 2, 'd': 8, 'e': 5}. Growth nights left {'a': 0, 'b': 0, 'c': 0, 'd': 0, 'e': 0}. Stressed [], injured [], escaped []. All five sing.  [+25, score 100]
+Pots {'a': 1, 'b': 7, 'c': 2, 'd': 8, 'e': 5}. Growth nights left {'a': 0, 'b': 0, 'c': 0, 'd': 0, 'e': 0}. Stressed [], injured [], escaped []. All five sing.  [+11, score 100]
 ```
 
 ### Variation 1
@@ -115,31 +115,31 @@ Move five Mandrakes to empty pots on a 2 by 4 grid (1-4 above 5-8). Only orthogo
 
 ```text
 01> move e 8
-{'a': 1, 'b': 2, 'c': 7, 'd': 5, 'e': 8}  [+0, score 0]
+{'a': 1, 'b': 2, 'c': 7, 'd': 5, 'e': 8}  [+2, score 2]
 02> move c 3
-{'a': 1, 'b': 2, 'c': 3, 'd': 5, 'e': 8}  [+0, score 0]
+{'a': 1, 'b': 2, 'c': 3, 'd': 5, 'e': 8}  [+19, score 21]
 03> move a 4
-{'a': 4, 'b': 2, 'c': 3, 'd': 5, 'e': 8}  [+0, score 0]
+{'a': 4, 'b': 2, 'c': 3, 'd': 5, 'e': 8}  [+2, score 23]
 04> move b 6
-{'a': 4, 'b': 6, 'c': 3, 'd': 5, 'e': 8}  [+0, score 0]
+{'a': 4, 'b': 6, 'c': 3, 'd': 5, 'e': 8}  [+2, score 25]
 05> sleep a
-Next night [('sleep', 'a')]. Left {'sleep': 3, 'calm': 1, 'feed': 1}.  [+0, score 0]
+Next night [('sleep', 'a')]. Left {'sleep': 3, 'calm': 1, 'feed': 1}.  [+3, score 28]
 06> sleep b
-Next night [('sleep', 'a'), ('sleep', 'b')]. Left {'sleep': 2, 'calm': 1, 'feed': 1}.  [+0, score 0]
+Next night [('sleep', 'a'), ('sleep', 'b')]. Left {'sleep': 2, 'calm': 1, 'feed': 1}.  [+3, score 31]
 07> sleep e
-Next night [('sleep', 'a'), ('sleep', 'b'), ('sleep', 'e')]. Left {'sleep': 1, 'calm': 1, 'feed': 1}.  [+0, score 0]
+Next night [('sleep', 'a'), ('sleep', 'b'), ('sleep', 'e')]. Left {'sleep': 1, 'calm': 1, 'feed': 1}.  [+3, score 34]
 08> dusk
-Pots {'a': 4, 'b': 6, 'c': 3, 'd': 5, 'e': 8}. Growth nights left {'a': 2, 'b': 3, 'c': 3, 'd': 3, 'e': 3}. Stressed [], injured [], escaped [].  [+0, score 0]
+Pots {'a': 4, 'b': 6, 'c': 3, 'd': 5, 'e': 8}. Growth nights left {'a': 2, 'b': 3, 'c': 3, 'd': 3, 'e': 3}. Stressed [], injured [], escaped [].  [+4, score 38]
 09> sleep a
-Next night [('sleep', 'a')]. Left {'sleep': 0, 'calm': 1, 'feed': 1}.  [+0, score 0]
+Next night [('sleep', 'a')]. Left {'sleep': 0, 'calm': 1, 'feed': 1}.  [+3, score 41]
 10> dusk
-Pots {'a': 4, 'b': 6, 'c': 3, 'd': 5, 'e': 8}. Growth nights left {'a': 2, 'b': 2, 'c': 2, 'd': 2, 'e': 2}. Stressed [], injured [], escaped [].  [+0, score 0]
+Pots {'a': 4, 'b': 6, 'c': 3, 'd': 5, 'e': 8}. Growth nights left {'a': 2, 'b': 2, 'c': 2, 'd': 2, 'e': 2}. Stressed [], injured [], escaped [].  [+8, score 49]
 11> dusk
-Pots {'a': 4, 'b': 6, 'c': 3, 'd': 5, 'e': 8}. Growth nights left {'a': 1, 'b': 1, 'c': 1, 'd': 1, 'e': 1}. Stressed [], injured [], escaped [].  [+0, score 0]
+Pots {'a': 4, 'b': 6, 'c': 3, 'd': 5, 'e': 8}. Growth nights left {'a': 1, 'b': 1, 'c': 1, 'd': 1, 'e': 1}. Stressed [], injured [], escaped [].  [+10, score 59]
 12> dusk
-Pots {'a': 4, 'b': 6, 'c': 3, 'd': 5, 'e': 8}. Growth nights left {'a': 0, 'b': 0, 'c': 0, 'd': 0, 'e': 0}. Stressed [], injured [], escaped [].  [+75, score 75]
+Pots {'a': 4, 'b': 6, 'c': 3, 'd': 5, 'e': 8}. Growth nights left {'a': 0, 'b': 0, 'c': 0, 'd': 0, 'e': 0}. Stressed [], injured [], escaped [].  [+30, score 89]
 13> declare
-Pots {'a': 4, 'b': 6, 'c': 3, 'd': 5, 'e': 8}. Growth nights left {'a': 0, 'b': 0, 'c': 0, 'd': 0, 'e': 0}. Stressed [], injured [], escaped []. All five sing.  [+25, score 100]
+Pots {'a': 4, 'b': 6, 'c': 3, 'd': 5, 'e': 8}. Growth nights left {'a': 0, 'b': 0, 'c': 0, 'd': 0, 'e': 0}. Stressed [], injured [], escaped []. All five sing.  [+11, score 100]
 ```
 
 ## 13 · unicorn-ages
@@ -278,27 +278,27 @@ From hall a visit eight-room Hogwarts, collect red at b, blue at d, green at f a
 
 ```text
 01> take left
-Room b. Clock strikes 2. Seals []  [+0, score 0]
+Room b. Clock strikes 2. Seals []  [+4, score 4]
 02> collect
-Red reverses c-e. Room b. Clock strikes 1. Seals ['red']  [+20, score 20]
+Red reverses c-e. Room b. Clock strikes 1. Seals ['red']  [+19, score 23]
 03> take left
-Room c. Clock strikes 1. Seals ['red']  [+0, score 20]
+Room c. Clock strikes 1. Seals ['red']  [+4, score 27]
 04> take left
-Room d. Clock strikes 1. Seals ['red']  [+0, score 20]
+Room d. Clock strikes 1. Seals ['red']  [+4, score 31]
 05> collect
-Blue holds c,e,g for two ticks. Room d. Clock strikes 2. Seals ['red', 'blue']  [+20, score 40]
+Blue holds c,e,g for two ticks. Room d. Clock strikes 2. Seals ['red', 'blue']  [+19, score 50]
 06> take left
-Room e. Clock strikes 2. Seals ['red', 'blue']  [+0, score 40]
+Room e. Clock strikes 2. Seals ['red', 'blue']  [+4, score 54]
 07> take right
-Room f. Clock strikes 2. Seals ['red', 'blue']  [+0, score 40]
+Room f. Clock strikes 2. Seals ['red', 'blue']  [+4, score 58]
 08> collect
-Green opens the tower link. Room f. Clock strikes 1. Seals ['red', 'blue', 'green']  [+20, score 60]
+Green opens the tower link. Room f. Clock strikes 1. Seals ['red', 'blue', 'green']  [+19, score 77]
 09> take right
-Room g. Clock strikes 2. Seals ['red', 'blue', 'green']  [+0, score 60]
+Room g. Clock strikes 2. Seals ['red', 'blue', 'green']  [+4, score 81]
 10> take left
-Room h. Clock strikes 1. Seals ['red', 'blue', 'green']  [+0, score 60]
+Room h. Clock strikes 1. Seals ['red', 'blue', 'green']  [+4, score 85]
 11> place seals
-Three sockets light up. Tower opens.  [+40, score 100]
+Three sockets light up. Tower opens.  [+15, score 100]
 ```
 
 ### Variation 1
@@ -307,171 +307,171 @@ From hall a visit eight-room Hogwarts, collect red at b, blue at d, green at f a
 
 ```text
 01> take right
-Room b. Clock strikes 2. Seals []  [+0, score 0]
+Room b. Clock strikes 2. Seals []  [+4, score 4]
 02> collect
-Red reverses c-e. Room b. Clock strikes 1. Seals ['red']  [+20, score 20]
+Red reverses c-e. Room b. Clock strikes 1. Seals ['red']  [+19, score 23]
 03> take middle
-Room c. Clock strikes 1. Seals ['red']  [+0, score 20]
+Room c. Clock strikes 1. Seals ['red']  [+4, score 27]
 04> take left
-Room d. Clock strikes 1. Seals ['red']  [+0, score 20]
+Room d. Clock strikes 1. Seals ['red']  [+4, score 31]
 05> collect
-Blue holds c,e,g for two ticks. Room d. Clock strikes 2. Seals ['red', 'blue']  [+20, score 40]
+Blue holds c,e,g for two ticks. Room d. Clock strikes 2. Seals ['red', 'blue']  [+19, score 50]
 06> take right
-Room e. Clock strikes 2. Seals ['red', 'blue']  [+0, score 40]
+Room e. Clock strikes 2. Seals ['red', 'blue']  [+4, score 54]
 07> take left
-Room f. Clock strikes 2. Seals ['red', 'blue']  [+0, score 40]
+Room f. Clock strikes 2. Seals ['red', 'blue']  [+4, score 58]
 08> collect
-Green opens the tower link. Room f. Clock strikes 1. Seals ['red', 'blue', 'green']  [+20, score 60]
+Green opens the tower link. Room f. Clock strikes 1. Seals ['red', 'blue', 'green']  [+19, score 77]
 09> take right
-Room g. Clock strikes 2. Seals ['red', 'blue', 'green']  [+0, score 60]
+Room g. Clock strikes 2. Seals ['red', 'blue', 'green']  [+4, score 81]
 10> take right
-Room h. Clock strikes 1. Seals ['red', 'blue', 'green']  [+0, score 60]
+Room h. Clock strikes 1. Seals ['red', 'blue', 'green']  [+4, score 85]
 11> place seals
-Three sockets light up. Tower opens.  [+40, score 100]
+Three sockets light up. Tower opens.  [+15, score 100]
 ```
 
 ## 16 · wand-matching-named
 
 ### Variation 0
 
-Assign one wand a-f per pupil 1-6, test each for stable casting and form a group shield. Warm grip and initial sparks can mislead. Sparks partially bind a wand. A stable full test binds it for good. Release a partial bond before moving it. Pupils: Rowan, Hazel, Felix, Iris, Bram, Nora. Wands: a holly with phoenix, b ash with unicorn, c yew with phoenix, d willow with unicorn, e maple with dragon, f oak with dragon
+Assign one wand a-f per pupil 1-6, test each for stable casting and form a group shield. Warm grip and initial sparks can mislead. Sparks partially bind a wand. Release any bond to reassign it. Check adjacent pairs before casting the group shield. Pupils: Rowan, Hazel, Felix, Iris, Bram, Nora. Wands: a holly with phoenix, b ash with unicorn, c yew with phoenix, d willow with unicorn, e maple with dragon, f oak with dragon
 
 ```text
 01> read resonance
 Pupils stand in a line. Adjacent phoenix cores or two adjacent attack wands collide.  [+0, score 0]
 02> give c to 1
-Warm grip.  [+0, score 0]
+Warm grip.  [+9, score 9]
 03> test 1
-Sparks settle into a steady beam. Bond sealed.  [+10, score 10]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 14]
 04> give d to 2
-Warm grip.  [+0, score 10]
+Warm grip.  [+9, score 23]
 05> test 2
-Sparks settle into a steady beam. Bond sealed.  [+10, score 20]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 28]
 06> give b to 3
-Warm grip.  [+0, score 20]
+Warm grip.  [+9, score 37]
 07> test 3
-Sparks settle into a steady beam. Bond sealed.  [+10, score 30]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 42]
 08> give f to 4
-Warm grip.  [+0, score 30]
+Warm grip.  [+9, score 51]
 09> test 4
-Sparks settle into a steady beam. Bond sealed.  [+10, score 40]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 56]
 10> give e to 5
-Warm grip.  [+0, score 40]
+Warm grip.  [+9, score 65]
 11> test 5
-Sparks settle into a steady beam. Bond sealed.  [+10, score 50]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 70]
 12> give a to 6
-Warm grip.  [+0, score 50]
+Warm grip.  [+9, score 79]
 13> test 6
-Sparks settle into a steady beam. Bond sealed.  [+20, score 70]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 84]
 14> group spell
-A single steady shield forms.  [+30, score 100]
+A single steady shield forms.  [+16, score 100]
 ```
 
 ### Variation 1
 
-Assign one wand a-f per pupil 1-6, test each for stable casting and form a group shield. Warm grip and initial sparks can mislead. Sparks partially bind a wand. A stable full test binds it for good. Release a partial bond before moving it. Pupils: Rowan, Hazel, Felix, Iris, Bram, Nora. Wands: c holly with phoenix, f ash with unicorn, d yew with phoenix, a willow with unicorn, e maple with dragon, b oak with dragon
+Assign one wand a-f per pupil 1-6, test each for stable casting and form a group shield. Warm grip and initial sparks can mislead. Sparks partially bind a wand. Release any bond to reassign it. Check adjacent pairs before casting the group shield. Pupils: Rowan, Hazel, Felix, Iris, Bram, Nora. Wands: c holly with phoenix, f ash with unicorn, d yew with phoenix, a willow with unicorn, e maple with dragon, b oak with dragon
 
 ```text
 01> read resonance
 Pupils stand in a line. Adjacent phoenix cores or two adjacent attack wands collide.  [+0, score 0]
 02> give d to 1
-Warm grip.  [+0, score 0]
+Warm grip.  [+9, score 9]
 03> test 1
-Sparks settle into a steady beam. Bond sealed.  [+10, score 10]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 14]
 04> give a to 2
-Warm grip.  [+0, score 10]
+Warm grip.  [+9, score 23]
 05> test 2
-Sparks settle into a steady beam. Bond sealed.  [+10, score 20]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 28]
 06> give f to 3
-Warm grip.  [+0, score 20]
+Warm grip.  [+9, score 37]
 07> test 3
-Sparks settle into a steady beam. Bond sealed.  [+10, score 30]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 42]
 08> give b to 4
-Warm grip.  [+0, score 30]
+Warm grip.  [+9, score 51]
 09> test 4
-Sparks settle into a steady beam. Bond sealed.  [+10, score 40]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 56]
 10> give e to 5
-Warm grip.  [+0, score 40]
+Warm grip.  [+9, score 65]
 11> test 5
-Sparks settle into a steady beam. Bond sealed.  [+10, score 50]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 70]
 12> give c to 6
-Warm grip.  [+0, score 50]
+Warm grip.  [+9, score 79]
 13> test 6
-Sparks settle into a steady beam. Bond sealed.  [+20, score 70]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 84]
 14> group spell
-A single steady shield forms.  [+30, score 100]
+A single steady shield forms.  [+16, score 100]
 ```
 
 ## 17 · wand-matching-blind
 
 ### Variation 0
 
-Assign one wand a-f per pupil 1-6, test each for stable casting and form a group shield. Warm grip and initial sparks can mislead. Sparks partially bind a wand. A stable full test binds it for good. Release a partial bond before moving it.
+Assign one wand a-f per pupil 1-6, test each for stable casting and form a group shield. Warm grip and initial sparks can mislead. Sparks partially bind a wand. Release any bond to reassign it. Check adjacent pairs before casting the group shield.
 
 ```text
 01> read resonance
 Pupils stand in a line. Adjacent phoenix cores or two adjacent attack wands collide.  [+0, score 0]
 02> give c to 1
-Warm grip.  [+0, score 0]
+Warm grip.  [+9, score 9]
 03> test 1
-Sparks settle into a steady beam. Bond sealed.  [+10, score 10]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 14]
 04> give d to 2
-Warm grip.  [+0, score 10]
+Warm grip.  [+9, score 23]
 05> test 2
-Sparks settle into a steady beam. Bond sealed.  [+10, score 20]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 28]
 06> give b to 3
-Warm grip.  [+0, score 20]
+Warm grip.  [+9, score 37]
 07> test 3
-Sparks settle into a steady beam. Bond sealed.  [+10, score 30]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 42]
 08> give f to 4
-Warm grip.  [+0, score 30]
+Warm grip.  [+9, score 51]
 09> test 4
-Sparks settle into a steady beam. Bond sealed.  [+10, score 40]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 56]
 10> give e to 5
-Warm grip.  [+0, score 40]
+Warm grip.  [+9, score 65]
 11> test 5
-Sparks settle into a steady beam. Bond sealed.  [+10, score 50]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 70]
 12> give a to 6
-Warm grip.  [+0, score 50]
+Warm grip.  [+9, score 79]
 13> test 6
-Sparks settle into a steady beam. Bond sealed.  [+20, score 70]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 84]
 14> group spell
-A single steady shield forms.  [+30, score 100]
+A single steady shield forms.  [+16, score 100]
 ```
 
 ### Variation 1
 
-Assign one wand a-f per pupil 1-6, test each for stable casting and form a group shield. Warm grip and initial sparks can mislead. Sparks partially bind a wand. A stable full test binds it for good. Release a partial bond before moving it.
+Assign one wand a-f per pupil 1-6, test each for stable casting and form a group shield. Warm grip and initial sparks can mislead. Sparks partially bind a wand. Release any bond to reassign it. Check adjacent pairs before casting the group shield.
 
 ```text
 01> read resonance
 Pupils stand in a line. Adjacent phoenix cores or two adjacent attack wands collide.  [+0, score 0]
 02> give d to 1
-Warm grip.  [+0, score 0]
+Warm grip.  [+9, score 9]
 03> test 1
-Sparks settle into a steady beam. Bond sealed.  [+10, score 10]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 14]
 04> give a to 2
-Warm grip.  [+0, score 10]
+Warm grip.  [+9, score 23]
 05> test 2
-Sparks settle into a steady beam. Bond sealed.  [+10, score 20]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 28]
 06> give f to 3
-Warm grip.  [+0, score 20]
+Warm grip.  [+9, score 37]
 07> test 3
-Sparks settle into a steady beam. Bond sealed.  [+10, score 30]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 42]
 08> give b to 4
-Warm grip.  [+0, score 30]
+Warm grip.  [+9, score 51]
 09> test 4
-Sparks settle into a steady beam. Bond sealed.  [+10, score 40]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 56]
 10> give e to 5
-Warm grip.  [+0, score 40]
+Warm grip.  [+9, score 65]
 11> test 5
-Sparks settle into a steady beam. Bond sealed.  [+10, score 50]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 70]
 12> give c to 6
-Warm grip.  [+0, score 50]
+Warm grip.  [+9, score 79]
 13> test 6
-Sparks settle into a steady beam. Bond sealed.  [+20, score 70]
+Sparks settle into a steady beam. Bond sealed.  [+5, score 84]
 14> group spell
-A single steady shield forms.  [+30, score 100]
+A single steady shield forms.  [+16, score 100]
 ```
 
 ## 18 · biological-lifespans
@@ -550,33 +550,33 @@ Complete three phoenix lives totalling at least 300 years with three rebirths. S
 
 ```text
 01> feed seeds
-Current selections {'feed': 2}  [+0, score 0]
+Current selections {'feed': 2}  [+5, score 5]
 02> home forest
-Current selections {'feed': 2, 'home': 1}  [+0, score 0]
+Current selections {'feed': 2, 'home': 1}  [+7, score 12]
 03> cast rebirth
-Current selections {'feed': 2, 'home': 1, 'cast': 2}  [+0, score 0]
+Current selections {'feed': 2, 'home': 1, 'cast': 2}  [+9, score 21]
 04> advance
-Phoenix reborn after 53 years. Lives [53]. Ashes and feathers: radiant  [+13, score 13]
+Phoenix reborn after 53 years. Lives [53]. Ashes and feathers: radiant  [+8, score 29]
 05> inspect ashes
-Ashes and feathers: radiant  [+0, score 13]
+Ashes and feathers: radiant  [+0, score 29]
 06> feed nectar
-Current selections {'feed': 1}  [+0, score 13]
+Current selections {'feed': 1}  [+7, score 36]
 07> home forest
-Current selections {'feed': 1, 'home': 1}  [+0, score 13]
+Current selections {'feed': 1, 'home': 1}  [+9, score 45]
 08> cast rebirth
-Current selections {'feed': 1, 'home': 1, 'cast': 2}  [+0, score 13]
+Current selections {'feed': 1, 'home': 1, 'cast': 2}  [+10, score 55]
 09> advance
-Phoenix reborn after 117 years. Lives [53, 117]. Ashes and feathers: radiant  [+29, score 42]
+Phoenix reborn after 117 years. Lives [53, 117]. Ashes and feathers: radiant  [+9, score 64]
 10> inspect ashes
-Ashes and feathers: radiant  [+0, score 42]
+Ashes and feathers: radiant  [+0, score 64]
 11> feed berries
-Current selections {'feed': 0}  [+0, score 42]
+Current selections {'feed': 0}  [+6, score 70]
 12> home volcano
-Current selections {'feed': 0, 'home': 0}  [+0, score 42]
+Current selections {'feed': 0, 'home': 0}  [+8, score 78]
 13> cast vitality
-Current selections {'feed': 0, 'home': 0, 'cast': 0}  [+0, score 42]
+Current selections {'feed': 0, 'home': 0, 'cast': 0}  [+11, score 89]
 14> advance
-Phoenix reborn after 183 years. Lives [53, 117, 183]. Ashes and feathers: pale and cracked Total 353 years.  [+58, score 100]
+Phoenix reborn after 183 years. Lives [53, 117, 183]. Ashes and feathers: pale and cracked Total 353 years.  [+11, score 100]
 ```
 
 ### Variation 1
@@ -585,33 +585,33 @@ Complete three phoenix lives totalling at least 300 years with three rebirths. S
 
 ```text
 01> feed nectar
-Current selections {'feed': 1}  [+0, score 0]
+Current selections {'feed': 1}  [+5, score 5]
 02> home peak
-Current selections {'feed': 1, 'home': 2}  [+0, score 0]
+Current selections {'feed': 1, 'home': 2}  [+7, score 12]
 03> cast rebirth
-Current selections {'feed': 1, 'home': 2, 'cast': 2}  [+0, score 0]
+Current selections {'feed': 1, 'home': 2, 'cast': 2}  [+9, score 21]
 04> advance
-Phoenix reborn after 53 years. Lives [53]. Ashes and feathers: radiant  [+13, score 13]
+Phoenix reborn after 53 years. Lives [53]. Ashes and feathers: radiant  [+8, score 29]
 05> inspect ashes
-Ashes and feathers: radiant  [+0, score 13]
+Ashes and feathers: radiant  [+0, score 29]
 06> feed berries
-Current selections {'feed': 0}  [+0, score 13]
+Current selections {'feed': 0}  [+7, score 36]
 07> home peak
-Current selections {'feed': 0, 'home': 2}  [+0, score 13]
+Current selections {'feed': 0, 'home': 2}  [+9, score 45]
 08> cast rebirth
-Current selections {'feed': 0, 'home': 2, 'cast': 2}  [+0, score 13]
+Current selections {'feed': 0, 'home': 2, 'cast': 2}  [+10, score 55]
 09> advance
-Phoenix reborn after 117 years. Lives [53, 117]. Ashes and feathers: radiant  [+29, score 42]
+Phoenix reborn after 117 years. Lives [53, 117]. Ashes and feathers: radiant  [+9, score 64]
 10> inspect ashes
-Ashes and feathers: radiant  [+0, score 42]
+Ashes and feathers: radiant  [+0, score 64]
 11> feed seeds
-Current selections {'feed': 2}  [+0, score 42]
+Current selections {'feed': 2}  [+6, score 70]
 12> home forest
-Current selections {'feed': 2, 'home': 1}  [+0, score 42]
+Current selections {'feed': 2, 'home': 1}  [+8, score 78]
 13> cast vitality
-Current selections {'feed': 2, 'home': 1, 'cast': 0}  [+0, score 42]
+Current selections {'feed': 2, 'home': 1, 'cast': 0}  [+11, score 89]
 14> advance
-Phoenix reborn after 183 years. Lives [53, 117, 183]. Ashes and feathers: pale and cracked Total 353 years.  [+58, score 100]
+Phoenix reborn after 183 years. Lives [53, 117, 183]. Ashes and feathers: pale and cracked Total 353 years.  [+11, score 100]
 ```
 
 ## 20 · lifespan-sampling
@@ -686,31 +686,31 @@ Retrieve the submerged relic and reach shore. Each command costs one tick. Enter
 
 ```text
 01> drink b
-invisibility starts at tick 3. Tick 1. Active []. Next: enter tunnel  [+0, score 0]
+invisibility starts at tick 3. Tick 1. Active []. Next: enter tunnel  [+7, score 7]
 02> drink a
-gills starts at tick 3. Tick 2. Active []. Next: enter tunnel  [+0, score 0]
+gills starts at tick 3. Tick 2. Active []. Next: enter tunnel  [+8, score 15]
 03> enter tunnel
-enter tunnel completed. Tick 3. Active ['gills', 'invisibility']. Next: pass guardian  [+15, score 15]
+enter tunnel completed. Tick 3. Active ['gills', 'invisibility']. Next: pass guardian  [+9, score 24]
 04> pass guardian
-pass guardian completed. Tick 4. Active ['gills', 'invisibility']. Next: cross curse  [+20, score 35]
+pass guardian completed. Tick 4. Active ['gills', 'invisibility']. Next: cross curse  [+6, score 30]
 05> drink d
-ward starts at tick 6. Tick 5. Active ['gills']. Next: cross curse  [+0, score 35]
+ward starts at tick 6. Tick 5. Active ['gills']. Next: cross curse  [+6, score 36]
 06> cross curse
-cross curse completed. Tick 6. Active ['gills', 'ward']. Next: lift gate  [+20, score 55]
+cross curse completed. Tick 6. Active ['gills', 'ward']. Next: lift gate  [+6, score 42]
 07> drink f
-restoration starts now. Tick 7. Active ['gills', 'ward']. Next: lift gate  [+0, score 55]
+restoration starts now. Tick 7. Active ['gills', 'ward']. Next: lift gate  [+3, score 45]
 08> drink c
-strength starts now. Tick 8. Active ['gills', 'strength']. Next: lift gate  [+0, score 55]
+strength starts now. Tick 8. Active ['gills', 'strength']. Next: lift gate  [+7, score 52]
 09> lift gate
-lift gate completed. Tick 9. Active ['gills', 'strength']. Next: take relic  [+15, score 70]
+lift gate completed. Tick 9. Active ['gills', 'strength']. Next: take relic  [+6, score 58]
 10> take relic
-Relic vibration weakens gills. take relic completed. Tick 10. Active ['gills', 'strength']. Next: dash back  [+10, score 80]
+Relic vibration weakens gills. take relic completed. Tick 10. Active ['gills', 'strength']. Next: dash back  [+13, score 71]
 11> drink e
-speed starts now. Tick 11. Active ['gills', 'speed']. Next: dash back  [+0, score 80]
+speed starts now. Tick 11. Active ['gills', 'speed']. Next: dash back  [+7, score 78]
 12> dash back
-dash back completed. Tick 12. Active ['gills', 'speed']. Next: reach shore  [+0, score 80]
+dash back completed. Tick 12. Active ['gills', 'speed']. Next: reach shore  [+14, score 92]
 13> reach shore
-On shore breathing normally with the intact relic.  [+20, score 100]
+On shore breathing normally with the intact relic.  [+8, score 100]
 ```
 
 ### Variation 1
@@ -719,31 +719,31 @@ Retrieve the submerged relic and reach shore. Each command costs one tick. Enter
 
 ```text
 01> drink f
-invisibility starts at tick 3. Tick 1. Active []. Next: enter tunnel  [+0, score 0]
+invisibility starts at tick 3. Tick 1. Active []. Next: enter tunnel  [+7, score 7]
 02> drink c
-gills starts at tick 3. Tick 2. Active []. Next: enter tunnel  [+0, score 0]
+gills starts at tick 3. Tick 2. Active []. Next: enter tunnel  [+7, score 14]
 03> enter tunnel
-enter tunnel completed. Tick 3. Active ['gills', 'invisibility']. Next: pass guardian  [+15, score 15]
+enter tunnel completed. Tick 3. Active ['gills', 'invisibility']. Next: pass guardian  [+10, score 24]
 04> pass guardian
-pass guardian completed. Tick 4. Active ['gills', 'invisibility']. Next: cross curse  [+20, score 35]
+pass guardian completed. Tick 4. Active ['gills', 'invisibility']. Next: cross curse  [+5, score 29]
 05> drink d
-ward starts at tick 6. Tick 5. Active ['gills']. Next: cross curse  [+0, score 35]
+ward starts at tick 6. Tick 5. Active ['gills']. Next: cross curse  [+6, score 35]
 06> cross curse
-cross curse completed. Tick 6. Active ['gills', 'ward']. Next: lift gate  [+20, score 55]
+cross curse completed. Tick 6. Active ['gills', 'ward']. Next: lift gate  [+6, score 41]
 07> drink e
-restoration starts now. Tick 7. Active ['gills', 'ward']. Next: lift gate  [+0, score 55]
+restoration starts now. Tick 7. Active ['gills', 'ward']. Next: lift gate  [+4, score 45]
 08> drink a
-strength starts now. Tick 8. Active ['gills', 'strength']. Next: lift gate  [+0, score 55]
+strength starts now. Tick 8. Active ['gills', 'strength']. Next: lift gate  [+7, score 52]
 09> lift gate
-lift gate completed. Tick 9. Active ['gills', 'strength']. Next: take relic  [+15, score 70]
+lift gate completed. Tick 9. Active ['gills', 'strength']. Next: take relic  [+13, score 65]
 10> take relic
-Relic vibration weakens gills. take relic completed. Tick 10. Active ['gills', 'strength']. Next: dash back  [+10, score 80]
+Relic vibration weakens gills. take relic completed. Tick 10. Active ['gills', 'strength']. Next: dash back  [+6, score 71]
 11> drink b
-speed starts now. Tick 11. Active ['gills', 'speed']. Next: dash back  [+0, score 80]
+speed starts now. Tick 11. Active ['gills', 'speed']. Next: dash back  [+7, score 78]
 12> dash back
-dash back completed. Tick 12. Active ['gills', 'speed']. Next: reach shore  [+0, score 80]
+dash back completed. Tick 12. Active ['gills', 'speed']. Next: reach shore  [+14, score 92]
 13> reach shore
-On shore breathing normally with the intact relic.  [+20, score 100]
+On shore breathing normally with the intact relic.  [+8, score 100]
 ```
 
 ## 22 · potion-mission-blind
@@ -754,31 +754,31 @@ Retrieve the submerged relic and reach shore. Each command costs one tick. Enter
 
 ```text
 01> drink b
-invisibility starts at tick 3. Tick 1. Active []. Next: enter tunnel  [+0, score 0]
+invisibility starts at tick 3. Tick 1. Active []. Next: enter tunnel  [+7, score 7]
 02> drink a
-gills starts at tick 3. Tick 2. Active []. Next: enter tunnel  [+0, score 0]
+gills starts at tick 3. Tick 2. Active []. Next: enter tunnel  [+8, score 15]
 03> enter tunnel
-enter tunnel completed. Tick 3. Active ['gills', 'invisibility']. Next: pass guardian  [+15, score 15]
+enter tunnel completed. Tick 3. Active ['gills', 'invisibility']. Next: pass guardian  [+9, score 24]
 04> pass guardian
-pass guardian completed. Tick 4. Active ['gills', 'invisibility']. Next: cross curse  [+20, score 35]
+pass guardian completed. Tick 4. Active ['gills', 'invisibility']. Next: cross curse  [+6, score 30]
 05> drink d
-ward starts at tick 6. Tick 5. Active ['gills']. Next: cross curse  [+0, score 35]
+ward starts at tick 6. Tick 5. Active ['gills']. Next: cross curse  [+6, score 36]
 06> cross curse
-cross curse completed. Tick 6. Active ['gills', 'ward']. Next: lift gate  [+20, score 55]
+cross curse completed. Tick 6. Active ['gills', 'ward']. Next: lift gate  [+6, score 42]
 07> drink f
-restoration starts now. Tick 7. Active ['gills', 'ward']. Next: lift gate  [+0, score 55]
+restoration starts now. Tick 7. Active ['gills', 'ward']. Next: lift gate  [+3, score 45]
 08> drink c
-strength starts now. Tick 8. Active ['gills', 'strength']. Next: lift gate  [+0, score 55]
+strength starts now. Tick 8. Active ['gills', 'strength']. Next: lift gate  [+7, score 52]
 09> lift gate
-lift gate completed. Tick 9. Active ['gills', 'strength']. Next: take relic  [+15, score 70]
+lift gate completed. Tick 9. Active ['gills', 'strength']. Next: take relic  [+6, score 58]
 10> take relic
-Relic vibration weakens gills. take relic completed. Tick 10. Active ['gills', 'strength']. Next: dash back  [+10, score 80]
+Relic vibration weakens gills. take relic completed. Tick 10. Active ['gills', 'strength']. Next: dash back  [+13, score 71]
 11> drink e
-speed starts now. Tick 11. Active ['gills', 'speed']. Next: dash back  [+0, score 80]
+speed starts now. Tick 11. Active ['gills', 'speed']. Next: dash back  [+7, score 78]
 12> dash back
-dash back completed. Tick 12. Active ['gills', 'speed']. Next: reach shore  [+0, score 80]
+dash back completed. Tick 12. Active ['gills', 'speed']. Next: reach shore  [+14, score 92]
 13> reach shore
-On shore breathing normally with the intact relic.  [+20, score 100]
+On shore breathing normally with the intact relic.  [+8, score 100]
 ```
 
 ### Variation 1
@@ -787,31 +787,31 @@ Retrieve the submerged relic and reach shore. Each command costs one tick. Enter
 
 ```text
 01> drink f
-invisibility starts at tick 3. Tick 1. Active []. Next: enter tunnel  [+0, score 0]
+invisibility starts at tick 3. Tick 1. Active []. Next: enter tunnel  [+7, score 7]
 02> drink c
-gills starts at tick 3. Tick 2. Active []. Next: enter tunnel  [+0, score 0]
+gills starts at tick 3. Tick 2. Active []. Next: enter tunnel  [+7, score 14]
 03> enter tunnel
-enter tunnel completed. Tick 3. Active ['gills', 'invisibility']. Next: pass guardian  [+15, score 15]
+enter tunnel completed. Tick 3. Active ['gills', 'invisibility']. Next: pass guardian  [+10, score 24]
 04> pass guardian
-pass guardian completed. Tick 4. Active ['gills', 'invisibility']. Next: cross curse  [+20, score 35]
+pass guardian completed. Tick 4. Active ['gills', 'invisibility']. Next: cross curse  [+5, score 29]
 05> drink d
-ward starts at tick 6. Tick 5. Active ['gills']. Next: cross curse  [+0, score 35]
+ward starts at tick 6. Tick 5. Active ['gills']. Next: cross curse  [+6, score 35]
 06> cross curse
-cross curse completed. Tick 6. Active ['gills', 'ward']. Next: lift gate  [+20, score 55]
+cross curse completed. Tick 6. Active ['gills', 'ward']. Next: lift gate  [+6, score 41]
 07> drink e
-restoration starts now. Tick 7. Active ['gills', 'ward']. Next: lift gate  [+0, score 55]
+restoration starts now. Tick 7. Active ['gills', 'ward']. Next: lift gate  [+4, score 45]
 08> drink a
-strength starts now. Tick 8. Active ['gills', 'strength']. Next: lift gate  [+0, score 55]
+strength starts now. Tick 8. Active ['gills', 'strength']. Next: lift gate  [+7, score 52]
 09> lift gate
-lift gate completed. Tick 9. Active ['gills', 'strength']. Next: take relic  [+15, score 70]
+lift gate completed. Tick 9. Active ['gills', 'strength']. Next: take relic  [+13, score 65]
 10> take relic
-Relic vibration weakens gills. take relic completed. Tick 10. Active ['gills', 'strength']. Next: dash back  [+10, score 80]
+Relic vibration weakens gills. take relic completed. Tick 10. Active ['gills', 'strength']. Next: dash back  [+6, score 71]
 11> drink b
-speed starts now. Tick 11. Active ['gills', 'speed']. Next: dash back  [+0, score 80]
+speed starts now. Tick 11. Active ['gills', 'speed']. Next: dash back  [+7, score 78]
 12> dash back
-dash back completed. Tick 12. Active ['gills', 'speed']. Next: reach shore  [+0, score 80]
+dash back completed. Tick 12. Active ['gills', 'speed']. Next: reach shore  [+14, score 92]
 13> reach shore
-On shore breathing normally with the intact relic.  [+20, score 100]
+On shore breathing normally with the intact relic.  [+8, score 100]
 ```
 
 ## 23 · penknife-vault
@@ -1088,68 +1088,68 @@ c now 40. Tank 0.  [+32, score 88]
 
 ### Variation 0
 
-Assemble shaft, bristles, core, ring and steering crystal. Add up to two distinct charms. Complete the course with speed >=100 km/h, turning radius <=5 m, endurance >=30 min, payload >=80 kg and no damage. Tests stress the frame. Replacing the shaft repairs it. Design changes invalidate test results. Full course ends the trial.
+Assemble shaft, bristles, core, ring and steering crystal. Add up to two distinct charms. Complete the course with speed >=100 km/h, turning radius <=5 m, endurance >=30 min, payload >=80 kg and no damage. Tests stress the frame. Replacing the shaft repairs it. You can revise a failed design and retry within the time limit.
 
 ```text
 01> install maple
-Fitted 1 of five. Charms [].  [+0, score 0]
+Fitted 1 of five. Charms [].  [+13, score 13]
 02> install birch
-Fitted 2 of five. Charms [].  [+0, score 0]
+Fitted 2 of five. Charms [].  [+14, score 27]
 03> install lunar
-Fitted 3 of five. Charms [].  [+0, score 0]
+Fitted 3 of five. Charms [].  [+14, score 41]
 04> install steel
-Fitted 4 of five. Charms [].  [+0, score 0]
+Fitted 4 of five. Charms [].  [+14, score 55]
 05> install jade
-Fitted 5 of five. Charms [].  [+0, score 0]
+Fitted 5 of five. Charms [].  [+16, score 71]
 06> cast speed
-Fitted 5 of five. Charms ['speed'].  [+0, score 0]
+Fitted 5 of five. Charms ['speed'].  [+14, score 85]
 07> cast stability
-Fitted 5 of five. Charms ['speed', 'stability'].  [+0, score 0]
+Fitted 5 of five. Charms ['speed', 'stability'].  [+0, score 85]
 08> test speed
-speed 101  [+15, score 15]
+speed 101  [+0, score 85]
 09> test turn
-turn 5  [+15, score 30]
+turn 5  [+0, score 85]
 10> test endurance
-endurance 32  [+15, score 45]
+endurance 32  [+0, score 85]
 11> test load
-load 88  [+15, score 60]
+load 88  [+0, score 85]
 12> test structure
-intact  [+15, score 75]
+intact  [+0, score 85]
 13> full course
-speed 101, turn 5, endurance 32, load 88, intact. Course completed.  [+25, score 100]
+speed 101, turn 5, endurance 32, load 88, intact. Course completed.  [+15, score 100]
 ```
 
 ### Variation 1
 
-Assemble shaft, bristles, core, ring and steering crystal. Add up to two distinct charms. Complete the course with speed >=100 km/h, turning radius <=5 m, endurance >=30 min, payload >=80 kg and no damage. Tests stress the frame. Replacing the shaft repairs it. Design changes invalidate test results. Full course ends the trial.
+Assemble shaft, bristles, core, ring and steering crystal. Add up to two distinct charms. Complete the course with speed >=100 km/h, turning radius <=5 m, endurance >=30 min, payload >=80 kg and no damage. Tests stress the frame. Replacing the shaft repairs it. You can revise a failed design and retry within the time limit.
 
 ```text
 01> install maple
-Fitted 1 of five. Charms [].  [+0, score 0]
+Fitted 1 of five. Charms [].  [+13, score 13]
 02> install birch
-Fitted 2 of five. Charms [].  [+0, score 0]
+Fitted 2 of five. Charms [].  [+14, score 27]
 03> install storm
-Fitted 3 of five. Charms [].  [+0, score 0]
+Fitted 3 of five. Charms [].  [+14, score 41]
 04> install steel
-Fitted 4 of five. Charms [].  [+0, score 0]
+Fitted 4 of five. Charms [].  [+14, score 55]
 05> install amber
-Fitted 5 of five. Charms [].  [+0, score 0]
+Fitted 5 of five. Charms [].  [+16, score 71]
 06> cast speed
-Fitted 5 of five. Charms ['speed'].  [+0, score 0]
+Fitted 5 of five. Charms ['speed'].  [+14, score 85]
 07> cast stability
-Fitted 5 of five. Charms ['speed', 'stability'].  [+0, score 0]
+Fitted 5 of five. Charms ['speed', 'stability'].  [+0, score 85]
 08> test speed
-speed 101  [+15, score 15]
+speed 101  [+0, score 85]
 09> test turn
-turn 5  [+15, score 30]
+turn 5  [+0, score 85]
 10> test endurance
-endurance 32  [+15, score 45]
+endurance 32  [+0, score 85]
 11> test load
-load 88  [+15, score 60]
+load 88  [+0, score 85]
 12> test structure
-intact  [+15, score 75]
+intact  [+0, score 85]
 13> full course
-speed 101, turn 5, endurance 32, load 88, intact. Course completed.  [+25, score 100]
+speed 101, turn 5, endurance 32, load 88, intact. Course completed.  [+15, score 100]
 ```
 
 ## 28 · optics-named
@@ -1170,23 +1170,23 @@ Place by tool and coordinate. Back mirror turns east south or north west. Slash 
 02> read magic
 Convert before darkness. The hand loses penetration at ordinary mirrors. Green needs exactly two reflections after splitting. Crossing red and blue trips alarm. Lens boosts once. Filter passes blue and shifts white or gold to blue.  [+0, score 0]
 03> source a
-Source emits white at power 110. Re-fire after adjustment.  [+0, score 0]
+Source emits white at power 110. Re-fire after adjustment.  [+4, score 4]
 04> converter c2
-c2: ('converter', None) Re-fire after adjustment.  [+0, score 0]
+c2: ('converter', None) Re-fire after adjustment.  [+4, score 8]
 05> prism c3
-c3: ('prism', None) Re-fire after adjustment.  [+0, score 0]
+c3: ('prism', None) Re-fire after adjustment.  [+26, score 34]
 06> mirror back a3
-a3: ('mirror', 'back') Re-fire after adjustment.  [+0, score 0]
+a3: ('mirror', 'back') Re-fire after adjustment.  [+14, score 48]
 07> mirror back c4
-c4: ('mirror', 'back') Re-fire after adjustment.  [+0, score 0]
+c4: ('mirror', 'back') Re-fire after adjustment.  [+2, score 50]
 08> mirror slash d4
-d4: ('mirror', 'slash') Re-fire after adjustment.  [+0, score 0]
+d4: ('mirror', 'slash') Re-fire after adjustment.  [+16, score 66]
 09> magic back e3
-e3: ('magic', 'back') Re-fire after adjustment.  [+0, score 0]
+e3: ('magic', 'back') Re-fire after adjustment.  [+14, score 80]
 10> activate
-c2 converter white 108 | c3 prism white 106 | e3 magic blue 31 | e5 blue 27 at B, reflections 1 | c4 mirror green 33 | d4 mirror green 26 | d1 green 15 at G, reflections 2 | a3 mirror red 31 | a1 red 22 at R, reflections 1 Active: ['B', 'G', 'R']. Sensors quiet.  [+80, score 80]
+c2 converter white 108 | c3 prism white 106 | e3 magic blue 31 | e5 blue 27 at B, reflections 1 | c4 mirror green 33 | d4 mirror green 26 | d1 green 15 at G, reflections 2 | a3 mirror red 31 | a1 red 22 at R, reflections 1 Active: ['B', 'G', 'R']. Sensors quiet.  [+5, score 85]
 11> open
-All three crystals shine. Door opens safely.  [+20, score 100]
+All three crystals shine. Door opens safely.  [+15, score 100]
 ```
 
 ### Variation 1
@@ -1205,23 +1205,23 @@ Place by tool and coordinate. Back mirror turns east south or north west. Slash 
 02> read magic
 Convert before darkness. The hand loses penetration at ordinary mirrors. Green needs exactly two reflections after splitting. Crossing red and blue trips alarm. Lens boosts once. Filter passes blue and shifts white or gold to blue.  [+0, score 0]
 03> source c
-Source emits white at power 110. Re-fire after adjustment.  [+0, score 0]
+Source emits white at power 110. Re-fire after adjustment.  [+4, score 4]
 04> converter c2
-c2: ('converter', None) Re-fire after adjustment.  [+0, score 0]
+c2: ('converter', None) Re-fire after adjustment.  [+4, score 8]
 05> prism c3
-c3: ('prism', None) Re-fire after adjustment.  [+0, score 0]
+c3: ('prism', None) Re-fire after adjustment.  [+26, score 34]
 06> mirror slash e3
-e3: ('mirror', 'slash') Re-fire after adjustment.  [+0, score 0]
+e3: ('mirror', 'slash') Re-fire after adjustment.  [+14, score 48]
 07> mirror slash c4
-c4: ('mirror', 'slash') Re-fire after adjustment.  [+0, score 0]
+c4: ('mirror', 'slash') Re-fire after adjustment.  [+2, score 50]
 08> mirror back b4
-b4: ('mirror', 'back') Re-fire after adjustment.  [+0, score 0]
+b4: ('mirror', 'back') Re-fire after adjustment.  [+16, score 66]
 09> magic slash a3
-a3: ('magic', 'slash') Re-fire after adjustment.  [+0, score 0]
+a3: ('magic', 'slash') Re-fire after adjustment.  [+14, score 80]
 10> activate
-c2 converter white 108 | c3 prism white 106 | a3 magic blue 31 | a5 blue 27 at B, reflections 1 | c4 mirror green 33 | b4 mirror green 26 | b1 green 15 at G, reflections 2 | e3 mirror red 31 | e1 red 22 at R, reflections 1 Active: ['B', 'G', 'R']. Sensors quiet.  [+80, score 80]
+c2 converter white 108 | c3 prism white 106 | a3 magic blue 31 | a5 blue 27 at B, reflections 1 | c4 mirror green 33 | b4 mirror green 26 | b1 green 15 at G, reflections 2 | e3 mirror red 31 | e1 red 22 at R, reflections 1 Active: ['B', 'G', 'R']. Sensors quiet.  [+5, score 85]
 11> open
-All three crystals shine. Door opens safely.  [+20, score 100]
+All three crystals shine. Door opens safely.  [+15, score 100]
 ```
 
 ## 29 · optics-blind
@@ -1241,23 +1241,23 @@ Place by tool and coordinate. Back mirror turns east south or north west. Slash 
 02> read magic
 Convert before darkness. The hand loses penetration at ordinary mirrors. Green needs exactly two reflections after splitting. Crossing red and blue trips alarm. Lens boosts once. Filter passes blue and shifts white or gold to blue.  [+0, score 0]
 03> source a
-Source emits white at power 110. Re-fire after adjustment.  [+0, score 0]
+Source emits white at power 110. Re-fire after adjustment.  [+4, score 4]
 04> converter c2
-c2: ('converter', None) Re-fire after adjustment.  [+0, score 0]
+c2: ('converter', None) Re-fire after adjustment.  [+4, score 8]
 05> prism c3
-c3: ('prism', None) Re-fire after adjustment.  [+0, score 0]
+c3: ('prism', None) Re-fire after adjustment.  [+26, score 34]
 06> mirror back a3
-a3: ('mirror', 'back') Re-fire after adjustment.  [+0, score 0]
+a3: ('mirror', 'back') Re-fire after adjustment.  [+14, score 48]
 07> mirror back c4
-c4: ('mirror', 'back') Re-fire after adjustment.  [+0, score 0]
+c4: ('mirror', 'back') Re-fire after adjustment.  [+2, score 50]
 08> mirror slash d4
-d4: ('mirror', 'slash') Re-fire after adjustment.  [+0, score 0]
+d4: ('mirror', 'slash') Re-fire after adjustment.  [+16, score 66]
 09> magic back e3
-e3: ('magic', 'back') Re-fire after adjustment.  [+0, score 0]
+e3: ('magic', 'back') Re-fire after adjustment.  [+14, score 80]
 10> activate
-c2 converter white 108 | c3 prism white 106 | e3 magic blue 31 | e5 blue 27 at B, reflections 1 | c4 mirror green 33 | d4 mirror green 26 | d1 green 15 at G, reflections 2 | a3 mirror red 31 | a1 red 22 at R, reflections 1 Active: ['B', 'G', 'R']. Sensors quiet.  [+80, score 80]
+c2 converter white 108 | c3 prism white 106 | e3 magic blue 31 | e5 blue 27 at B, reflections 1 | c4 mirror green 33 | d4 mirror green 26 | d1 green 15 at G, reflections 2 | a3 mirror red 31 | a1 red 22 at R, reflections 1 Active: ['B', 'G', 'R']. Sensors quiet.  [+5, score 85]
 11> open
-All three crystals shine. Door opens safely.  [+20, score 100]
+All three crystals shine. Door opens safely.  [+15, score 100]
 ```
 
 ### Variation 1
@@ -1275,23 +1275,23 @@ Place by tool and coordinate. Back mirror turns east south or north west. Slash 
 02> read magic
 Convert before darkness. The hand loses penetration at ordinary mirrors. Green needs exactly two reflections after splitting. Crossing red and blue trips alarm. Lens boosts once. Filter passes blue and shifts white or gold to blue.  [+0, score 0]
 03> source c
-Source emits white at power 110. Re-fire after adjustment.  [+0, score 0]
+Source emits white at power 110. Re-fire after adjustment.  [+4, score 4]
 04> converter c2
-c2: ('converter', None) Re-fire after adjustment.  [+0, score 0]
+c2: ('converter', None) Re-fire after adjustment.  [+4, score 8]
 05> prism c3
-c3: ('prism', None) Re-fire after adjustment.  [+0, score 0]
+c3: ('prism', None) Re-fire after adjustment.  [+26, score 34]
 06> mirror slash e3
-e3: ('mirror', 'slash') Re-fire after adjustment.  [+0, score 0]
+e3: ('mirror', 'slash') Re-fire after adjustment.  [+14, score 48]
 07> mirror slash c4
-c4: ('mirror', 'slash') Re-fire after adjustment.  [+0, score 0]
+c4: ('mirror', 'slash') Re-fire after adjustment.  [+2, score 50]
 08> mirror back b4
-b4: ('mirror', 'back') Re-fire after adjustment.  [+0, score 0]
+b4: ('mirror', 'back') Re-fire after adjustment.  [+16, score 66]
 09> magic slash a3
-a3: ('magic', 'slash') Re-fire after adjustment.  [+0, score 0]
+a3: ('magic', 'slash') Re-fire after adjustment.  [+14, score 80]
 10> activate
-c2 converter white 108 | c3 prism white 106 | a3 magic blue 31 | a5 blue 27 at B, reflections 1 | c4 mirror green 33 | b4 mirror green 26 | b1 green 15 at G, reflections 2 | e3 mirror red 31 | e1 red 22 at R, reflections 1 Active: ['B', 'G', 'R']. Sensors quiet.  [+80, score 80]
+c2 converter white 108 | c3 prism white 106 | a3 magic blue 31 | a5 blue 27 at B, reflections 1 | c4 mirror green 33 | b4 mirror green 26 | b1 green 15 at G, reflections 2 | e3 mirror red 31 | e1 red 22 at R, reflections 1 Active: ['B', 'G', 'R']. Sensors quiet.  [+5, score 85]
 11> open
-All three crystals shine. Door opens safely.  [+20, score 100]
+All three crystals shine. Door opens safely.  [+15, score 100]
 ```
 
 ## 30 · ancient-device
@@ -1302,29 +1302,29 @@ Discover the black box. Produce three signatures in order without resetting. Tar
 
 ```text
 01> energy 5
-Controls: ['5', 'unset', 'unset', 'unset']  [+0, score 0]
+Controls: ['5', 'unset', 'unset', 'unset']  [+3, score 3]
 02> crystal white
-Controls: ['5', 'white', 'unset', 'unset']  [+0, score 0]
+Controls: ['5', 'white', 'unset', 'unset']  [+4, score 7]
 03> rotate ccw
-Controls: ['5', 'white', 'ccw', 'unset']  [+0, score 0]
+Controls: ['5', 'white', 'ccw', 'unset']  [+5, score 12]
 04> rune star
-Controls: ['5', 'white', 'ccw', 'star']  [+0, score 0]
+Controls: ['5', 'white', 'ccw', 'star']  [+10, score 22]
 05> activate
-Light 38, temperature 68, frequency 120. Signatures 1/3.  [+25, score 25]
+Light 38, temperature 68, frequency 120. Signatures 1/3.  [+10, score 32]
 06> cool
-Controls: ['5', 'white', 'ccw', 'star']  [+0, score 25]
+Controls: ['5', 'white', 'ccw', 'star']  [+5, score 37]
 07> crystal red
-Controls: ['5', 'red', 'ccw', 'star']  [+0, score 25]
+Controls: ['5', 'red', 'ccw', 'star']  [+15, score 52]
 08> activate
-Light 53, temperature 68, frequency 180. Signatures 2/3.  [+30, score 55]
+Light 53, temperature 68, frequency 180. Signatures 2/3.  [+8, score 60]
 09> cool
-Controls: ['5', 'red', 'ccw', 'star']  [+0, score 55]
+Controls: ['5', 'red', 'ccw', 'star']  [+0, score 60]
 10> energy 1
-Controls: ['1', 'red', 'ccw', 'star']  [+0, score 55]
+Controls: ['1', 'red', 'ccw', 'star']  [+5, score 65]
 11> crystal green
-Controls: ['1', 'green', 'ccw', 'star']  [+0, score 55]
+Controls: ['1', 'green', 'ccw', 'star']  [+17, score 82]
 12> activate
-Light 21, temperature 28, frequency 90. Signatures 3/3. Chamber opens.  [+45, score 100]
+Light 21, temperature 28, frequency 90. Signatures 3/3. Chamber opens.  [+18, score 100]
 ```
 
 ### Variation 1
@@ -1333,27 +1333,27 @@ Discover the black box. Produce three signatures in order without resetting. Tar
 
 ```text
 01> energy 5
-Controls: ['5', 'unset', 'unset', 'unset']  [+0, score 0]
+Controls: ['5', 'unset', 'unset', 'unset']  [+3, score 3]
 02> crystal green
-Controls: ['5', 'green', 'unset', 'unset']  [+0, score 0]
+Controls: ['5', 'green', 'unset', 'unset']  [+4, score 7]
 03> rotate cw
-Controls: ['5', 'green', 'cw', 'unset']  [+0, score 0]
+Controls: ['5', 'green', 'cw', 'unset']  [+5, score 12]
 04> rune moon
-Controls: ['5', 'green', 'cw', 'moon']  [+0, score 0]
+Controls: ['5', 'green', 'cw', 'moon']  [+10, score 22]
 05> activate
-Light 38, temperature 68, frequency 120. Signatures 1/3.  [+25, score 25]
+Light 38, temperature 68, frequency 120. Signatures 1/3.  [+10, score 32]
 06> cool
-Controls: ['5', 'green', 'cw', 'moon']  [+0, score 25]
+Controls: ['5', 'green', 'cw', 'moon']  [+5, score 37]
 07> crystal white
-Controls: ['5', 'white', 'cw', 'moon']  [+0, score 25]
+Controls: ['5', 'white', 'cw', 'moon']  [+15, score 52]
 08> activate
-Light 53, temperature 68, frequency 180. Signatures 2/3.  [+30, score 55]
+Light 53, temperature 68, frequency 180. Signatures 2/3.  [+8, score 60]
 09> cool
-Controls: ['5', 'white', 'cw', 'moon']  [+0, score 55]
+Controls: ['5', 'white', 'cw', 'moon']  [+0, score 60]
 10> energy 1
-Controls: ['1', 'white', 'cw', 'moon']  [+0, score 55]
+Controls: ['1', 'white', 'cw', 'moon']  [+5, score 65]
 11> crystal blue
-Controls: ['1', 'blue', 'cw', 'moon']  [+0, score 55]
+Controls: ['1', 'blue', 'cw', 'moon']  [+17, score 82]
 12> activate
-Light 21, temperature 28, frequency 90. Signatures 3/3. Chamber opens.  [+45, score 100]
+Light 21, temperature 28, frequency 90. Signatures 3/3. Chamber opens.  [+18, score 100]
 ```

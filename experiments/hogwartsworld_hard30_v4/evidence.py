@@ -1,0 +1,57 @@
+"""Ranking tasks with reversible credit for the current ballot."""
+
+from experiments.hogwartsworld_hard30 import evidence as v3
+
+
+class Ballot:
+    def act(self, a):
+        obs = super().act(a)
+        if not self.success:
+            self.score = self.credit()
+        return obs
+
+    def credit(self):
+        target = self.top()
+        return sum(25 if x == y else 10 if x in target else 0 for x, y in zip(self.entries, target))
+
+
+class Unicorn(Ballot, v3.Unicorn):
+    def observe(self, a):
+        s = self.labels
+        if a == "read diary":
+            return f"{s[3]} is older than {s[0]}. {s[1]} is younger than {s[2]}. {s[6]} and {s[7]} are one year apart."
+        if a == "read rescues":
+            return f"{s[5]} is older than {s[3]}. {s[4]} is older than {s[2]} but younger than {s[6]}."
+        return super().observe(a)
+
+    def credit(self):
+        return 3 * sum(
+            self.labels.index(x) < self.labels.index(y)
+            for i, x in enumerate(self.entries)
+            for y in self.entries[i + 1 :]
+        )
+
+
+class Lifespans(Ballot, v3.Lifespans):
+    def top(self):
+        return sorted(self.bounds, key=self.bounds.get, reverse=True)[:3]
+
+    def observe(self, a):
+        if a.startswith("remains "):
+            lo, hi = self.bounds[a[-1]]
+            # Overlapping coarse bands, always enclosing the full wake interval.
+            base = 75 if lo >= 100 else 50 if hi > 75 else 25
+            return f"Between {base} and {base + 75} biological years."
+        return super().observe(a)
+
+
+class Sampling(Ballot, v3.Sampling):
+    samples = ((15, 22, 8), (22, 16, 19), (13, 23, 15), (17, 8, 17), (26, 33, 22), (9, 11, 28))
+
+    def setup(self):
+        super().setup()
+        self.goal = self.goal.replace("four specimens", "three specimens")
+        self.uses = dict.fromkeys("xy", 3)
+
+    def top(self):
+        return sorted(self.rows, key=self.mean)[:3]

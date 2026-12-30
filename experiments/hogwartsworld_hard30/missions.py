@@ -1,5 +1,7 @@
 """Time-dependent navigation, effect scheduling and mechanical interventions."""
 
+from functools import lru_cache
+
 from experiments.hogwartsworld_hard10.base import World
 
 
@@ -71,12 +73,34 @@ class Stairs(World):
             [x for i, x in enumerate(self.colors) if (1 << i) & bag]
         )
 
+    @classmethod
+    @lru_cache(maxsize=64)
+    def distance(cls, start, inventory):
+        # Relax the rotation clock. Every outgoing staircase is available,
+        # but seals still require a collect action and green unlocks h.
+        queue = [(start, inventory, 0)]
+        seen = set()
+        for room, bag, depth in queue:
+            if (room, bag) in seen:
+                continue
+            seen.add((room, bag))
+            if room == "h" and bag == 7:
+                return depth
+            if room in "bdf":
+                queue.append((room, bag | (1 << "bdf".index(room)), depth + 1))
+            for dest in cls.exits[ord(room) - 97]:
+                if dest != "h" or bag & 4:
+                    queue.append((dest, bag, depth + 1))
+        raise ValueError("Unreachable tower")
+
     def act(self, a):
         if a == "place seals" and self.state[:2] == ("h", 7):
             return self.end(True, "Three sockets light up. Tower opens.")
         previous = self.state
         self.state = self.transition(previous, a)
-        self.score = 20 * self.state[1].bit_count()
+        room, bag = self.state[:2]
+        gain = self.distance("a", 0) - self.distance(room, bag)
+        self.score = max(0, 15 * bag.bit_count() + 4 * gain)
         note = ""
         if a == "inspect stairs":
             note = "Before rotation L/M/R: " + self.doors(previous) + ". "
@@ -92,6 +116,7 @@ class Stairs(World):
 
 
 class Mission(World):
+    ward_drain = 2
     effects = ("gills", "invisibility", "strength", "ward", "speed", "restoration")
     delays = (1, 2, 0, 1, 0, 0)
     lengths = (8, 5, 3, 4, 3, 0)
@@ -132,11 +157,40 @@ class Mission(World):
         self.stage = 0
         self.current = 0
 
-    def active(self, i):
-        start, end = self.timers.get(i, (0, 0))
-        return start <= self.steps < end
+    def covers(self, effect, delay):
+        start, end = self.timers.get(effect, (0, 0))
+        return start <= self.steps + delay < end
 
     def act(self, a):
+        obs = self.apply(a)
+        if self.success:
+            return obs
+        base = (0, 10, 23, 36, 49, 62, 76)[self.stage]
+        if self.finished:
+            self.score = base
+            return obs
+        # Reserve enough breath for the trip home, including relic drain.
+        breath = max(0, self.timers.get(0, (0, 0))[1] - self.steps - 1)
+        need = 7 - self.stage + (2 + self.v if self.stage <= 4 else 0)
+        air = min(9, 9 * breath // need)
+        ready = 0
+        if self.stage <= 1:
+            ready = 7 * self.covers(1, 2 - self.stage)
+        elif self.stage == 2:
+            ready = 7 * self.covers(3, 1)
+        elif self.stage == 3:
+            ready = 7 * self.covers(2, 1 + self.v) * (breath >= need)
+        elif self.stage == 4 and self.v:
+            ready = 7 * self.covers(2, 1) * (breath >= need)
+        elif self.stage >= 5:
+            ready = 7 * self.covers(4, 7 - self.stage)
+        self.score = base + air + ready
+        return obs
+
+    def active(self, i):
+        return self.covers(i, 0)
+
+    def apply(self, a):
         note = ""
         if a == "read notes":
             note = (
@@ -182,7 +236,7 @@ class Mission(World):
                     if self.active(0):
                         self.timers[0][1] += 8
                     if self.active(3):
-                        self.timers[3][1] -= 2
+                        self.timers[3][1] -= self.ward_drain
         if self.stage and not self.active(0):
             return self.end(False, "Gills close underwater. Rescue team intervenes.")
         if self.stage >= 5 and self.steps - self.current > 3:
@@ -198,7 +252,6 @@ class Mission(World):
             self.stage += 1
             if self.stage == 7:
                 return self.end(True, "On shore breathing normally with the intact relic.")
-            self.score = (15, 35, 55, 70, 80, 80)[self.stage - 1]
             note += a + " completed. "
         return (
             note

@@ -38,6 +38,7 @@ COMPLETION_ITERATIONS = {
     "sciworld": 39,
     "hogwarts_hard10": 39,
     "hogwarts_hard30": 39,
+    "hogwarts_hard30_v4": 39,
     "sciworld_light10": 39,
     "sciworld_moderate30": 39,
     "sudoku": 50,
@@ -180,7 +181,7 @@ details summary{cursor:pointer;color:#1d4ed8;padding:.7rem 0}
 <template id="panelTemplate">
 <section class="panel">
 <div class="card"><div class="controls">
-<label>Task<select id="task"><option value="game24">Game24</option>{% for task, title in custom_tasks.items() %}<option value="{{ task }}">{{ title }}</option>{% endfor %}<option value="creative_writing">Creative Writing</option><option value="sciworld">ScienceWorld</option><option value="sciworld_light10">ScienceWorld 10%</option><option value="sciworld_moderate30">ScienceWorld 30%</option><option value="hogwarts_hard10">HogwartsWorld Hard 10</option><option value="hogwarts_hard30">HogwartsWorld Hard 30</option></select></label>
+<label>Task<select id="task"><option value="game24">Game24</option>{% for task, title in custom_tasks.items() %}<option value="{{ task }}">{{ title }}</option>{% endfor %}<option value="creative_writing">Creative Writing</option><option value="sciworld">ScienceWorld</option><option value="sciworld_light10">ScienceWorld 10%</option><option value="sciworld_moderate30">ScienceWorld 30%</option><option value="hogwarts_hard10">HogwartsWorld Hard 10</option><option value="hogwarts_hard30">HogwartsWorld Hard 30</option><option value="hogwarts_hard30_v4">HogwartsWorld Hard 30 V4</option></select></label>
 <div id="sudokuFilter" hidden><label>Blank cells<select id="blanks"><option value="">All</option></select></label>
 <label>Rules<select id="rules"><option value="">All</option><option value="standard">Standard</option>
 <option value="hidden">Hidden diagonal</option><option value="explicit">Explicit diagonal</option></select></label></div>
@@ -914,7 +915,7 @@ def sudoku_runs():
 def _dashboard_task(config: dict, run_dir: Path) -> str:
     task = config["task"]
     variant = config.get("sciworld_variant")
-    if variant in ("hogwarts_hard10", "hogwarts_hard30"):
+    if variant in ("hogwarts_hard10", "hogwarts_hard30", "hogwarts_hard30_v4"):
         return variant
     if task == "sciworld":
         # Early runs may have only the output directory to identify the variant.

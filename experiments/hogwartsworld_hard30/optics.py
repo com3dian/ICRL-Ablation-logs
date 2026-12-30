@@ -52,6 +52,9 @@ class Optics(World):
                 else:
                     self.commands.append(f"{tool} {cell}")
             self.commands += ["remove " + cell, "rotate " + cell]
+        self.targets = {
+            tile: (ord(x[0]) - 97, int(x[1]) - 1) for x, tile in self.board.items() if tile in "RGB"
+        }
         self.tools = {}
         self.source = None
         self.lit = set()
@@ -59,10 +62,13 @@ class Optics(World):
     def stock(self):
         return {k: n - sum(t == k for t, _ in self.tools.values()) for k, n in self.limits.items()}
 
-    def trace(self):
+    def trace(self, observer=None):
         color, energy, penetrates = self.sources[self.source]
         beams = [(2, 0, 0, 1, color, energy, penetrates, 0)]
         hits = {}
+        approach = dict.fromkeys("RGB", 0)
+        split_white = False
+        through_dark = False
         logs = []
         seen = set()
         boosted = False
@@ -82,6 +88,18 @@ class Optics(World):
             if tile == "#":
                 logs.append(x + " blocked")
                 continue
+            through_dark |= x != "c2"
+            target = {"red": "R", "green": "G", "blue": "B"}.get(color)
+            if target:
+                if observer is not None:
+                    observer(target, r, c, dr, dc, energy, magic, bounces)
+                row, col = self.targets[target]
+                distance = abs(row - r) + abs(col - c)
+                # Progress is per color, never per bounce or beam copy.
+                proximity = max(0, 12 - 2 * distance)
+                if target == "G" and bounces > 2:
+                    proximity = 0
+                approach[target] = max(approach[target], proximity)
             if tile == "X":
                 alarm = True
                 break
@@ -96,6 +114,7 @@ class Optics(World):
             if tool:
                 logs.append(f"{x} {tool} {color} {energy}")
             if tool == "prism" and color == "white":
+                split_white = True
                 sign = -1 if self.v else 1
                 for hue, u, w in (
                     ("red", -dc * sign, dr * sign),
@@ -132,11 +151,17 @@ class Optics(World):
                     break
                 seen.add((x, color))
             beams.append((r, c, dr, dc, color, energy, magic, bounces))
-        self.lit = {k for k, t in zip("RGB", (20, 15, 25)) if hits.get(k, 0) >= t}
-        self.score = 20 * len(self.lit) + 20 * (len(self.lit) == 3)
-        if alarm:
-            return self.end(False, "Sensor alarm. Door locked.")
-        return " | ".join(logs) + f" Active: {sorted(self.lit)}. Sensors quiet."
+        score = 4 * (self.sources[self.source][0] == "white") + 4 * through_dark + 6 * split_white
+        lit = set()
+        for k, threshold in zip("RGB", (20, 15, 25)):
+            if hits.get(k, 0) >= threshold:
+                lit.add(k)
+                score += 22
+            elif k in hits:
+                score += 12 + 8 * hits[k] // threshold
+            else:
+                score += approach[k]
+        return lit, max(0, score - 20 * alarm), alarm, logs
 
     def act(self, a):
         if a == "read bench":
@@ -155,18 +180,26 @@ class Optics(World):
         if a == "inventory":
             return str(self.stock())
         if a == "activate" and self.source is not None:
-            return self.trace()
+            self.lit, self.score, alarm, logs = self.trace()
+            if alarm:
+                return self.end(False, "Sensor alarm. Door locked.")
+            self.score += 5 * (len(self.lit) == 3)
+            return " | ".join(logs) + f" Active: {sorted(self.lit)}. Sensors quiet."
         if a == "open":
             if len(self.lit) == 3:
                 return self.end(True, "All three crystals shine. Door opens safely.")
             return "Dark sockets remain."
         if a.startswith("source "):
+            if self.source == self.labels.index(a[-1]):
+                return "Source already selected."
             self.source = self.labels.index(a[-1])
             msg = f"Source emits {self.sources[self.source][0]} at power {self.sources[self.source][1]}."
         elif a and a != "activate":
             tool, *_, cell = a.split()
             if tool == "remove":
-                self.tools.pop(cell, None)
+                if cell not in self.tools:
+                    return "Socket already empty."
+                self.tools.pop(cell)
             elif tool == "rotate":
                 if cell not in self.tools or not self.tools[cell][1]:
                     return "No mirror to rotate."
@@ -179,6 +212,8 @@ class Optics(World):
             msg = f"{cell}: {self.tools.get(cell, 'empty')}"
         else:
             return "Select a source."
+        # A dry run grades placement only. It cannot arm the door or trip X.
         self.lit.clear()
-        self.score = 0
+        if self.source is not None:
+            _, self.score, _, _ = self.trace()
         return msg + " Re-fire after adjustment."

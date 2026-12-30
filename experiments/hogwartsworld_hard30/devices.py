@@ -1,5 +1,7 @@
 """An energy network and a stateful optical bench."""
 
+from itertools import product
+
 from experiments.hogwartsworld_hard10.base import World
 
 
@@ -181,14 +183,31 @@ class Machine(World):
         light, temp, freq = output
         return lo <= light <= hi and temp <= maximum and freq == f
 
+    def alignment(self, dials):
+        # Discard simulated heat, charge and residue until a real activation.
+        (light, temp, freq), _ = self.fire(self.v, dials, self.memory)
+        lo, hi, maximum, f = self.targets[self.stage]
+        gap = max(lo - light, light - hi, 0)
+        return max(0, 9 - gap) + max(0, 8 - abs(f - freq) // 10) + max(0, 5 - max(0, temp - maximum))
+
     def act(self, a):
+        obs = self.apply(a)
+        if not self.success and any(x is not None for x in self.dials):
+            options = [
+                range(len(opts)) if x is None else (x,) for x, opts in zip(self.dials, self.settings)
+            ]
+            values = [self.alignment(d) for d in product(*options)]
+            credit = sum(values) * (4 - self.dials.count(None)) // (4 * len(values))
+            self.score = 30 * self.stage + credit
+        return obs
+
+    def apply(self, a):
         if a == "activate":
             if None in self.dials:
                 return "Four controls required."
             result, self.memory = self.fire(self.v, self.dials, self.memory)
             if self.matches(self.stage, result):
                 self.stage += 1
-                self.score = (25, 55, 100)[self.stage - 1]
             obs = f"Light {result[0]}, temperature {result[1]}, frequency {result[2]}. Signatures {self.stage}/3."
             if self.stage == 3:
                 return self.end(True, obs + " Chamber opens.")

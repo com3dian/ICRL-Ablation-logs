@@ -80,6 +80,100 @@ class Protocol(unittest.TestCase):
                     self.assertEqual(a.step(cmd), b.step(cmd))
 
 
+class RewardGuidance(unittest.TestCase):
+    def test_reference_feedback_and_bounds(self):
+        for v in (0, 1):
+            for n in (12, 15, 16, 17, 19, 21, 22, 27, 28, 29, 30):
+                with self.subTest(n=n, v=v):
+                    w = make(n, v)
+                    for a, _, step in replay(w, route(n, v)):
+                        self.assertGreaterEqual(step.reward, 0, a)
+                        self.assertEqual(step.score == 100, step.success)
+                        if a.split()[0] in (
+                            "move",
+                            "sleep",
+                            "take",
+                            "give",
+                            "drink",
+                            "install",
+                            "mirror",
+                            "magic",
+                            "prism",
+                            "cast",
+                            "feed",
+                            "home",
+                        ) and not (n == 27 and a.startswith("cast")):
+                            self.assertGreater(step.reward, 0, a)
+
+    def test_nursery_and_stair_detours(self):
+        for v in (0, 1):
+            w = make(12, v)
+            run(w, route(12, v)[:4])
+            before = w.score
+            self.assertLess(w.step("sleep c")[1].reward, 0)
+            run(w, route(12, v)[:5])
+            self.assertGreater(w.score, before)
+            w = make(15, v)
+            run(w, route(15, v)[:3])
+            back = ("take left", "take middle", "take right")[w.doors(w.state).index("a")]
+            self.assertLess(w.step(back)[1].reward, 0)
+
+    def test_group_cost_before_binding(self):
+        for v in (0, 1):
+            for n in (16, 17):
+                w = make(n, v)
+                run(w, route(n, v)[:3])
+                before = w.score
+                # Both candidates pass a solo test. One clashes and the
+                # other takes pupil four's last remaining option.
+                for i in (0, 5):
+                    self.assertLess(w.step(f"give {w.labels[i]} to 2")[1].reward, 0)
+                    self.assertIn("steady", see(w, "test 2"))
+                    self.assertLessEqual(w.score, before)
+                    see(w, "release 2")
+                    self.assertEqual(w.score, before)
+                self.assertGreater(w.step(route(n, v)[3])[1].reward, 0)
+
+    def test_ash_and_breath(self):
+        for v in (0, 1):
+            w = make(19, v)
+            run(w, route(19, v)[:4])
+            self.assertGreater(w.score, w.ages[0] * 3 // 10)
+            run(w, route(19, v)[:2] + ["cast vitality", "advance"])
+            self.assertLess(w.score, w.ages[0] * 3 // 10)
+            for n in (21, 22):
+                w = make(n, v)
+                path = route(n, v)
+                run(w, path[:6])
+                premature = w.step(path[7])[1].reward
+                run(w, path[:6])
+                self.assertGreater(w.step(path[6])[1].reward, premature)
+
+    def test_optical_and_device_previews(self):
+        for v in (0, 1):
+            for n in (28, 29):
+                w = make(n, v)
+                run(w, route(n, v)[:-2])
+                before = w.score
+                self.assertFalse(w.lit)
+                self.assertFalse(w.step("open")[1].success)
+                self.assertLess(w.step("rotate c4")[1].reward, 0)
+                see(w, "rotate c4")
+                self.assertEqual(w.score, before)
+                self.assertFalse(w.lit)
+                see(w, "activate")
+                self.assertTrue(w.step("open")[1].success)
+            w = make(30, v)
+            init = w.memory
+            path = route(30, v)
+            run(w, path[:4])
+            self.assertEqual(w.score, 22)
+            self.assertLess(w.step("energy 1")[1].reward, 0)
+            see(w, path[0])
+            self.assertEqual(w.score, 22)
+            self.assertEqual((w.memory, w.stage), (init, 0))
+
+
 class Experiments(unittest.TestCase):
     def test_fig_delayed_failure(self):
         for v in (0, 1):
@@ -314,8 +408,13 @@ class Experiments(unittest.TestCase):
             self.assertGreater(wins, 1)
             self.assertLess(wins / count, 0.05)
             run(w, route(27, v)[:-1])
-            self.assertEqual(w.score, 75)
-            self.assertEqual(w.step("clear charms")[1].reward, -75)
+            self.assertEqual(w.score, 85)
+            self.assertLess(w.step("clear charms")[1].reward, 0)
+            self.assertGreater(w.score, 0)
+            run(w, route(27, v)[:5])
+            self.assertFalse(w.step("full course")[1].finished)
+            self.assertGreater(w.step("cast speed")[1].reward, 0)
+            self.assertTrue(w.step("full course")[1].success)
 
     def test_optics(self):
         for v in (0, 1):
@@ -323,7 +422,9 @@ class Experiments(unittest.TestCase):
             path = route(29, v)
             run(w, path[:-1])
             self.assertEqual(w.lit, set("RGB"))
-            self.assertEqual(w.step("remove c3")[1].reward, -80)
+            self.assertLess(w.step("remove c3")[1].reward, 0)
+            self.assertGreater(w.score, 0)
+            self.assertFalse(w.lit)
             self.assertFalse(run(w, [a for a in path if a != "converter c2"]))
 
     def test_machine_minimum(self):
