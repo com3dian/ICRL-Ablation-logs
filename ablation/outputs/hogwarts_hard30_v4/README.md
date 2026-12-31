@@ -48,3 +48,11 @@ done
 ```
 
 This command uses the scoring policy and model defaults from the checked-out code. The archived V4.14 runs used a local scoring patch and a shared round zero. The commands above generate round zero independently for each condition.
+
+### Completed V4.14 terminal-only run
+
+Slurm job 45318505 completed all 15 rounds on 30 tasks with GPT-6-Luna at low reasoning effort. It reused the same reward-blind round zero as Normal and Empty. The terminal branch used a 4,000-token completion limit for rounds 1–14 and up to 30 concurrent problems. The code used revision bcff337 with the same local V4.14 scoring patch.
+
+| Feedback | Run | Final round | Last five rounds |
+| --- | --- | ---: | ---: |
+| Terminal | [ecdca09b](gpt6luna/numeric/terminal/20261231T222200Z-ecdca09b/) | 18/30 (60.0%) | 57.3% |
