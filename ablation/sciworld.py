@@ -8,7 +8,7 @@ from pathlib import Path
 from openai import APIStatusError
 
 from .feedback import format_feedback
-from .reward_polarity import shown_reward
+from .reward_polarity import shown_reward, shown_sciworld_total
 from .sciworld_resume import (API400_FIRST_STEP_RETRY_DELAYS, api400_backtrack_limit,
                              backtrack_attempt, resume_state)
 from .sciworld_checkpoint import Checkpointer
@@ -90,18 +90,19 @@ def _original_components():
     return SciWorldConfig, load_envs, raw_icl
 
 
-def _history_block(history: list[dict], limit: int | None, *, include_rewards: bool = True) -> str:
+def _history_block(history: list[dict], limit: int | None, *, include_step_rewards: bool = True,
+                   include_attempt_reward: bool = True) -> str:
     selected = history if limit is None else history[-limit:] if limit else []
     blocks = []
     for number, attempt in enumerate(selected, 1):
         steps = []
         for step in attempt["steps"]:
             line = f"{step['action']} -> {step['observation']}"
-            if include_rewards:
+            if include_step_rewards:
                 line += f" (reward={format_feedback(step.get('shown_reward', step['reward']))})"
             steps.append(line)
         body = "\n".join(steps)
-        if include_rewards:
+        if include_attempt_reward:
             body += f"\nTotal reward: {format_feedback(attempt.get('shown_reward', attempt['reward']))}"
         blocks.append(f"<Attempt {number}>\n{body}\n</Attempt>")
     return "\n".join(blocks)
@@ -166,7 +167,8 @@ def _attempt_once(env, history, config, settings, client, log, *, sample_id: int
     if hard:
         task_description = f"You have {settings['max_env_steps']} commands per attempt.\n" + task_description
     reward_polarity = settings.get("reward_polarity", "normal")
-    include_rewards = reward_polarity != "empty"
+    include_step_rewards = reward_polarity not in ("empty", "terminal")
+    include_attempt_reward = reward_polarity != "empty"
     if bootstrap:
         messages = copy.deepcopy(raw_icl[0])
         messages[0]["content"] = (
@@ -182,7 +184,7 @@ def _attempt_once(env, history, config, settings, client, log, *, sample_id: int
             instruction = config.exploration_instruction
         elif hard:
             instruction = "Use what you learned from previous attempts." + config.neutral_round_instruction
-        elif include_rewards:
+        elif include_step_rewards:
             instruction = config.exploitation_instruction
         else:
             instruction = (
@@ -190,7 +192,9 @@ def _attempt_once(env, history, config, settings, client, log, *, sample_id: int
                 + config.neutral_round_instruction
             )
         prompt = config.task_prompt_cot.format(available_actions=config.available_actions)
-        previous = _history_block(history, settings["history"], include_rewards=include_rewards)
+        previous = _history_block(history, settings["history"],
+                                  include_step_rewards=include_step_rewards,
+                                  include_attempt_reward=include_attempt_reward)
         if previous:
             prompt += "\n<Attempts>\n" + previous + "\n</Attempts>"
         prompt += f"\n<Instructions>{instruction}</Instructions>\n{task_description}"
@@ -237,7 +241,7 @@ def _attempt_once(env, history, config, settings, client, log, *, sample_id: int
         messages.append({"role": "assistant", "content": output})
         if state.finished:
             break
-        feedback = f" (Reward: {format_feedback(shown)})" if include_rewards else ""
+        feedback = f" (Reward: {format_feedback(shown)})" if include_step_rewards else ""
         if hard:
             messages.append({"role": "user", "content": observation + feedback + "\n" + config.available_actions})
             continue
@@ -246,7 +250,7 @@ def _attempt_once(env, history, config, settings, client, log, *, sample_id: int
             + ", ".join(env.env.get_possible_objects()) + "\n" + config.available_actions,
         })
     total = sum(item["reward"] for item in steps)
-    shown_total = sum(item["shown_reward"] for item in steps) if include_rewards else None
+    shown_total = shown_sciworld_total(steps, reward_polarity)
     attempt = {"steps": steps, "reward": total, "shown_reward": shown_total,
                "finished": bool(state.finished)}
     log.emit(

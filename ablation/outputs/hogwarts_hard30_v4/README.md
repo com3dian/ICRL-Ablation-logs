@@ -31,3 +31,20 @@ GPT-6-Luna ran with low reasoning effort for 15 rounds on 30 tasks. Both branche
 Slurm array 45318373 ran V4.14 with local patches on revision 6ad8060. After requests exhausted the original 1,000-token completion limit, jobs 45318411 and 45318412 resumed with 4,000 tokens. Normal had completed 89 attempts and Empty had completed 118 at the change. The original configs retain the initial limit. The event logs record the change in `run_resume` and subsequent usage in `token_usage`. Concurrent attempts interleave within rounds. Group events by round and sample ID.
 
 ![V4.14 solve rate by round](hogwarts_v414_45318373_solve_rate_final.png)
+
+## Terminal-only feedback
+
+`--reward-polarity terminal` runs the full 30-task HogwartsWorld V4 suite by default. During an attempt the model gets the usual observations. Later attempts receive one total score per previous attempt, including attempts that reached the command limit. Event logs retain true step scores for analysis and store `null` in the step-level `shown_reward` field. Attempt-level `shown_reward` stores the true total.
+
+Run the three conditions from the same checkout and with the same model settings.
+
+```sh
+for condition in normal empty terminal; do
+  python -m ablation.run --task sciworld --sciworld-variant hogwarts_hard30_v4 \
+    --provider cliproxy --model gpt6luna --feedback numeric \
+    --samples 30 --rounds 15 --variation-idx 0 --bootstrap-attempts 0 \
+    --max-env-steps 15 --max-tokens 4000 --reward-polarity "$condition" || exit
+done
+```
+
+This command uses the scoring policy and model defaults from the checked-out code. The archived V4.14 runs used a local scoring patch and a shared round zero. The commands above generate round zero independently for each condition.

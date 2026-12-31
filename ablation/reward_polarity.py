@@ -2,7 +2,7 @@
 
 import random
 
-POLARITIES = ("normal", "flipped", "random", "empty")
+POLARITIES = ("normal", "flipped", "random", "empty", "terminal")
 
 
 def shown_reward(task: str, reward: int, polarity: str = "normal", *,
@@ -11,7 +11,7 @@ def shown_reward(task: str, reward: int, polarity: str = "normal", *,
     """Transform valid feedback while preserving true scores and failure handling."""
     if polarity not in POLARITIES:
         raise ValueError(f"Unknown reward polarity: {polarity}")
-    if polarity == "empty":
+    if polarity in ("empty", "terminal"):
         return None
     if polarity == "normal" or status not in ("ok", "seed_round"):
         return reward
@@ -31,3 +31,11 @@ def shown_reward(task: str, reward: int, polarity: str = "normal", *,
     if task == "sciworld":
         return rng.randint(-100, 100) if rng is not None else -reward
     raise ValueError(f"Unknown task: {task}")
+
+
+def shown_sciworld_total(steps: list[dict], polarity: str) -> int | None:
+    if polarity == "empty":
+        return None
+    if polarity == "terminal":
+        return sum(step["reward"] for step in steps)
+    return sum(step["shown_reward"] for step in steps)

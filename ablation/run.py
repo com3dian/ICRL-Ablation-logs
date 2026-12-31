@@ -38,7 +38,7 @@ def parse_args():
     parser.add_argument("--model", choices=(*MODELS, "all"))
     parser.add_argument("--feedback", choices=(*LANGUAGES, "all"))
     parser.add_argument("--reward-polarity", choices=POLARITIES, default="normal",
-                        help="Use normal, flipped, random, or empty reward feedback; retain true scores for evaluation")
+                        help="Reward feedback to show; terminal shows only completed attempt scores in HogwartsWorld V4")
     parser.add_argument("--random-reward-seed", type=int,
                         help="Seed for random feedback (default: 0); saved and reused on resume")
     parser.add_argument("--writing-seed-policy", choices=("fixed", "judged"),
@@ -97,6 +97,8 @@ def parse_args():
     if args.model != "all" and args.model not in available:
         parser.error(f"--model {args.model} is not available for {args.provider}")
     tasks = TASKS if args.task == "all" else (args.task,)
+    if args.reward_polarity == "terminal" and (args.task != "sciworld" or args.sciworld_variant != "hogwarts_hard30_v4"):
+        parser.error("--reward-polarity terminal requires --task sciworld --sciworld-variant hogwarts_hard30_v4")
     if "sciworld" not in tasks and (args.sciworld_variant or args.sciworld_split or args.sciworld_tasks or args.variation_idx is not None or args.simplifications is not None):
         parser.error("ScienceWorld selection options require --task sciworld or all")
     if args.sciworld_variant in ("hogwarts_hard10", "hogwarts_hard30", "hogwarts_hard30_v4"):

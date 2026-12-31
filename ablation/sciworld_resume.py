@@ -2,7 +2,7 @@
 
 import json
 
-from .reward_polarity import shown_reward
+from .reward_polarity import shown_reward, shown_sciworld_total
 from .sciworld_checkpoint import compact_attempt, load_checkpoint
 
 REWARD_POLICY = "score_delta_failure_minus_100_v2"
@@ -122,7 +122,7 @@ def _read_events(stream, settings, attempts, rounds, manifest, last_order):
             steps.append(event)
         else:
             total = sum(s["reward"] for s in steps)
-            shown = None if settings.get("reward_polarity") == "empty" else sum(s["shown_reward"] for s in steps)
+            shown = shown_sciworld_total(steps, settings.get("reward_polarity", "normal"))
             if (not steps or event["steps"] != len(steps) or len(attempt["generations"]) != len(steps)
                     or (not steps[-1]["finished"] and len(steps) != settings["max_env_steps"])
                     or event["reward"] != total or event["shown_reward"] != shown
