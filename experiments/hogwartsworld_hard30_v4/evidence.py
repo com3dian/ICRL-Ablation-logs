@@ -81,3 +81,43 @@ class Sampling(Ballot, v3.Sampling):
 
     def top(self):
         return sorted(self.rows, key=self.mean)[:3]
+
+
+class ExplorationSampling(Sampling):
+    def setup(self):
+        super().setup()
+        self.calibrated = set()
+        self.measured = set()
+        self.previous = set()
+
+    def restore_history(self, history):
+        # Only committed attempts count. A partial attempt is replayed by the
+        # runner, so retries and restarts must not pre-credit those samples.
+        self.previous = {
+            step["action"].split()[1]
+            for attempt in history
+            for step in attempt["steps"]
+            if step["action"].startswith("measure ") and step["observation"].startswith("Display ")
+        }
+
+    def observe(self, a):
+        if a.startswith("calibrate "):
+            self.calibrated.add(a[-1])
+        elif a.startswith("measure ") and self.uses[a[-1]]:
+            self.measured.add(a.split()[1])
+        return super().observe(a)
+
+    def credit(self):
+        score = 2 * (len(self.calibrated) + len(self.measured))
+        combined = self.previous | self.measured
+        for label in self.rows:
+            specimens = {label + n for n in "123"}
+            if specimens <= self.measured:
+                score += 4
+            if specimens <= combined and not specimens <= self.previous:
+                score += 2
+        target = self.top()
+        score += sum(20 if x == y else -5 if x in target else -10 for x, y in zip(self.entries, target))
+        # Ballot.credit runs before the step limit is applied. Only an explicit
+        # failed submission has ended the episode here.
+        return score - 10 * self.finished

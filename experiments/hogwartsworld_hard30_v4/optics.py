@@ -1,5 +1,9 @@
 """Use the V3 simulator for all beams, logs, activation and alarms."""
 
+from copy import copy
+from functools import lru_cache
+from itertools import product
+
 from experiments.hogwartsworld_hard30.optics import Optics as Base
 
 
@@ -90,3 +94,169 @@ class NamedOptics(Optics):
         if all(progress.values()):
             score += 8
         return score
+
+
+def _routes(world, origin, direction, goal, turns, seen=frozenset()):
+    """Simple geometric paths. Power, crossings and split branches are checked later."""
+    r, c = origin
+    dr, dc = direction
+    pos = r + dr, c + dc
+    if not all(0 <= n < 5 for n in pos) or pos in seen:
+        return
+    cell = "abcde"[pos[0]] + str(pos[1] + 1)
+    tile = world.board[cell]
+    if tile != ".":
+        if tile == goal and (goal != "G" or turns == 0):
+            yield {}
+        return
+    if goal == "prism":
+        yield {cell: ("prism", direction)}
+    seen = seen | {pos}
+    for path in _routes(world, pos, direction, goal, turns, seen):
+        yield {cell: None, **path}
+    if turns:
+        for angle, dest in (("slash", (-dc, -dr)), ("back", (dc, dr))):
+            for path in _routes(world, pos, dest, goal, turns - 1, seen):
+                yield {cell: angle, **path}
+
+
+def _combine(world, path, beams, left):
+    if not beams:
+        yield path
+        return
+    target, origin, direction = beams[0]
+    for branch in _routes(world, origin, direction, target, 2 if target == "G" else left):
+        if any(path[x] != branch[x] for x in path.keys() & branch.keys()):
+            continue
+        count = sum(x not in path and a is not None for x, a in branch.items())
+        if count <= left:
+            yield from _combine(world, {**path, **branch}, beams[1:], left - count)
+
+
+def _layouts(world):
+    turns = sum(world.limits[t] for t in ("mirror", "magic", "split"))
+    for path in _routes(world, (2, 0), (0, 1), "prism", turns):
+        prism = next(reversed(path))
+        pos = ord(prism[0]) - 97, int(prism[1]) - 1
+        dr, dc = path[prism][1]
+        sign = 1 - 2 * world.v
+        directions = ((dr, dc), (-dc * sign, dr * sign), (dc * sign, -dr * sign))
+        beams = [(k, pos, direction) for k, direction in zip("GRB", directions)]
+        left = turns - sum(isinstance(a, str) for a in path.values())
+        for layout in _combine(world, path, beams, left):
+            yield prism, layout
+
+
+def _wins(world):
+    lit, _, alarm, _ = world.trace()
+    return len(lit) == 3 and not alarm
+
+
+@lru_cache(maxsize=2)
+def winning_layouts(variation):
+    """Build shared scoring references, never a restriction on physical success."""
+    world = Base(28, "optics-named", variation, 15)
+    solutions = []
+    for prism, layout in _layouts(world):
+        bends = [x for x, angle in layout.items() if isinstance(angle, str)]
+        for source, (color, _, penetrates) in enumerate(world.sources):
+            if color != "white":
+                continue
+            world.source = source
+            for kinds in product(("mirror", "magic", "split"), repeat=len(bends)):
+                tools = {x: (kind, layout[x]) for x, kind in zip(bends, kinds)}
+                tools[prism] = ("prism", None)
+                if not penetrates:
+                    if "c2" in tools:
+                        continue
+                    tools["c2"] = ("converter", None)
+                world.tools = tools
+                if min(world.stock().values()) < 0:
+                    continue
+                if _wins(world):
+                    solutions.append((source, tools, frozenset(layout)))
+                    continue
+                for cell in layout.keys() - tools.keys():
+                    world.tools = {**tools, cell: ("lens", None)}
+                    if _wins(world):
+                        solutions.append((source, world.tools, frozenset(layout)))
+    return tuple(solutions)
+
+
+@lru_cache(maxsize=8192)
+def _component_credit(variation, index, cell, item):
+    source, tools, path = winning_layouts(variation)[index]
+    kind, _ = item
+    if tools.get(cell) == item:
+        return 10 if kind in ("prism", "converter") else 0 if kind == "lens" else 5
+    # An out-of-place unique tool can exhaust stock even off the ray path.
+    trial = Base(28, "optics-named", variation, 15)
+    trial.source = source
+    trial.tools = {**tools, cell: item}
+    if min(trial.stock().values()) < 0 or (cell in path and not _wins(trial)):
+        return -5
+    return 0
+
+
+class GuidedOptics(Base):
+    def setup(self):
+        super().setup()
+        self.routes_seen = set()
+        self.targets_seen = set()
+        self.discovery_credit = 0
+
+    def restore_history(self, history):
+        # Reconstruct only committed shots. Unfinished actions are replayed
+        # separately by the runner, including after a checkpoint restart.
+        replay = copy(self)
+        for attempt in history:
+            replay.reset()
+            for step in attempt["steps"]:
+                replay.step(step["action"])
+            self.routes_seen.update(replay.routes_seen)
+            self.targets_seen.update(replay.targets_seen)
+
+    def layout_credit(self):
+        return max(
+            10 * (source == self.source)
+            + sum(_component_credit(self.v, i, cell, item) for cell, item in self.tools.items())
+            for i, (source, _, _) in enumerate(winning_layouts(self.v))
+        )
+
+    def discover(self):
+        # Follow the simulator's visits backwards from each matching crystal.
+        # Geometry, not tool identity or power, distinguishes effective routes.
+        rays = []
+        Base.trace(self, lambda *ray: rays.append(ray))
+        for i, (color, r, c, dr, dc, power, _, turns) in enumerate(rays):
+            if (r, c) != self.targets[color] or (color == "G" and turns != 2):
+                continue
+            if color not in self.targets_seen:
+                self.targets_seen.add(color)
+                self.discovery_credit += 1
+            if power < {"R": 20, "G": 15, "B": 25}[color]:
+                continue
+            path = [(r, c)]
+            for k, y, x, dy, dx, *_ in reversed(rays[:i]):
+                if k == color and (y, x) == (r - dr, c - dc):
+                    path.append((y, x))
+                    r, c, dr, dc = y, x, dy, dx
+            key = color, tuple(path), (r - dr, c - dc)
+            if key not in self.routes_seen:
+                self.routes_seen.add(key)
+                self.discovery_credit += 1
+        self.discovery_credit = min(9, self.discovery_credit)
+
+    def act(self, a):
+        before = self.score
+        obs = super().act(a)
+        if self.success:
+            return obs
+        if self.finished:
+            self.score = before - 20
+            return obs
+        if a == "activate" and self.source is not None:
+            self.discover()
+        self.score = (self.layout_credit() + self.discovery_credit
+                      + 10 * len(self.lit) + 10 * (len(self.lit) == 3))
+        return obs

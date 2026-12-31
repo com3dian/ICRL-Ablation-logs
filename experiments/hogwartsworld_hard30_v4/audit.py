@@ -183,23 +183,23 @@ def paths(v):
 
 def audit(write=False):
     lines = [
-        "# Hard 30 V4 reviewer traces, tasks 11–30",
+        "# Hard 30 V4 reviewer traces, tasks 4, 6 and 10–30",
         "",
         (
             "Keep these reference solutions outside model prompts. "
             "Some actions rely on earlier exploration, including prior observations on the evidence tasks. "
-            "For tasks 1–10 see [Hard 10](../hogwartsworld_hard10/TRACES.md)."
+            "For the remaining tasks 1–3, 5 and 7–9 see [Hard 10](../hogwartsworld_hard10/TRACES.md)."
         ),
         "",
     ]
     for i, (name, p0, p1) in enumerate(zip(TASKS, paths(0), paths(1), strict=True), 1):
-        if i > 10:
+        if i in (4, 6) or i >= 10:
             lines += [f"## {i:02} · {name}", ""]
         for v, path in enumerate((p0, p1)):
             world = make(i, v)
             trace = list(replay(world, path))
             print(f"{i:02} {name:26} v{v} {len(trace):2} steps {world.score}/100")
-            if i <= 10:
+            if i < 10 and i not in (4, 6):
                 continue
             lines += [f"### Variation {v}", "", world.goal, "", "```text"]
             for n, (a, obs, s) in enumerate(trace, 1):

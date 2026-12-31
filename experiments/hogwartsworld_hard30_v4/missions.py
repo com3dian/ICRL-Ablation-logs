@@ -120,6 +120,20 @@ class Mission(v3.Mission):
 
 
 class NamedMission(Mission):
+    """Reward completed legs. Charge failure once, including budget exhaustion."""
+
+    milestones = (0, 10, 25, 40, 55, 70, 85, 100)
+
+    def act(self, a):
+        obs = self.transition(a)
+        self.score = self.milestones[self.stage]
+        # World.step marks timeouts after act returns.
+        if not self.success and (self.finished or self.steps >= self.limit):
+            self.score = max(0, self.score - 20)
+        return obs
+
+
+class NamedMissionV42(Mission):
     # Cumulative credit for completed legs. Vial bonuses follow effect IDs,
     # independent of the variation's vial labels and the chosen route.
     milestones = (0, 5, 10, 15, 25, 35, 40)
@@ -230,6 +244,9 @@ class Vault(World):
     def apply(self, a):
         if self.deadline and not self.clamp and self.steps > self.deadline:
             return self.end(False, "Delayed spring release shatters the artifact.")
+        return self._apply_action(a)
+
+    def _apply_action(self, a):
         if a == "read notes":
             return "Secure the spring within two actions after picking. Ground before touching the plate. Replace its exact load."
         if a == "inspect knife":
@@ -287,3 +304,69 @@ class Vault(World):
         else:
             return "No change."
         return f"Stage {self.stage}. Catch released {self.catch}. Clamp {self.clamp}. Plate weights {sorted(self.placed)}."
+
+
+class ReversibleVault(Vault):
+    def setup(self):
+        super().setup()
+        self.commands.extend(["remove fitting 1", "remove fitting 2"])
+        self.tool = [None, None]
+        self.slot_credit = [0, 0]
+        self.tried = set()
+        self.full_penalty = 0
+
+    def restore_history(self, history):
+        # Reconstruct only actual installations from committed attempts.
+        # The runner separately replays the unfinished attempt after reset.
+        replay = copy(self)
+        for attempt in history:
+            replay.reset()
+            for step in attempt["steps"]:
+                replay.step(step["action"])
+            self.tried.update(replay.tried)
+
+    def _apply_action(self, a):
+        if a.startswith("remove fitting "):
+            slot = int(a[-1]) - 1
+            if self.tool[slot] is None:
+                return "Slot already empty."
+            self.tool[slot] = None
+            self.slot_credit[slot] = 0
+            return "Fitting removed."
+        if a.startswith("fit "):
+            if None not in self.tool:
+                self.full_penalty += 3
+                return "No change."
+            material = a[4:]
+            if material in self.tool:
+                return "No change."
+            slot = self.tool.index(None)
+            self.tool[slot] = material
+            pair = (slot, material)
+            base = 15 if material == self.key[slot] else -10
+            self.slot_credit[slot] = base + 3 * (pair not in self.tried)
+            self.tried.add(pair)
+            return "Fitting clicks into place."
+        if a == "inspect knife":
+            if not any(self.tool):
+                return "Two empty slots."
+            if all(x is None or x == y for x, y in zip(self.tool, self.key)):
+                return "Steady resonance."
+            return "Uneven resonance."
+        return super()._apply_action(a)
+
+    def act(self, a):
+        obs = self.apply(a)
+        if not self.success:
+            self.score = (
+                sum(self.slot_credit) - self.full_penalty
+                + 10 * (self.stage >= 1)
+                + 5 * self.catch
+                + 10 * (self.stage >= 2)
+                + 10 * bool(self.clamp)
+                + 10 * (self.stage >= 3)
+                + 10 * (sum(self.placed) == self.target)
+                + 5 * (self.stage >= 4)
+                - 20 * (self.finished and obs.endswith("alarm."))
+            )
+        return obs

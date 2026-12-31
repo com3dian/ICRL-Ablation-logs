@@ -70,7 +70,7 @@ class Runner(unittest.TestCase):
                 config = json.loads((directory / "config.json").read_text())
                 self.assertEqual(config["samples"], 30)
                 self.assertEqual(config["prompt_variant"], "hogwarts_hard30_v4")
-                self.assertEqual(config["sciworld_reward_policy"], "hogwarts_hard30_delta_v4_2")
+                self.assertEqual(config["sciworld_reward_policy"], "hogwarts_hard30_delta_v4_13")
                 records = [
                     json.loads(line) for line in (directory / "events.jsonl").read_text().splitlines()
                 ]
@@ -119,3 +119,51 @@ class Runner(unittest.TestCase):
             last = [r for r in records if r["event"] == "generation"][-1]
             self.assertNotIn("reward", str(last["raw_prompt"]).lower())
             self.assertIn("Chamber opens.", str(last["raw_prompt"]))
+
+    def test_optics_bonus_survives_resume(self):
+        shot = ["source a", "converter c2", "prism c3", "mirror back a3", "activate"]
+        alarm = ["magic slash c4", "activate"]
+        rewards = self.resume_rewards("optics-blind", shot + alarm + shot, alarm + shot + alarm)
+        self.assertEqual(rewards[4::7], [12, 10, 10])
+
+    def test_vault_bonus_survives_resume(self):
+        rewards = self.resume_rewards(
+            "penknife-vault",
+            ["fit copper", "fit silver", "fit rubber", "open casing",
+             "fit copper", "remove fitting 1", "fit rubber"],
+            ["place 100", "fit copper", "open casing"],
+        )
+        self.assertEqual(rewards, [-7, -7, -3, -20, -10, 10, 18, -20, -10, -20])
+
+    def test_sampling_bonus_survives_resume(self):
+        rewards = self.resume_rewards(
+            "lifespan-sampling",
+            ["measure d1 in x", "measure d2 in x", "submit", "measure d3 in y"],
+            ["submit", "measure d3 in y", "submit"],
+        )
+        self.assertEqual(rewards, [2, 2, -10, 4, -10, 2, -10])
+
+    def resume_rewards(self, task, before, after):
+        args = [
+            "run", "--task", "sciworld", "--sciworld-variant", "hogwarts_hard30_v4",
+            "--sciworld-tasks", task, "--provider", "cliproxy",
+            "--model", "gpt6luna", "--feedback", "numeric", "--rounds", "3",
+            "--bootstrap-attempts", "0", "--history", "0",
+        ]
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(events, "CUSTOM_SCIWORLD_OUTPUTS" if hasattr(events, "CUSTOM_SCIWORLD_OUTPUTS")
+                         else "OUTPUT_ROOT", Path(tmp)),
+            patch.object(run, "SurfClient") as provider,
+            patch.object(run, "plot_run"),
+        ):
+            client = provider.return_value
+            client.generate.side_effect = before + [RuntimeError("offline interruption")]
+            with patch.object(sys, "argv", args), self.assertRaisesRegex(RuntimeError, "offline interruption"):
+                run.main()
+            directory = next(Path(tmp).rglob("config.json")).parent
+            client.generate.side_effect = after
+            with patch.object(sys, "argv", ["run", "--resume", str(directory)]):
+                run.main()
+            records = [json.loads(line) for line in (directory / "events.jsonl").read_text().splitlines()]
+            return [r["reward"] for r in records if r["event"] == "eval_step"]

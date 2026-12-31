@@ -3,44 +3,69 @@
 from experiments.hogwartsworld_hard10 import TASKS as FIRST_TEN
 from experiments.hogwartsworld_hard30.field import Fig
 
-from .design import Broom, Phoenix, Wands
-from .devices import Machine, Network
-from .evidence import EvidenceLifespans, Lifespans, OriginalUnicorn, Sampling, Unicorn
+from .design import Broom, FeasibleBroom, GlobalWands, Phoenix, ReachablePhoenix, Wands
+from .devices import DistanceMachine, Machine, Network
+from .evidence import EvidenceLifespans, ExplorationSampling, Lifespans, OriginalUnicorn, Sampling, Unicorn
 from .family import Tapestry
 from .field import Accident, Nursery
-from .missions import Mission, NamedMission, Stairs, Vault
-from .optics import NamedOptics, Optics
+from .missions import Mission, NamedMission, NamedMissionV42, ReversibleVault, Stairs, Vault
+from .navigation import DistanceLock, DistanceMaze, GuidedLibrary
+from .optics import GuidedOptics, NamedOptics, Optics
 
 TASKS = {
     **FIRST_TEN,
+    "rune-lock": DistanceLock,
+    "triwizard-maze": DistanceMaze,
+    "restricted-section": GuidedLibrary,
     "shrivelfig-cross": Fig,
     "mandrake-nursery": Nursery,
     "unicorn-ages": Unicorn,
     "greenhouse-incident": Accident,
     "moving-staircases": Stairs,
-    "wand-matching-named": Wands,
-    "wand-matching-blind": Wands,
+    "wand-matching-named": GlobalWands,
+    "wand-matching-blind": GlobalWands,
     "biological-lifespans": EvidenceLifespans,
-    "phoenix-cycles": Phoenix,
-    "lifespan-sampling": Sampling,
+    "phoenix-cycles": ReachablePhoenix,
+    "lifespan-sampling": ExplorationSampling,
     "potion-mission-named": NamedMission,
     "potion-mission-blind": Mission,
-    "penknife-vault": Vault,
+    "penknife-vault": ReversibleVault,
     "inheritance-named": Tapestry,
     "inheritance-blind": Tapestry,
     "energy-network": Network,
-    "broom-engineering": Broom,
-    "optics-named": NamedOptics,
-    "optics-blind": Optics,
-    "ancient-device": Machine,
+    "broom-engineering": FeasibleBroom,
+    "optics-named": GuidedOptics,
+    "optics-blind": GuidedOptics,
+    "ancient-device": DistanceMachine,
 }
 
 
-CURRENT_POLICY = "hogwarts_hard30_delta_v4_2"
-V41_SCORERS = {"biological-lifespans": Lifespans, "potion-mission-named": Mission}
+CURRENT_POLICY = "hogwarts_hard30_delta_v4_13"
+V412_SCORERS = {"ancient-device": Machine}
+V411_SCORERS = {**V412_SCORERS, "optics-named": NamedOptics, "optics-blind": Optics}
+V410_SCORERS = {**V411_SCORERS, "broom-engineering": Broom}
+V49_SCORERS = {**V410_SCORERS, "penknife-vault": Vault}
+V48_SCORERS = {**V49_SCORERS, "lifespan-sampling": Sampling}
+V47_SCORERS = {**V48_SCORERS, "phoenix-cycles": Phoenix}
+V46_SCORERS = {**V47_SCORERS, "wand-matching-named": Wands, "wand-matching-blind": Wands}
+V45_SCORERS = {**V46_SCORERS, "restricted-section": FIRST_TEN["restricted-section"]}
+V44_SCORERS = {**V45_SCORERS, "triwizard-maze": FIRST_TEN["triwizard-maze"]}
+V43_SCORERS = {**V44_SCORERS, "rune-lock": FIRST_TEN["rune-lock"]}
+V41_SCORERS = {**V43_SCORERS, "biological-lifespans": Lifespans, "potion-mission-named": Mission}
 SCORER_OVERRIDES = {
     "hogwarts_hard30_delta_v4": {**V41_SCORERS, "unicorn-ages": OriginalUnicorn, "optics-named": Optics},
     "hogwarts_hard30_delta_v4_1": V41_SCORERS,
+    "hogwarts_hard30_delta_v4_2": {**V43_SCORERS, "potion-mission-named": NamedMissionV42},
+    "hogwarts_hard30_delta_v4_3": V43_SCORERS,
+    "hogwarts_hard30_delta_v4_4": V44_SCORERS,
+    "hogwarts_hard30_delta_v4_5": V45_SCORERS,
+    "hogwarts_hard30_delta_v4_6": V46_SCORERS,
+    "hogwarts_hard30_delta_v4_7": V47_SCORERS,
+    "hogwarts_hard30_delta_v4_8": V48_SCORERS,
+    "hogwarts_hard30_delta_v4_9": V49_SCORERS,
+    "hogwarts_hard30_delta_v4_10": V410_SCORERS,
+    "hogwarts_hard30_delta_v4_11": V411_SCORERS,
+    "hogwarts_hard30_delta_v4_12": V412_SCORERS,
     CURRENT_POLICY: {},
 }
 

@@ -159,6 +159,8 @@ def _attempt(env, history, config, settings, client, log, *, sample_id: int, rou
 
 def _attempt_once(env, history, config, settings, client, log, *, sample_id: int, round_idx: int, bootstrap: bool, raw_icl, saved):
     env.reset()
+    if settings.get("sciworld_variant") == "hogwarts_hard30_v4" and hasattr(env, "restore_history"):
+        env.restore_history(history)
     hard = settings.get("sciworld_variant") in ("hogwarts_hard10", "hogwarts_hard30", "hogwarts_hard30_v4")
     task_description = env.env.taskdescription()
     if hard:

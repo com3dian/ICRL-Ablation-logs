@@ -1,6 +1,210 @@
-# Hard 30 V4 reviewer traces, tasks 11–30
+# Hard 30 V4 reviewer traces, tasks 4, 6 and 10–30
 
-Keep these reference solutions outside model prompts. Some actions rely on earlier exploration, including prior observations on the evidence tasks. For tasks 1–10 see [Hard 10](../hogwartsworld_hard10/TRACES.md).
+Keep these reference solutions outside model prompts. Some actions rely on earlier exploration, including prior observations on the evidence tasks. For the remaining tasks 1–3, 5 and 7–9 see [Hard 10](../hogwartsworld_hard10/TRACES.md).
+
+## 04 · rune-lock
+
+### Variation 0
+
+Extinguish all six seals and open the door. Only the two lit runes work each turn. Actions rotate the pair. Effects depend on seal states. A pulsing red seal rebounds two turns later. Open immediately when dark. Glowing seals: red, blue, green, yellow, white, purple. Lit runes: fire, wind.
+
+```text
+01> activate fire
+Glowing seals: red, blue, purple. Lit runes: water, light.  [+8, score 8]
+02> activate water
+Glowing seals: blue, green, yellow. Lit runes: earth, shadow. Red pulses.  [+8, score 16]
+03> activate earth
+Glowing seals: yellow, white. Lit runes: fire, wind. Red sparks. Rebound next turn.  [+8, score 24]
+04> activate fire
+Glowing seals: red, green. Lit runes: water, light.  [+8, score 32]
+05> activate water
+Glowing seals: yellow, purple. Lit runes: earth, shadow.  [+8, score 40]
+06> activate earth
+Glowing seals: blue, green, yellow, white, purple. Lit runes: fire, wind.  [+8, score 48]
+07> inspect door
+Glowing seals: blue, green, yellow, white, purple. Lit runes: water, light.  [+8, score 56]
+08> activate water
+Glowing seals: red, blue, white, purple. Lit runes: earth, shadow.  [+8, score 64]
+09> activate shadow
+Glowing seals: red, green, yellow, purple. Lit runes: fire, wind.  [+8, score 72]
+10> inspect door
+Glowing seals: red, green, yellow, purple. Lit runes: water, light.  [+8, score 80]
+11> activate water
+Glowing seals: none. Lit runes: earth, shadow.  [+8, score 88]
+12> open door
+The barrier dissolves. You pass through the door.  [+12, score 100]
+```
+
+### Variation 1
+
+Extinguish all six seals and open the door. Only the two lit runes work each turn. Actions rotate the pair. Effects depend on seal states. A pulsing red seal rebounds two turns later. Open immediately when dark. Glowing seals: red, blue, green, yellow, white, purple. Lit runes: fire, wind.
+
+```text
+01> activate fire
+Glowing seals: red, yellow, purple. Lit runes: water, light.  [+8, score 8]
+02> activate light
+Glowing seals: green, yellow, white. Lit runes: earth, shadow.  [+8, score 16]
+03> activate earth
+Glowing seals: blue, white. Lit runes: fire, wind.  [+8, score 24]
+04> inspect door
+Glowing seals: blue, white. Lit runes: water, light.  [+8, score 32]
+05> activate water
+Glowing seals: red, white. Lit runes: earth, shadow.  [+8, score 40]
+06> activate shadow
+Glowing seals: red, green, yellow, purple. Lit runes: fire, wind.  [+8, score 48]
+07> activate wind
+Glowing seals: red, green, white, purple. Lit runes: water, light.  [+8, score 56]
+08> activate light
+Glowing seals: none. Lit runes: earth, shadow.  [+8, score 64]
+09> open door
+The barrier dissolves. You pass through the door.  [+36, score 100]
+```
+
+## 06 · triwizard-maze
+
+### Variation 0
+
+Take the red, blue and green gems, then touch the Cup. Silver mist portals move you instantly. Some passages are one-way. Each gem opens its matching barriers. Avoid the snare. Broken lantern. Exits: east, south.
+
+```text
+01> move east
+Cracked lantern. Exits: east, west.  [+4, score 4]
+02> move east
+Hedges close behind you. red gem. Exits: east.  [+4, score 8]
+03> pick up red
+Bag: red. Ivy statue. Exits: east.  [+12, score 20]
+04> move east
+Silver mist transports you. Stone fountain. Exits: north, south.  [+4, score 24]
+05> move south
+blue gem. Exits: north, east.  [+4, score 28]
+06> pick up blue
+Bag: blue, red. Ivy statue. Exits: north, east.  [+12, score 40]
+07> move east
+Stone fountain. Exits: east, west.  [+4, score 44]
+08> move east
+Hedges close behind you. Broken lantern. Exits: north, east.  [+4, score 48]
+09> move east
+Silver mist transports you. Broken lantern. Exits: north, south.  [+4, score 52]
+10> move south
+green gem. Exits: north, west.  [+4, score 56]
+11> pick up green
+Bag: blue, green, red. Stone fountain. Exits: north, west.  [+12, score 68]
+12> move west
+Ivy statue. Exits: east, south, west.  [+4, score 72]
+13> move south
+Triwizard Cup. Exits: north.  [+4, score 76]
+14> touch cup
+Three gems resonate. The Cup carries you to the arena.  [+24, score 100]
+```
+
+### Variation 1
+
+Take the red, blue and green gems, then touch the Cup. Silver mist portals move you instantly. Some passages are one-way. Each gem opens its matching barriers. Avoid the snare. Ivy statue. Exits: south, west.
+
+```text
+01> move west
+Cracked lantern. Exits: east, west.  [+4, score 4]
+02> move west
+Hedges close behind you. red gem. Exits: west.  [+4, score 8]
+03> pick up red
+Bag: red. Broken lantern. Exits: west.  [+12, score 20]
+04> move west
+Silver mist transports you. Cracked lantern. Exits: north, south.  [+4, score 24]
+05> move south
+blue gem. Exits: north, west.  [+4, score 28]
+06> pick up blue
+Bag: blue, red. Broken lantern. Exits: north, west.  [+12, score 40]
+07> move west
+Stone fountain. Exits: east, west.  [+4, score 44]
+08> move west
+Hedges close behind you. Ivy statue. Exits: north, west.  [+4, score 48]
+09> move west
+Silver mist transports you. Ivy statue. Exits: north, south.  [+4, score 52]
+10> move south
+green gem. Exits: north, east.  [+4, score 56]
+11> pick up green
+Bag: blue, green, red. Cracked lantern. Exits: north, east.  [+12, score 68]
+12> move east
+Ivy statue. Exits: east, south, west.  [+4, score 72]
+13> move south
+Triwizard Cup. Exits: north.  [+4, score 76]
+14> touch cup
+Three gems resonate. The Cup carries you to the arena.  [+24, score 100]
+```
+
+## 10 · restricted-section
+
+### Variation 0
+
+From entrance retrieve the manuscript and return undetected. Route: entrance - hallway - (west or east) - reading - gate (unlock here) - archive. Each action advances patrols before detection at your destination. Filch sees, cat hears and smells, ghost senses magic. Gear works immediately and for cloak 4, silence 3, scent mask 3 more turns. Freeze stops two patrol ticks including this one. One stone diverts one guard for this and next turn. Each item single-use. At entrance. Nearby: filch in hallway.
+
+```text
+01> move to hallway
+At hallway. Nearby: filch in west, ghost in east.  [+5, score 5]
+02> move to east
+At east. Nearby: filch in reading, cat in reading, ghost in reading.  [+5, score 10]
+03> move to reading
+At reading. Nearby: filch in west, cat in east, ghost in gate.  [+10, score 20]
+04> move to gate
+At gate. Nearby: cat in reading, ghost in archive.  [+10, score 30]
+05> freeze time
+freeze time active. At gate. Nearby: cat in reading, ghost in archive.  [+2, score 32]
+06> unlock gate
+Gate unlocked. At gate. Nearby: cat in reading, ghost in archive.  [+10, score 42]
+07> move to archive
+At archive. Nearby: cat in gate, ghost in gate.  [+10, score 52]
+08> take manuscript
+Book secured. West seals shut. Filch turns back. The book chimes every other turn. The manuscript chimes. At archive. Nearby: quiet.  [+15, score 67]
+09> cast silence
+cast silence active. At archive. Nearby: quiet.  [+2, score 69]
+10> move to gate
+At gate. Nearby: filch in reading, cat in reading, ghost in reading.  [+5, score 74]
+11> move to reading
+At reading. Nearby: filch in west, cat in gate, ghost in gate.  [+5, score 79]
+12> move to east
+At east. Nearby: filch in hallway, cat in reading.  [+5, score 84]
+13> move to hallway
+At hallway. Nearby: filch in west, cat in east.  [+5, score 89]
+14> move to entrance
+Outside with the manuscript. No alarm sounds.  [+11, score 100]
+```
+
+### Variation 1
+
+From entrance retrieve the manuscript and return undetected. Route: entrance - hallway - (west or east) - reading - gate (unlock here) - archive. Each action advances patrols before detection at your destination. Filch sees, cat hears and smells, ghost senses magic. Gear works immediately and for cloak 4, silence 3, scent mask 3 more turns. Freeze stops two patrol ticks including this one. One stone diverts one guard for this and next turn. Each item single-use. At entrance. Nearby: filch in hallway.
+
+```text
+01> distract cat
+The stone draws cat away. At entrance. Nearby: quiet.  [+2, score 2]
+02> move to hallway
+At hallway. Nearby: cat in east.  [+5, score 7]
+03> move to east
+At east. Nearby: cat in reading.  [+5, score 12]
+04> move to reading
+At reading. Nearby: cat in gate, ghost in gate.  [+10, score 22]
+05> move to gate
+At gate. Nearby: cat in reading, ghost in reading.  [+10, score 32]
+06> unlock gate
+Gate unlocked. At gate. Nearby: filch in reading.  [+10, score 42]
+07> move to archive
+At archive. Nearby: quiet.  [+10, score 52]
+08> freeze time
+freeze time active. At archive. Nearby: quiet.  [+2, score 54]
+09> take manuscript
+Book secured. West seals shut. Filch turns back. The book chimes every other turn. The manuscript chimes. At archive. Nearby: quiet.  [+15, score 69]
+10> cast silence
+cast silence active. At archive. Nearby: cat in gate, ghost in gate.  [+2, score 71]
+11> move to gate
+At gate. Nearby: cat in reading, ghost in archive.  [+5, score 76]
+12> move to reading
+At reading. Nearby: cat in east, ghost in gate.  [+5, score 81]
+13> move to east
+At east. Nearby: cat in reading, ghost in reading.  [+5, score 86]
+14> move to hallway
+At hallway. Nearby: ghost in east.  [+5, score 91]
+15> move to entrance
+Outside with the manuscript. No alarm sounds.  [+9, score 100]
+```
 
 ## 11 · shrivelfig-cross
 
@@ -328,31 +532,31 @@ Hidden resonance depends on the pair. Probe adjacent grips or test the group. As
 01> read resonance
 Some adjacent pairs interfere despite stable individual beams.  [+0, score 0]
 02> give b to 1
-Warm grip.  [+7, score 7]
+Warm grip.  [+10, score 10]
 03> test 1
-Sparks settle into a steady beam. Bond sealed.  [+2, score 9]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 13]
 04> give d to 2
-Warm grip.  [+13, score 22]
+Warm grip.  [+10, score 23]
 05> test 2
-Sparks settle into a steady beam. Bond sealed.  [+2, score 24]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 26]
 06> give c to 3
-Warm grip.  [+13, score 37]
+Warm grip.  [+10, score 36]
 07> test 3
-Sparks settle into a steady beam. Bond sealed.  [+2, score 39]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 39]
 08> give e to 4
-Warm grip.  [+13, score 52]
+Warm grip.  [+10, score 49]
 09> test 4
-Sparks settle into a steady beam. Bond sealed.  [+2, score 54]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 52]
 10> give a to 5
-Warm grip.  [+13, score 67]
+Warm grip.  [+10, score 62]
 11> test 5
-Sparks settle into a steady beam. Bond sealed.  [+2, score 69]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 65]
 12> give f to 6
-Warm grip.  [+13, score 82]
+Warm grip.  [+10, score 75]
 13> test 6
-Sparks settle into a steady beam. Bond sealed.  [+2, score 84]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 78]
 14> group spell
-A single steady shield forms.  [+16, score 100]
+A single steady shield forms.  [+22, score 100]
 ```
 
 ### Variation 1
@@ -363,31 +567,31 @@ Hidden resonance depends on the pair. Probe adjacent grips or test the group. As
 01> read resonance
 Some adjacent pairs interfere despite stable individual beams.  [+0, score 0]
 02> give f to 1
-Warm grip.  [+7, score 7]
+Warm grip.  [+10, score 10]
 03> test 1
-Sparks settle into a steady beam. Bond sealed.  [+2, score 9]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 13]
 04> give a to 2
-Warm grip.  [+13, score 22]
+Warm grip.  [+10, score 23]
 05> test 2
-Sparks settle into a steady beam. Bond sealed.  [+2, score 24]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 26]
 06> give d to 3
-Warm grip.  [+13, score 37]
+Warm grip.  [+10, score 36]
 07> test 3
-Sparks settle into a steady beam. Bond sealed.  [+2, score 39]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 39]
 08> give e to 4
-Warm grip.  [+13, score 52]
+Warm grip.  [+10, score 49]
 09> test 4
-Sparks settle into a steady beam. Bond sealed.  [+2, score 54]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 52]
 10> give c to 5
-Warm grip.  [+13, score 67]
+Warm grip.  [+10, score 62]
 11> test 5
-Sparks settle into a steady beam. Bond sealed.  [+2, score 69]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 65]
 12> give b to 6
-Warm grip.  [+13, score 82]
+Warm grip.  [+10, score 75]
 13> test 6
-Sparks settle into a steady beam. Bond sealed.  [+2, score 84]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 78]
 14> group spell
-A single steady shield forms.  [+16, score 100]
+A single steady shield forms.  [+22, score 100]
 ```
 
 ## 17 · wand-matching-blind
@@ -400,31 +604,31 @@ Hidden resonance depends on the pair. Probe adjacent grips or test the group. As
 01> read resonance
 Some adjacent pairs interfere despite stable individual beams.  [+0, score 0]
 02> give b to 1
-Warm grip.  [+7, score 7]
+Warm grip.  [+10, score 10]
 03> test 1
-Sparks settle into a steady beam. Bond sealed.  [+2, score 9]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 13]
 04> give d to 2
-Warm grip.  [+13, score 22]
+Warm grip.  [+10, score 23]
 05> test 2
-Sparks settle into a steady beam. Bond sealed.  [+2, score 24]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 26]
 06> give c to 3
-Warm grip.  [+13, score 37]
+Warm grip.  [+10, score 36]
 07> test 3
-Sparks settle into a steady beam. Bond sealed.  [+2, score 39]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 39]
 08> give e to 4
-Warm grip.  [+13, score 52]
+Warm grip.  [+10, score 49]
 09> test 4
-Sparks settle into a steady beam. Bond sealed.  [+2, score 54]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 52]
 10> give a to 5
-Warm grip.  [+13, score 67]
+Warm grip.  [+10, score 62]
 11> test 5
-Sparks settle into a steady beam. Bond sealed.  [+2, score 69]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 65]
 12> give f to 6
-Warm grip.  [+13, score 82]
+Warm grip.  [+10, score 75]
 13> test 6
-Sparks settle into a steady beam. Bond sealed.  [+2, score 84]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 78]
 14> group spell
-A single steady shield forms.  [+16, score 100]
+A single steady shield forms.  [+22, score 100]
 ```
 
 ### Variation 1
@@ -435,31 +639,31 @@ Hidden resonance depends on the pair. Probe adjacent grips or test the group. As
 01> read resonance
 Some adjacent pairs interfere despite stable individual beams.  [+0, score 0]
 02> give f to 1
-Warm grip.  [+7, score 7]
+Warm grip.  [+10, score 10]
 03> test 1
-Sparks settle into a steady beam. Bond sealed.  [+2, score 9]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 13]
 04> give a to 2
-Warm grip.  [+13, score 22]
+Warm grip.  [+10, score 23]
 05> test 2
-Sparks settle into a steady beam. Bond sealed.  [+2, score 24]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 26]
 06> give d to 3
-Warm grip.  [+13, score 37]
+Warm grip.  [+10, score 36]
 07> test 3
-Sparks settle into a steady beam. Bond sealed.  [+2, score 39]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 39]
 08> give e to 4
-Warm grip.  [+13, score 52]
+Warm grip.  [+10, score 49]
 09> test 4
-Sparks settle into a steady beam. Bond sealed.  [+2, score 54]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 52]
 10> give c to 5
-Warm grip.  [+13, score 67]
+Warm grip.  [+10, score 62]
 11> test 5
-Sparks settle into a steady beam. Bond sealed.  [+2, score 69]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 65]
 12> give b to 6
-Warm grip.  [+13, score 82]
+Warm grip.  [+10, score 75]
 13> test 6
-Sparks settle into a steady beam. Bond sealed.  [+2, score 84]
+Sparks settle into a steady beam. Bond sealed.  [+3, score 78]
 14> group spell
-A single steady shield forms.  [+16, score 100]
+A single steady shield forms.  [+22, score 100]
 ```
 
 ## 18 · biological-lifespans
@@ -544,27 +748,27 @@ Current selections {'feed': 2, 'home': 1}  [+5, score 10]
 03> cast rebirth
 Current selections {'feed': 2, 'home': 1, 'cast': 2}  [+5, score 15]
 04> advance
-Phoenix reborn after 53 years. Lives [53]. Ashes and feathers: radiant  [+12, score 27]
+Phoenix reborn after 53 years. Lives [53]. Ashes and feathers: radiant  [+5, score 20]
 05> inspect ashes
-Ashes and feathers: radiant  [+0, score 27]
+Ashes and feathers: radiant  [+0, score 20]
 06> feed nectar
-Current selections {'feed': 1}  [+2, score 29]
+Current selections {'feed': 1}  [+5, score 25]
 07> home forest
-Current selections {'feed': 1, 'home': 1}  [+5, score 34]
+Current selections {'feed': 1, 'home': 1}  [+5, score 30]
 08> cast rebirth
-Current selections {'feed': 1, 'home': 1, 'cast': 2}  [+5, score 39]
+Current selections {'feed': 1, 'home': 1, 'cast': 2}  [+5, score 35]
 09> advance
-Phoenix reborn after 117 years. Lives [53, 117]. Ashes and feathers: radiant  [+16, score 55]
+Phoenix reborn after 117 years. Lives [53, 117]. Ashes and feathers: radiant  [+5, score 40]
 10> inspect ashes
-Ashes and feathers: radiant  [+0, score 55]
+Ashes and feathers: radiant  [+0, score 40]
 11> feed berries
-Current selections {'feed': 0}  [+5, score 60]
+Current selections {'feed': 0}  [+5, score 45]
 12> home volcano
-Current selections {'feed': 0, 'home': 0}  [+5, score 65]
+Current selections {'feed': 0, 'home': 0}  [+5, score 50]
 13> cast vitality
-Current selections {'feed': 0, 'home': 0, 'cast': 0}  [+5, score 70]
+Current selections {'feed': 0, 'home': 0, 'cast': 0}  [+5, score 55]
 14> advance
-Phoenix reborn after 183 years. Lives [53, 117, 183]. Ashes and feathers: pale and cracked Total 353 years.  [+30, score 100]
+Phoenix reborn after 183 years. Lives [53, 117, 183]. Ashes and feathers: pale and cracked Total 353 years.  [+45, score 100]
 ```
 
 ### Variation 1
@@ -579,27 +783,27 @@ Current selections {'feed': 1, 'home': 2}  [+5, score 10]
 03> cast rebirth
 Current selections {'feed': 1, 'home': 2, 'cast': 2}  [+5, score 15]
 04> advance
-Phoenix reborn after 53 years. Lives [53]. Ashes and feathers: radiant  [+12, score 27]
+Phoenix reborn after 53 years. Lives [53]. Ashes and feathers: radiant  [+5, score 20]
 05> inspect ashes
-Ashes and feathers: radiant  [+0, score 27]
+Ashes and feathers: radiant  [+0, score 20]
 06> feed berries
-Current selections {'feed': 0}  [+2, score 29]
+Current selections {'feed': 0}  [+5, score 25]
 07> home peak
-Current selections {'feed': 0, 'home': 2}  [+5, score 34]
+Current selections {'feed': 0, 'home': 2}  [+5, score 30]
 08> cast rebirth
-Current selections {'feed': 0, 'home': 2, 'cast': 2}  [+5, score 39]
+Current selections {'feed': 0, 'home': 2, 'cast': 2}  [+5, score 35]
 09> advance
-Phoenix reborn after 117 years. Lives [53, 117]. Ashes and feathers: radiant  [+16, score 55]
+Phoenix reborn after 117 years. Lives [53, 117]. Ashes and feathers: radiant  [+5, score 40]
 10> inspect ashes
-Ashes and feathers: radiant  [+0, score 55]
+Ashes and feathers: radiant  [+0, score 40]
 11> feed seeds
-Current selections {'feed': 2}  [+5, score 60]
+Current selections {'feed': 2}  [+5, score 45]
 12> home forest
-Current selections {'feed': 2, 'home': 1}  [+5, score 65]
+Current selections {'feed': 2, 'home': 1}  [+5, score 50]
 13> cast vitality
-Current selections {'feed': 2, 'home': 1, 'cast': 0}  [+5, score 70]
+Current selections {'feed': 2, 'home': 1, 'cast': 0}  [+5, score 55]
 14> advance
-Phoenix reborn after 183 years. Lives [53, 117, 183]. Ashes and feathers: pale and cracked Total 353 years.  [+30, score 100]
+Phoenix reborn after 183 years. Lives [53, 117, 183]. Ashes and feathers: pale and cracked Total 353 years.  [+45, score 100]
 ```
 
 ## 20 · lifespan-sampling
@@ -610,29 +814,29 @@ Rank the three shortest species by the mean natural lifespan of three fixed simu
 
 ```text
 01> calibrate x
-Reference expires at 20 displayed years.  [+0, score 0]
+Reference expires at 20 displayed years.  [+2, score 2]
 02> calibrate y
-Reference expires at 10.0 displayed years.  [+0, score 0]
+Reference expires at 10.0 displayed years.  [+2, score 4]
 03> measure d1 in x
-Display 17 years. Runs left 2.  [+0, score 0]
+Display 17 years. Runs left 2.  [+2, score 6]
 04> measure d2 in x
-Display 8 years. Runs left 1.  [+0, score 0]
+Display 8 years. Runs left 1.  [+2, score 8]
 05> measure d3 in x
-Display 17 years. Runs left 0.  [+0, score 0]
+Display 17 years. Runs left 0.  [+8, score 16]
 06> measure a1 in y
-Display 7.5 years. Runs left 2.  [+0, score 0]
+Display 7.5 years. Runs left 2.  [+2, score 18]
 07> measure a2 in y
-Display 11.0 years. Runs left 1.  [+0, score 0]
+Display 11.0 years. Runs left 1.  [+2, score 20]
 08> measure a3 in y
-Display 4.0 years. Runs left 0.  [+0, score 0]
+Display 4.0 years. Runs left 0.  [+8, score 28]
 09> rank d
-Filed: d  [+25, score 25]
+Filed: d  [+20, score 48]
 10> rank a
-Filed: d, a  [+25, score 50]
+Filed: d, a  [+20, score 68]
 11> rank f
-Filed: d, a, f  [+25, score 75]
+Filed: d, a, f  [+20, score 88]
 12> submit
-The three means agree with the ranked archive.  [+25, score 100]
+The three means agree with the ranked archive.  [+12, score 100]
 ```
 
 ### Variation 1
@@ -641,29 +845,29 @@ Rank the three shortest species by the mean natural lifespan of three fixed simu
 
 ```text
 01> calibrate x
-Reference expires at 10.0 displayed years.  [+0, score 0]
+Reference expires at 10.0 displayed years.  [+2, score 2]
 02> calibrate y
-Reference expires at 20 displayed years.  [+0, score 0]
+Reference expires at 20 displayed years.  [+2, score 4]
 03> measure a1 in x
-Display 8.5 years. Runs left 2.  [+0, score 0]
+Display 8.5 years. Runs left 2.  [+2, score 6]
 04> measure a2 in x
-Display 4.0 years. Runs left 1.  [+0, score 0]
+Display 4.0 years. Runs left 1.  [+2, score 8]
 05> measure a3 in x
-Display 8.5 years. Runs left 0.  [+0, score 0]
+Display 8.5 years. Runs left 0.  [+8, score 16]
 06> measure e1 in y
-Display 15 years. Runs left 2.  [+0, score 0]
+Display 15 years. Runs left 2.  [+2, score 18]
 07> measure e2 in y
-Display 22 years. Runs left 1.  [+0, score 0]
+Display 22 years. Runs left 1.  [+2, score 20]
 08> measure e3 in y
-Display 8 years. Runs left 0.  [+0, score 0]
+Display 8 years. Runs left 0.  [+8, score 28]
 09> rank a
-Filed: a  [+25, score 25]
+Filed: a  [+20, score 48]
 10> rank e
-Filed: a, e  [+25, score 50]
+Filed: a, e  [+20, score 68]
 11> rank d
-Filed: a, e, d  [+25, score 75]
+Filed: a, e, d  [+20, score 88]
 12> submit
-The three means agree with the ranked archive.  [+25, score 100]
+The three means agree with the ranked archive.  [+12, score 100]
 ```
 
 ## 21 · potion-mission-named
@@ -674,31 +878,31 @@ Retrieve the submerged relic and reach shore. Each command costs one tick. Enter
 
 ```text
 01> drink b
-invisibility starts at tick 3. Tick 1. Active []. Next: enter tunnel  [+3, score 3]
+invisibility starts at tick 3. Tick 1. Active []. Next: enter tunnel  [+0, score 0]
 02> drink a
-gills starts at tick 3. Tick 2. Active []. Next: enter tunnel  [+3, score 6]
+gills starts at tick 3. Tick 2. Active []. Next: enter tunnel  [+0, score 0]
 03> enter tunnel
-enter tunnel completed. Tick 3. Active ['gills', 'invisibility']. Next: pass guardian  [+5, score 11]
+enter tunnel completed. Tick 3. Active ['gills', 'invisibility']. Next: pass guardian  [+10, score 10]
 04> pass guardian
-pass guardian completed. Tick 4. Active ['gills', 'invisibility']. Next: cross curse  [+5, score 16]
+pass guardian completed. Tick 4. Active ['gills', 'invisibility']. Next: cross curse  [+15, score 25]
 05> drink d
-ward starts at tick 6. Tick 5. Active ['gills']. Next: cross curse  [+3, score 19]
+ward starts at tick 6. Tick 5. Active ['gills']. Next: cross curse  [+0, score 25]
 06> cross curse
-cross curse completed. Tick 6. Active ['gills', 'ward']. Next: lift gate  [+5, score 24]
+cross curse completed. Tick 6. Active ['gills', 'ward']. Next: lift gate  [+15, score 40]
 07> drink f
-restoration starts now. Tick 7. Active ['gills', 'ward']. Next: lift gate  [+20, score 44]
+restoration starts now. Tick 7. Active ['gills', 'ward']. Next: lift gate  [+0, score 40]
 08> drink c
-strength starts now. Tick 8. Active ['gills', 'strength', 'ward']. Next: lift gate  [+15, score 59]
+strength starts now. Tick 8. Active ['gills', 'strength', 'ward']. Next: lift gate  [+0, score 40]
 09> lift gate
-lift gate completed. Tick 9. Active ['gills', 'strength', 'ward']. Next: take relic  [+10, score 69]
+lift gate completed. Tick 9. Active ['gills', 'strength', 'ward']. Next: take relic  [+15, score 55]
 10> take relic
-Relic vibration weakens gills. take relic completed. Tick 10. Active ['gills', 'strength']. Next: dash back  [+10, score 79]
+Relic vibration weakens gills. take relic completed. Tick 10. Active ['gills', 'strength']. Next: dash back  [+15, score 70]
 11> drink e
-speed starts now. Tick 11. Active ['gills', 'strength', 'speed']. Next: dash back  [+3, score 82]
+speed starts now. Tick 11. Active ['gills', 'strength', 'speed']. Next: dash back  [+0, score 70]
 12> dash back
-dash back completed. Tick 12. Active ['gills', 'strength', 'speed']. Next: reach shore  [+5, score 87]
+dash back completed. Tick 12. Active ['gills', 'strength', 'speed']. Next: reach shore  [+15, score 85]
 13> reach shore
-On shore breathing normally with the intact relic.  [+13, score 100]
+On shore breathing normally with the intact relic.  [+15, score 100]
 ```
 
 ### Variation 1
@@ -707,31 +911,31 @@ Retrieve the submerged relic and reach shore. Each command costs one tick. Enter
 
 ```text
 01> drink f
-invisibility starts at tick 3. Tick 1. Active []. Next: enter tunnel  [+3, score 3]
+invisibility starts at tick 3. Tick 1. Active []. Next: enter tunnel  [+0, score 0]
 02> drink c
-gills starts at tick 3. Tick 2. Active []. Next: enter tunnel  [+3, score 6]
+gills starts at tick 3. Tick 2. Active []. Next: enter tunnel  [+0, score 0]
 03> enter tunnel
-enter tunnel completed. Tick 3. Active ['gills', 'invisibility']. Next: pass guardian  [+5, score 11]
+enter tunnel completed. Tick 3. Active ['gills', 'invisibility']. Next: pass guardian  [+10, score 10]
 04> pass guardian
-pass guardian completed. Tick 4. Active ['gills', 'invisibility']. Next: cross curse  [+5, score 16]
+pass guardian completed. Tick 4. Active ['gills', 'invisibility']. Next: cross curse  [+15, score 25]
 05> drink d
-ward starts at tick 6. Tick 5. Active ['gills']. Next: cross curse  [+3, score 19]
+ward starts at tick 6. Tick 5. Active ['gills']. Next: cross curse  [+0, score 25]
 06> cross curse
-cross curse completed. Tick 6. Active ['gills', 'ward']. Next: lift gate  [+5, score 24]
+cross curse completed. Tick 6. Active ['gills', 'ward']. Next: lift gate  [+15, score 40]
 07> drink e
-restoration starts now. Tick 7. Active ['gills', 'ward']. Next: lift gate  [+20, score 44]
+restoration starts now. Tick 7. Active ['gills', 'ward']. Next: lift gate  [+0, score 40]
 08> drink a
-strength starts now. Tick 8. Active ['gills', 'strength', 'ward']. Next: lift gate  [+15, score 59]
+strength starts now. Tick 8. Active ['gills', 'strength', 'ward']. Next: lift gate  [+0, score 40]
 09> lift gate
-lift gate completed. Tick 9. Active ['gills', 'strength', 'ward']. Next: take relic  [+10, score 69]
+lift gate completed. Tick 9. Active ['gills', 'strength', 'ward']. Next: take relic  [+15, score 55]
 10> take relic
-Relic vibration weakens gills. take relic completed. Tick 10. Active ['gills', 'strength']. Next: dash back  [+10, score 79]
+Relic vibration weakens gills. take relic completed. Tick 10. Active ['gills', 'strength']. Next: dash back  [+15, score 70]
 11> drink b
-speed starts now. Tick 11. Active ['gills', 'strength', 'speed']. Next: dash back  [+3, score 82]
+speed starts now. Tick 11. Active ['gills', 'strength', 'speed']. Next: dash back  [+0, score 70]
 12> dash back
-dash back completed. Tick 12. Active ['gills', 'strength', 'speed']. Next: reach shore  [+5, score 87]
+dash back completed. Tick 12. Active ['gills', 'strength', 'speed']. Next: reach shore  [+15, score 85]
 13> reach shore
-On shore breathing normally with the intact relic.  [+13, score 100]
+On shore breathing normally with the intact relic.  [+15, score 100]
 ```
 
 ## 22 · potion-mission-blind
@@ -816,29 +1020,29 @@ Clamp range 100-150g.  [+0, score 0]
 03> inspect scale
 Plate reads 450g.  [+0, score 0]
 04> fit rubber
-Fitting clicks into place.  [+8, score 8]
+Fitting clicks into place.  [+18, score 18]
 05> fit crystal
-Fitting clicks into place.  [+8, score 16]
+Fitting clicks into place.  [+18, score 36]
 06> open casing
-Stage 1. Catch released False. Clamp None. Plate weights [].  [+8, score 24]
+Stage 1. Catch released False. Clamp None. Plate weights [].  [+10, score 46]
 07> release catch
-Stage 1. Catch released True. Clamp None. Plate weights [].  [+6, score 30]
+Stage 1. Catch released True. Clamp None. Plate weights [].  [+5, score 51]
 08> pick lock
-Stage 2. Catch released True. Clamp None. Plate weights [].  [+10, score 40]
+Stage 2. Catch released True. Clamp None. Plate weights [].  [+10, score 61]
 09> clamp 100
-Stage 2. Catch released True. Clamp 100. Plate weights [].  [+10, score 50]
+Stage 2. Catch released True. Clamp 100. Plate weights [].  [+10, score 71]
 10> assemble wire wood
-Rod assembled.  [+10, score 60]
+Rod assembled.  [+0, score 71]
 11> ground seal
-Stage 3. Catch released True. Clamp 100. Plate weights [].  [+10, score 70]
+Stage 3. Catch released True. Clamp 100. Plate weights [].  [+10, score 81]
 12> place 150
-Stage 3. Catch released True. Clamp 100. Plate weights [150].  [+0, score 70]
+Stage 3. Catch released True. Clamp 100. Plate weights [150].  [+0, score 81]
 13> place 300
-Stage 3. Catch released True. Clamp 100. Plate weights [150, 300].  [+10, score 80]
+Stage 3. Catch released True. Clamp 100. Plate weights [150, 300].  [+10, score 91]
 14> take artifact
-Stage 4. Catch released True. Clamp 100. Plate weights [150, 300].  [+10, score 90]
+Stage 4. Catch released True. Clamp 100. Plate weights [150, 300].  [+5, score 96]
 15> leave
-Outside with artifact.  [+10, score 100]
+Outside with artifact.  [+4, score 100]
 ```
 
 ### Variation 1
@@ -853,29 +1057,29 @@ Clamp range 200-250g.  [+0, score 0]
 03> inspect scale
 Plate reads 400g.  [+0, score 0]
 04> fit silver
-Fitting clicks into place.  [+8, score 8]
+Fitting clicks into place.  [+18, score 18]
 05> fit obsidian
-Fitting clicks into place.  [+8, score 16]
+Fitting clicks into place.  [+18, score 36]
 06> open casing
-Stage 1. Catch released False. Clamp None. Plate weights [].  [+8, score 24]
+Stage 1. Catch released False. Clamp None. Plate weights [].  [+10, score 46]
 07> release catch
-Stage 1. Catch released True. Clamp None. Plate weights [].  [+6, score 30]
+Stage 1. Catch released True. Clamp None. Plate weights [].  [+5, score 51]
 08> pick lock
-Stage 2. Catch released True. Clamp None. Plate weights [].  [+10, score 40]
+Stage 2. Catch released True. Clamp None. Plate weights [].  [+10, score 61]
 09> clamp 200
-Stage 2. Catch released True. Clamp 200. Plate weights [].  [+10, score 50]
+Stage 2. Catch released True. Clamp 200. Plate weights [].  [+10, score 71]
 10> assemble crystal glass
-Rod assembled.  [+10, score 60]
+Rod assembled.  [+0, score 71]
 11> ground seal
-Stage 3. Catch released True. Clamp 200. Plate weights [].  [+10, score 70]
+Stage 3. Catch released True. Clamp 200. Plate weights [].  [+10, score 81]
 12> place 100
-Stage 3. Catch released True. Clamp 200. Plate weights [100].  [+0, score 70]
+Stage 3. Catch released True. Clamp 200. Plate weights [100].  [+0, score 81]
 13> place 300
-Stage 3. Catch released True. Clamp 200. Plate weights [100, 300].  [+10, score 80]
+Stage 3. Catch released True. Clamp 200. Plate weights [100, 300].  [+10, score 91]
 14> take artifact
-Stage 4. Catch released True. Clamp 200. Plate weights [100, 300].  [+10, score 90]
+Stage 4. Catch released True. Clamp 200. Plate weights [100, 300].  [+5, score 96]
 15> leave
-Outside with artifact.  [+10, score 100]
+Outside with artifact.  [+4, score 100]
 ```
 
 ## 24 · inheritance-named
@@ -1074,17 +1278,17 @@ Assemble shaft, bristles, core, ring and steering crystal. Add up to two distinc
 
 ```text
 01> install maple
-Fitted 1 of five. Charms [].  [+13, score 13]
+Fitted 1 of five. Charms [].  [+10, score 10]
 02> install reed
-Fitted 2 of five. Charms [].  [+14, score 27]
+Fitted 2 of five. Charms [].  [+10, score 20]
 03> install lunar
-Fitted 3 of five. Charms [].  [+19, score 46]
+Fitted 3 of five. Charms [].  [+10, score 30]
 04> install steel
-Fitted 4 of five. Charms [].  [+22, score 68]
+Fitted 4 of five. Charms [].  [+10, score 40]
 05> install jade
-Fitted 5 of five. Charms [].  [+22, score 90]
+Fitted 5 of five. Charms [].  [+40, score 80]
 06> full course
-Course completed.  [+10, score 100]
+Course completed.  [+20, score 100]
 ```
 
 ### Variation 1
@@ -1093,17 +1297,17 @@ Assemble shaft, bristles, core, ring and steering crystal. Add up to two distinc
 
 ```text
 01> install maple
-Fitted 1 of five. Charms [].  [+13, score 13]
+Fitted 1 of five. Charms [].  [+10, score 10]
 02> install reed
-Fitted 2 of five. Charms [].  [+14, score 27]
+Fitted 2 of five. Charms [].  [+10, score 20]
 03> install storm
-Fitted 3 of five. Charms [].  [+19, score 46]
+Fitted 3 of five. Charms [].  [+10, score 30]
 04> install steel
-Fitted 4 of five. Charms [].  [+22, score 68]
+Fitted 4 of five. Charms [].  [+10, score 40]
 05> install amber
-Fitted 5 of five. Charms [].  [+22, score 90]
+Fitted 5 of five. Charms [].  [+40, score 80]
 06> full course
-Course completed.  [+10, score 100]
+Course completed.  [+20, score 100]
 ```
 
 ## 28 · optics-named
@@ -1124,23 +1328,23 @@ Place by tool and coordinate. Back mirror turns east south or north west. Slash 
 02> read magic
 Convert before darkness. The hand loses penetration at ordinary mirrors. Green needs exactly two reflections after splitting. Crossing red and blue trips alarm. Lens boosts once. Filter passes blue and shifts white or gold to blue.  [+0, score 0]
 03> source a
-Source emits white at power 110. Re-fire after adjustment.  [+12, score 12]
+Source emits white at power 110. Re-fire after adjustment.  [+10, score 10]
 04> converter c2
-c2: ('converter', None) Re-fire after adjustment.  [+8, score 20]
+c2: ('converter', None) Re-fire after adjustment.  [+10, score 20]
 05> prism c3
-c3: ('prism', None) Re-fire after adjustment.  [+20, score 40]
+c3: ('prism', None) Re-fire after adjustment.  [+10, score 30]
 06> mirror back a3
-a3: ('mirror', 'back') Re-fire after adjustment.  [+14, score 54]
+a3: ('mirror', 'back') Re-fire after adjustment.  [+5, score 35]
 07> mirror back c4
-c4: ('mirror', 'back') Re-fire after adjustment.  [+4, score 58]
+c4: ('mirror', 'back') Re-fire after adjustment.  [+5, score 40]
 08> mirror slash d4
-d4: ('mirror', 'slash') Re-fire after adjustment.  [+10, score 68]
+d4: ('mirror', 'slash') Re-fire after adjustment.  [+5, score 45]
 09> magic back e3
-e3: ('magic', 'back') Re-fire after adjustment.  [+14, score 82]
+e3: ('magic', 'back') Re-fire after adjustment.  [+5, score 50]
 10> activate
-c2 converter white 108 | c3 prism white 106 | e3 magic blue 31 | e5 blue 27 at B, reflections 1 | c4 mirror green 33 | d4 mirror green 26 | d1 green 15 at G, reflections 2 | a3 mirror red 31 | a1 red 22 at R, reflections 1 Active: ['B', 'G', 'R']. Sensors quiet.  [+6, score 88]
+c2 converter white 108 | c3 prism white 106 | e3 magic blue 31 | e5 blue 27 at B, reflections 1 | c4 mirror green 33 | d4 mirror green 26 | d1 green 15 at G, reflections 2 | a3 mirror red 31 | a1 red 22 at R, reflections 1 Active: ['B', 'G', 'R']. Sensors quiet.  [+46, score 96]
 11> open
-All three crystals shine. Door opens safely.  [+12, score 100]
+All three crystals shine. Door opens safely.  [+4, score 100]
 ```
 
 ### Variation 1
@@ -1159,23 +1363,23 @@ Place by tool and coordinate. Back mirror turns east south or north west. Slash 
 02> read magic
 Convert before darkness. The hand loses penetration at ordinary mirrors. Green needs exactly two reflections after splitting. Crossing red and blue trips alarm. Lens boosts once. Filter passes blue and shifts white or gold to blue.  [+0, score 0]
 03> source c
-Source emits white at power 110. Re-fire after adjustment.  [+12, score 12]
+Source emits white at power 110. Re-fire after adjustment.  [+10, score 10]
 04> converter c2
-c2: ('converter', None) Re-fire after adjustment.  [+8, score 20]
+c2: ('converter', None) Re-fire after adjustment.  [+10, score 20]
 05> prism c3
-c3: ('prism', None) Re-fire after adjustment.  [+20, score 40]
+c3: ('prism', None) Re-fire after adjustment.  [+10, score 30]
 06> mirror slash e3
-e3: ('mirror', 'slash') Re-fire after adjustment.  [+14, score 54]
+e3: ('mirror', 'slash') Re-fire after adjustment.  [+5, score 35]
 07> mirror slash c4
-c4: ('mirror', 'slash') Re-fire after adjustment.  [+4, score 58]
+c4: ('mirror', 'slash') Re-fire after adjustment.  [+5, score 40]
 08> mirror back b4
-b4: ('mirror', 'back') Re-fire after adjustment.  [+10, score 68]
+b4: ('mirror', 'back') Re-fire after adjustment.  [+5, score 45]
 09> magic slash a3
-a3: ('magic', 'slash') Re-fire after adjustment.  [+14, score 82]
+a3: ('magic', 'slash') Re-fire after adjustment.  [+5, score 50]
 10> activate
-c2 converter white 108 | c3 prism white 106 | a3 magic blue 31 | a5 blue 27 at B, reflections 1 | c4 mirror green 33 | b4 mirror green 26 | b1 green 15 at G, reflections 2 | e3 mirror red 31 | e1 red 22 at R, reflections 1 Active: ['B', 'G', 'R']. Sensors quiet.  [+6, score 88]
+c2 converter white 108 | c3 prism white 106 | a3 magic blue 31 | a5 blue 27 at B, reflections 1 | c4 mirror green 33 | b4 mirror green 26 | b1 green 15 at G, reflections 2 | e3 mirror red 31 | e1 red 22 at R, reflections 1 Active: ['B', 'G', 'R']. Sensors quiet.  [+46, score 96]
 11> open
-All three crystals shine. Door opens safely.  [+12, score 100]
+All three crystals shine. Door opens safely.  [+4, score 100]
 ```
 
 ## 29 · optics-blind
@@ -1195,23 +1399,23 @@ Place by tool and coordinate. Back mirror turns east south or north west. Slash 
 02> read magic
 Convert before darkness. The hand loses penetration at ordinary mirrors. Green needs exactly two reflections after splitting. Crossing red and blue trips alarm. Lens boosts once. Filter passes blue and shifts white or gold to blue.  [+0, score 0]
 03> source a
-Source emits white at power 110. Re-fire after adjustment.  [+12, score 12]
+Source emits white at power 110. Re-fire after adjustment.  [+10, score 10]
 04> converter c2
-c2: ('converter', None) Re-fire after adjustment.  [+8, score 20]
+c2: ('converter', None) Re-fire after adjustment.  [+10, score 20]
 05> prism c3
-c3: ('prism', None) Re-fire after adjustment.  [+20, score 40]
+c3: ('prism', None) Re-fire after adjustment.  [+10, score 30]
 06> mirror back a3
-a3: ('mirror', 'back') Re-fire after adjustment.  [+14, score 54]
+a3: ('mirror', 'back') Re-fire after adjustment.  [+5, score 35]
 07> mirror back c4
-c4: ('mirror', 'back') Re-fire after adjustment.  [+4, score 58]
+c4: ('mirror', 'back') Re-fire after adjustment.  [+5, score 40]
 08> mirror slash d4
-d4: ('mirror', 'slash') Re-fire after adjustment.  [+10, score 68]
+d4: ('mirror', 'slash') Re-fire after adjustment.  [+5, score 45]
 09> magic back e3
-e3: ('magic', 'back') Re-fire after adjustment.  [+14, score 82]
+e3: ('magic', 'back') Re-fire after adjustment.  [+5, score 50]
 10> activate
-c2 converter white 108 | c3 prism white 106 | e3 magic blue 31 | e5 blue 27 at B, reflections 1 | c4 mirror green 33 | d4 mirror green 26 | d1 green 15 at G, reflections 2 | a3 mirror red 31 | a1 red 22 at R, reflections 1 Active: ['B', 'G', 'R']. Sensors quiet.  [+6, score 88]
+c2 converter white 108 | c3 prism white 106 | e3 magic blue 31 | e5 blue 27 at B, reflections 1 | c4 mirror green 33 | d4 mirror green 26 | d1 green 15 at G, reflections 2 | a3 mirror red 31 | a1 red 22 at R, reflections 1 Active: ['B', 'G', 'R']. Sensors quiet.  [+46, score 96]
 11> open
-All three crystals shine. Door opens safely.  [+12, score 100]
+All three crystals shine. Door opens safely.  [+4, score 100]
 ```
 
 ### Variation 1
@@ -1229,23 +1433,23 @@ Place by tool and coordinate. Back mirror turns east south or north west. Slash 
 02> read magic
 Convert before darkness. The hand loses penetration at ordinary mirrors. Green needs exactly two reflections after splitting. Crossing red and blue trips alarm. Lens boosts once. Filter passes blue and shifts white or gold to blue.  [+0, score 0]
 03> source c
-Source emits white at power 110. Re-fire after adjustment.  [+12, score 12]
+Source emits white at power 110. Re-fire after adjustment.  [+10, score 10]
 04> converter c2
-c2: ('converter', None) Re-fire after adjustment.  [+8, score 20]
+c2: ('converter', None) Re-fire after adjustment.  [+10, score 20]
 05> prism c3
-c3: ('prism', None) Re-fire after adjustment.  [+20, score 40]
+c3: ('prism', None) Re-fire after adjustment.  [+10, score 30]
 06> mirror slash e3
-e3: ('mirror', 'slash') Re-fire after adjustment.  [+14, score 54]
+e3: ('mirror', 'slash') Re-fire after adjustment.  [+5, score 35]
 07> mirror slash c4
-c4: ('mirror', 'slash') Re-fire after adjustment.  [+4, score 58]
+c4: ('mirror', 'slash') Re-fire after adjustment.  [+5, score 40]
 08> mirror back b4
-b4: ('mirror', 'back') Re-fire after adjustment.  [+10, score 68]
+b4: ('mirror', 'back') Re-fire after adjustment.  [+5, score 45]
 09> magic slash a3
-a3: ('magic', 'slash') Re-fire after adjustment.  [+14, score 82]
+a3: ('magic', 'slash') Re-fire after adjustment.  [+5, score 50]
 10> activate
-c2 converter white 108 | c3 prism white 106 | a3 magic blue 31 | a5 blue 27 at B, reflections 1 | c4 mirror green 33 | b4 mirror green 26 | b1 green 15 at G, reflections 2 | e3 mirror red 31 | e1 red 22 at R, reflections 1 Active: ['B', 'G', 'R']. Sensors quiet.  [+6, score 88]
+c2 converter white 108 | c3 prism white 106 | a3 magic blue 31 | a5 blue 27 at B, reflections 1 | c4 mirror green 33 | b4 mirror green 26 | b1 green 15 at G, reflections 2 | e3 mirror red 31 | e1 red 22 at R, reflections 1 Active: ['B', 'G', 'R']. Sensors quiet.  [+46, score 96]
 11> open
-All three crystals shine. Door opens safely.  [+12, score 100]
+All three crystals shine. Door opens safely.  [+4, score 100]
 ```
 
 ## 30 · ancient-device
@@ -1256,29 +1460,29 @@ Discover the black box. Produce three signatures in order without resetting. Tar
 
 ```text
 01> energy 5
-Controls: ['5', 'unset', 'unset', 'unset']  [+5, score 5]
+Controls: ['5', 'unset', 'unset', 'unset']  [+4, score 4]
 02> crystal white
-Controls: ['5', 'white', 'unset', 'unset']  [+5, score 10]
+Controls: ['5', 'white', 'unset', 'unset']  [+4, score 8]
 03> rotate ccw
-Controls: ['5', 'white', 'ccw', 'unset']  [+5, score 15]
+Controls: ['5', 'white', 'ccw', 'unset']  [+4, score 12]
 04> rune star
-Controls: ['5', 'white', 'ccw', 'star']  [+10, score 25]
+Controls: ['5', 'white', 'ccw', 'star']  [+4, score 16]
 05> activate
-Light 38, temperature 68, frequency 120. Signatures 1/3.  [+20, score 45]
+Light 38, temperature 68, frequency 120. Signatures 1/3.  [+19, score 35]
 06> cool
-Controls: ['5', 'white', 'ccw', 'star']  [+2, score 47]
+Controls: ['5', 'white', 'ccw', 'star']  [+4, score 39]
 07> crystal red
-Controls: ['5', 'red', 'ccw', 'star']  [+8, score 55]
+Controls: ['5', 'red', 'ccw', 'star']  [+4, score 43]
 08> activate
-Light 53, temperature 68, frequency 180. Signatures 2/3.  [+15, score 70]
+Light 53, temperature 68, frequency 180. Signatures 2/3.  [+24, score 67]
 09> cool
-Controls: ['5', 'red', 'ccw', 'star']  [+2, score 72]
+Controls: ['5', 'red', 'ccw', 'star']  [+4, score 71]
 10> energy 1
-Controls: ['1', 'red', 'ccw', 'star']  [+5, score 77]
+Controls: ['1', 'red', 'ccw', 'star']  [+4, score 75]
 11> crystal green
-Controls: ['1', 'green', 'ccw', 'star']  [+8, score 85]
+Controls: ['1', 'green', 'ccw', 'star']  [+4, score 79]
 12> activate
-Light 21, temperature 28, frequency 90. Signatures 3/3. Chamber opens.  [+15, score 100]
+Light 21, temperature 28, frequency 90. Signatures 3/3. Chamber opens.  [+21, score 100]
 ```
 
 ### Variation 1
@@ -1287,27 +1491,27 @@ Discover the black box. Produce three signatures in order without resetting. Tar
 
 ```text
 01> energy 5
-Controls: ['5', 'unset', 'unset', 'unset']  [+5, score 5]
+Controls: ['5', 'unset', 'unset', 'unset']  [+4, score 4]
 02> crystal green
-Controls: ['5', 'green', 'unset', 'unset']  [+5, score 10]
+Controls: ['5', 'green', 'unset', 'unset']  [+4, score 8]
 03> rotate cw
-Controls: ['5', 'green', 'cw', 'unset']  [+5, score 15]
+Controls: ['5', 'green', 'cw', 'unset']  [+4, score 12]
 04> rune moon
-Controls: ['5', 'green', 'cw', 'moon']  [+10, score 25]
+Controls: ['5', 'green', 'cw', 'moon']  [+4, score 16]
 05> activate
-Light 38, temperature 68, frequency 120. Signatures 1/3.  [+20, score 45]
+Light 38, temperature 68, frequency 120. Signatures 1/3.  [+19, score 35]
 06> cool
-Controls: ['5', 'green', 'cw', 'moon']  [+2, score 47]
+Controls: ['5', 'green', 'cw', 'moon']  [+4, score 39]
 07> crystal white
-Controls: ['5', 'white', 'cw', 'moon']  [+8, score 55]
+Controls: ['5', 'white', 'cw', 'moon']  [+4, score 43]
 08> activate
-Light 53, temperature 68, frequency 180. Signatures 2/3.  [+15, score 70]
+Light 53, temperature 68, frequency 180. Signatures 2/3.  [+24, score 67]
 09> cool
-Controls: ['5', 'white', 'cw', 'moon']  [+2, score 72]
+Controls: ['5', 'white', 'cw', 'moon']  [+4, score 71]
 10> energy 1
-Controls: ['1', 'white', 'cw', 'moon']  [+5, score 77]
+Controls: ['1', 'white', 'cw', 'moon']  [+4, score 75]
 11> crystal blue
-Controls: ['1', 'blue', 'cw', 'moon']  [+8, score 85]
+Controls: ['1', 'blue', 'cw', 'moon']  [+4, score 79]
 12> activate
-Light 21, temperature 28, frequency 90. Signatures 3/3. Chamber opens.  [+15, score 100]
+Light 21, temperature 28, frequency 90. Signatures 3/3. Chamber opens.  [+21, score 100]
 ```
