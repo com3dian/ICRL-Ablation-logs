@@ -2,7 +2,7 @@
 
 import argparse
 
-from . import make
+from . import CURRENT_POLICY, V5_POLICY, make
 
 
 def main():
@@ -10,8 +10,10 @@ def main():
     parser.add_argument("task", type=int, choices=range(1, 31))
     parser.add_argument("--variation", type=int, default=0)
     parser.add_argument("--limit", type=int, default=15)
+    parser.add_argument("--hogwarts-v5", action="store_true")
     args = parser.parse_args()
-    scene = make(args.task, args.variation, args.limit)
+    policy = V5_POLICY if args.hogwarts_v5 else CURRENT_POLICY
+    scene = make(args.task, args.variation, args.limit, policy=policy)
     print(scene.reset())
     while not scene.finished:
         try:

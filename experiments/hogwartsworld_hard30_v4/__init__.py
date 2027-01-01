@@ -10,6 +10,7 @@ from .family import Tapestry
 from .field import Accident, Nursery
 from .missions import Mission, NamedMission, NamedMissionV42, ReversibleVault, Stairs, Vault
 from .navigation import DistanceLock, DistanceMaze, GuidedLibrary
+from .v5 import V5_POLICY, V5_SCORERS
 from .optics import GuidedOptics, NamedOptics, Optics
 
 TASKS = {
@@ -67,6 +68,7 @@ SCORER_OVERRIDES = {
     "hogwarts_hard30_delta_v4_11": V411_SCORERS,
     "hogwarts_hard30_delta_v4_12": V412_SCORERS,
     CURRENT_POLICY: {},
+    V5_POLICY: V5_SCORERS,
 }
 
 
