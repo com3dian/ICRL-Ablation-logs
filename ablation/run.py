@@ -50,8 +50,11 @@ def parse_args():
     parser.add_argument("--sciworld-resume-mode", choices=("auto", "strict", "restart-attempt"),
                         help="ScienceWorld resume: replay with fallback (auto, default), require exact replay, or restart only the unfinished attempt")
     parser.add_argument("--sciworld-variant", choices=("hogwarts_hard10", "hogwarts_hard30", "hogwarts_hard30_v4"))
-    parser.add_argument("--hogwarts-v5", action="store_true",
-                        help="Use goal-distance feedback for seven HogwartsWorld Hard 30 V4 tasks")
+    hogwarts_version = parser.add_mutually_exclusive_group()
+    hogwarts_version.add_argument("--hogwarts-v6", action="store_true",
+                                 help="Use enchanted controls on all 30 tasks with V5 scoring")
+    hogwarts_version.add_argument("--hogwarts-v5", action="store_true",
+                                 help="Use goal-distance feedback for seven HogwartsWorld Hard 30 V4 tasks")
     parser.add_argument("--sciworld-tasks", nargs="+", help="Exact ScienceWorld task names; defaults to the original sorted 29-task selection")
     parser.add_argument("--variation-idx", type=int, help="ScienceWorld variation index (default: 0)")
     parser.add_argument("--sciworld-split", choices=("train", "dev", "test"),
@@ -80,8 +83,8 @@ def parse_args():
         parser.error("--bootstrap-attempts and --start-index cannot be negative")
     if args.variation_idx is not None and args.variation_idx < 0:
         parser.error("--variation-idx cannot be negative")
-    if args.hogwarts_v5 and (args.resume or args.sciworld_variant != "hogwarts_hard30_v4"):
-        parser.error("--hogwarts-v5 requires a new --sciworld-variant hogwarts_hard30_v4 run")
+    if (args.hogwarts_v5 or args.hogwarts_v6) and (args.resume or args.sciworld_variant != "hogwarts_hard30_v4"):
+        parser.error("--hogwarts-v5 or --hogwarts-v6 requires a new --sciworld-variant hogwarts_hard30_v4 run")
     if args.resume:
         if any((args.sciworld_variant, args.task, args.model, args.feedback, args.judge_model, args.samples, args.rounds, args.sciworld_tasks, args.sciworld_split)) or args.variation_idx is not None or args.simplifications is not None or args.reward_polarity != "normal" or args.writing_seed_policy is not None or args.game24_demo_policy is not None or args.random_reward_seed is not None:
             parser.error("--resume reads the saved configuration; do not combine it with condition overrides")
@@ -272,7 +275,9 @@ def main():
                                     sciworld_reward_policy=_world_reward_policy(args.sciworld_variant),
                                     sciworld_api400_backtracks=API400_BACKTRACK_LIMIT,
                                     sciworld_first_step_400_retry_delays=list(API400_FIRST_STEP_RETRY_DELAYS))
-                    if args.hogwarts_v5:
+                    if args.hogwarts_v6:
+                        settings["prompt_variant"] = "hogwarts_hard30_v6"
+                    if args.hogwarts_v5 or args.hogwarts_v6:
                         from experiments.hogwartsworld_hard30_v4 import V5_POLICY
                         settings["sciworld_reward_policy"] = V5_POLICY
                     if args.sciworld_tasks:

@@ -268,6 +268,8 @@ def run(settings: dict, client, log):
             from functools import partial
             from experiments.hogwartsworld_hard30_v4 import load_envs
 
+            if settings.get("prompt_variant") == "hogwarts_hard30_v6":
+                load_envs = partial(load_envs, enchanted=True)
             if "sciworld_reward_policy" in settings:
                 load_envs = partial(load_envs, policy=settings["sciworld_reward_policy"])
         elif settings["sciworld_variant"] == "hogwarts_hard30":

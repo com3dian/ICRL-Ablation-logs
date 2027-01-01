@@ -72,7 +72,7 @@ SCORER_OVERRIDES = {
 }
 
 
-def make(task, variation=0, limit=15, *, original_scoring=False, policy=CURRENT_POLICY):
+def make(task, variation=0, limit=15, *, original_scoring=False, policy=CURRENT_POLICY, enchanted=False):
     if isinstance(task, int) and 1 <= task <= len(TASKS):
         task = list(TASKS)[task - 1]
     if task not in TASKS:
@@ -80,14 +80,18 @@ def make(task, variation=0, limit=15, *, original_scoring=False, policy=CURRENT_
     if original_scoring:
         policy = "hogwarts_hard30_delta_v4"
     world = SCORER_OVERRIDES[policy].get(task, TASKS[task])
+    if enchanted:
+        from .v6 import enchanted_world
+        world = enchanted_world(world)
     return world(list(TASKS).index(task) + 1, task, variation, limit)
 
 
-def load_envs(count, config, *, original_scoring=False, policy=CURRENT_POLICY):
+def load_envs(count, config, *, original_scoring=False, policy=CURRENT_POLICY, enchanted=False):
     names = config.task_names or list(TASKS)
     if not 1 <= count <= len(names) or len(set(names)) != len(names):
         raise ValueError("Choose 1 to 30 unique Hard 30 tasks.")
     return [
-        make(name, config.variation_idx, config.max_env_steps, original_scoring=original_scoring, policy=policy)
+        make(name, config.variation_idx, config.max_env_steps, original_scoring=original_scoring,
+             policy=policy, enchanted=enchanted)
         for name in names[:count]
     ]
