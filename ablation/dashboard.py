@@ -2,8 +2,10 @@
 
 import argparse
 import fcntl
+import gzip
 import json
 import math
+from collections import deque
 from datetime import datetime, timezone
 from pathlib import Path
 from threading import Lock
@@ -17,6 +19,7 @@ CUSTOM_SCIWORLD_OUTPUTS = Path(__file__).resolve().parents[1] / "experiments" / 
 SUDOKU_OUTPUTS = Path(__file__).resolve().parents[1] / "experiments" / "sudoku" / "outputs"
 
 DEFAULT_COMPLETION_ITERATION = 50
+V6_TASK = "hogwarts_hard30_v6"
 HIDDEN_GAME24_TASK = "game24_hidden"
 EXPLICIT_BASE7_TASK = "game24_explicit_base7"
 SWAP_TASK = "game24_explicit_base7_ops_swap"
@@ -41,6 +44,7 @@ COMPLETION_ITERATIONS = {
     "hogwarts_hard30_v4": 39,
     "sciworld_light10": 39,
     "sciworld_moderate30": 39,
+    V6_TASK: 39,
     "sudoku": 50,
 }
 MODEL_NAMES = {
@@ -91,13 +95,25 @@ def _round_stats():
 
 def _update_metrics(path: Path, state: dict):
     """Read only complete new JSONL records; retain compact aggregates, not prompts."""
-    with path.open("rb") as stream:
+    archived = path.suffix == ".gz"
+    if archived and state.get("archive_version") == path.stat().st_mtime_ns:
+        return
+    if archived:
+        state.update(rounds={}, offset=0)
+        tail = deque(maxlen=60)
+    with (gzip.open(path, "rb") if archived else path.open("rb")) as stream:
         stream.seek(state["offset"])
         while True:
             line = stream.readline()
             if not line or not line.endswith(b"\n"):
                 break
-            state["offset"] = stream.tell()
+            if archived:
+                if b'"eval_step"' in line or b'"attempt_end"' in line:
+                    tail.append(line)
+                if b'"attempt_end"' not in line:
+                    continue
+            else:
+                state["offset"] = stream.tell()
             event = json.loads(line)
             round_idx = event.get("round")
             if not isinstance(round_idx, int) or round_idx < 0:
@@ -114,12 +130,30 @@ def _update_metrics(path: Path, state: dict):
                     _add_score(bucket["steps"][step - 1], float(event["reward"]))
             else:
                 _add_score(bucket["reward"], float(event["reward"]))
+                if state["task"] == V6_TASK:
+                    _add_score(bucket["success"], 100.0 if event["reward"] == 100 else 0.0)
                 if state["task"] == "game24":
                     # Figure 2 reports correctness, not the LLM judge's reward.
                     accuracy = event.get("accuracy_reward")
                     fmt = event.get("format_reward")
                     if accuracy is not None and fmt is not None:
                         _add_score(bucket["success"], float(abs(accuracy) < 1e-9 and fmt == 0))
+    if archived:
+        fields = ("time", "sample_id", "round", "step", "reward", "display_reward", "event", "status")
+        state["tail"] = [{k: e.get(k) for k in fields} for e in map(json.loads, tail)]
+        state["archive_version"] = path.stat().st_mtime_ns
+
+
+def _metrics_state(path: Path, task: str):
+    """Call under _metric_lock so event and metric requests share one archive scan."""
+    stat = path.stat()
+    key = str(path)
+    state = _metric_cache.get(key)
+    if state is None or state["inode"] != stat.st_ino or stat.st_size < state["offset"]:
+        state = {"inode": stat.st_ino, "offset": 0, "task": task, "rounds": {}}
+        _metric_cache[key] = state
+    _update_metrics(path, state)
+    return state
 
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -181,7 +215,7 @@ details summary{cursor:pointer;color:#1d4ed8;padding:.7rem 0}
 <template id="panelTemplate">
 <section class="panel">
 <div class="card"><div class="controls">
-<label>Task<select id="task"><option value="game24">Game24</option>{% for task, title in custom_tasks.items() %}<option value="{{ task }}">{{ title }}</option>{% endfor %}<option value="creative_writing">Creative Writing</option><option value="sciworld">ScienceWorld</option><option value="sciworld_light10">ScienceWorld 10%</option><option value="sciworld_moderate30">ScienceWorld 30%</option><option value="hogwarts_hard10">HogwartsWorld Hard 10</option><option value="hogwarts_hard30">HogwartsWorld Hard 30</option><option value="hogwarts_hard30_v4">HogwartsWorld Hard 30 V4</option></select></label>
+<label>Task<select id="task"><option value="game24">Game24</option>{% for task, title in custom_tasks.items() %}<option value="{{ task }}">{{ title }}</option>{% endfor %}<option value="creative_writing">Creative Writing</option><option value="sciworld">ScienceWorld</option><option value="sciworld_light10">ScienceWorld 10%</option><option value="sciworld_moderate30">ScienceWorld 30%</option><option value="hogwarts_hard10">HogwartsWorld Hard 10</option><option value="hogwarts_hard30">HogwartsWorld Hard 30</option><option value="hogwarts_hard30_v4">HogwartsWorld Hard 30 V4</option><option value="{{ v6_task }}">HogwartsWorld Hard 30 V6</option></select></label>
 <div id="sudokuFilter" hidden><label>Blank cells<select id="blanks"><option value="">All</option></select></label>
 <label>Rules<select id="rules"><option value="">All</option><option value="standard">Standard</option>
 <option value="hidden">Hidden diagonal</option><option value="explicit">Explicit diagonal</option></select></label></div>
@@ -197,7 +231,11 @@ details summary{cursor:pointer;color:#1d4ed8;padding:.7rem 0}
 <span id="hiddenLabel">Show hidden Explicit Base 7 runs (44923266, 44923267)</span></label></div>
 <div id="run" class="run-list"></div>
 <label class="run-filter"><input id="completedOnly" type="checkbox"><span id="completionLabel">Completed runs only (iteration {{ completion_iterations.game24 }} reached)</span></label>
-</details><div id="legend" class="legend"></div><div id="status" class="meta"></div></div>
+</details><div id="legend" class="legend"></div><div id="status" class="meta"></div><div id="v6Summary" hidden>
+<h2>V6 · Solved attempts</h2>
+<p class="muted">A solve requires an environment score of 100. Counts use raw results across completed rounds, regardless of curve smoothing.</p>
+<div style="overflow:auto"><table><thead><tr><th>Feedback</th><th>Solved</th><th>Overall</th><th>Last 5 rounds</th><th>Latest round</th></tr></thead><tbody id="v6Rows"></tbody></table></div></div>
+</div>
 <div class="card plot"><h2 id="chartTitle">Performance by trial</h2><p id="chartNote" class="muted"></p>
 <div id="sudokuMetric" hidden><label>Metric<select id="validity">
 <option value="success">Solve rate</option>
@@ -233,6 +271,7 @@ details summary{cursor:pointer;color:#1d4ed8;padding:.7rem 0}
 <script>
 const completionIterations={{ completion_iterations | tojson }};
 const customTasks={{ custom_tasks | tojson }};
+const v6Task={{ v6_task | tojson }};
 const explicitTasks={{ explicit_tasks | tojson }};
 const highEffortTask={{ high_effort_task | tojson }};
 function isCustom(task){return Object.hasOwn(customTasks,task);}
@@ -241,7 +280,12 @@ const tasks=()=>Array.from(panels.children,p=>p.querySelector('select').value);
 function updateURL(){
   const url=new URL(location.href);
   url.searchParams.delete('task');
-  for(const task of tasks())url.searchParams.append('task',task);
+  url.searchParams.delete('blanks');
+  for(const panel of panels.children){
+    const task=panel.querySelector('select').value;
+    url.searchParams.append('task',task);
+    if(task==='sudoku')url.searchParams.append('blanks',panel.querySelector('[id$="-blanks"]').value);
+  }
   history.replaceState(null,'',url);
 }
 let nextId=0;
@@ -318,7 +362,7 @@ function addPanel(initialTask,initialBlanks=''){
     if(!initialized&&runs.length){
       let defaults=runs.slice(0,1);
       if(task==='game24_hidden')defaults=runs.filter(r=>r.comparison_order!=null);
-      if(explicitTasks.includes(task)||task==='sudoku'||task==='sciworld_moderate30')defaults=runs;
+      if(explicitTasks.includes(task)||task===v6Task||task==='sudoku'||task==='sciworld_moderate30')defaults=runs;
       if(task===highEffortTask||task==='sciworld_light10')defaults=runs.filter(r=>r.reached_completion_iteration);
       selected=new Set((defaults.length?defaults:[runs[0]]).map(r=>r.id));
       initialized=true;
@@ -492,7 +536,22 @@ function addPanel(initialTask,initialBlanks=''){
     }
     Object.assign(state,{series,label,fixedMax});drawSeries(state);
   }
+  function renderV6Summary(chosen){
+    function totals(rounds){
+      const count=rounds.reduce((n,p)=>n+p.success.count,0);
+      const solved=rounds.reduce((n,p)=>n+Math.round(p.success.mean*p.success.count/100),0);
+      return {ratio:count?`${solved}/${count}`:'—',rate:count?(100*solved/count).toFixed(1)+'%':'—'};
+    }
+    get('v6Rows').innerHTML=chosen.map(r=>{
+      const rounds=(metrics.get(r.id)?.rounds??[]).filter(p=>p.complete);
+      const all=totals(rounds),last=totals(rounds.slice(-5)),latest=totals(rounds.slice(-1));
+      return `<tr><td><i class="swatch" style="background:${colorFor(r)}"></i> ${esc(r.display_name)}</td><td>${all.ratio}</td><td>${all.rate}</td><td>${last.rate} (${last.ratio})</td><td>${latest.ratio}</td></tr>`;
+    }).join('');
+  }
   function renderCharts(){
+    const v6=taskPicker.value===v6Task;
+    get('v6Summary').hidden=!v6;
+    if(v6)renderV6Summary(selectedRuns());
     const task=taskPicker.value,game24=task==='game24',custom=isCustom(task);
     const chosen=selectedRuns();
     get('sudokuFilter').hidden=task!=='sudoku';
@@ -501,9 +560,9 @@ function addPanel(initialTask,initialBlanks=''){
     get('sudokuMetric').hidden=task!=='sudoku';
     const metric=get('validity');
     const sudokuLabel=metric.selectedOptions[0].textContent;
-    get('chartTitle').textContent=task==='sudoku'?`Sudoku · ${sudokuLabel}`:custom?`${customTasks[task]} solve rate by trial`:
+    get('chartTitle').textContent=v6?'V6 solve rate by round':task==='sudoku'?`Sudoku · ${sudokuLabel}`:custom?`${customTasks[task]} solve rate by trial`:
       game24?'Game24 success rate by trial':task.startsWith('sciworld')?`${taskPicker.selectedOptions[0].textContent} mean reward by trial`:'Mean numeric reward by trial';
-    get('game24RewardCard').style.display=game24||custom?'flex':'none';
+    get('game24RewardCard').style.display=game24||custom||v6?'flex':'none';
     get('stepCard').style.display=game24?'block':'none';
     get('eventCard').hidden=custom;
     band.disabled=custom;
@@ -532,14 +591,14 @@ function addPanel(initialTask,initialBlanks=''){
     if(task==='sudoku'&&metric.value!=='success'){
       get('chartNote').textContent+=' Runs without this metric and rounds with no eligible answers are omitted.';
     }
-    plotSeries(chart,seriesFor(p=>task==='sudoku'?p[metric.value]:game24||custom?p.success:p.reward),
-      task==='sudoku'?'Rate (%)':custom?'Solve rate (%)':game24?'Mean success rate (0-1)':'Mean numeric reward',custom?100:game24?1:undefined);
-    if(game24||custom){
-      get('rewardChartTitle').textContent=custom?`${customTasks[task]} mean reward by trial`:'Game24 mean judge reward by trial';
-      get('rewardChartNote').hidden=custom;
+    plotSeries(chart,seriesFor(p=>task==='sudoku'?p[metric.value]:game24||custom||v6?p.success:p.reward),
+      task==='sudoku'?'Rate (%)':custom||v6?'Solve rate (%)':game24?'Mean success rate (0-1)':'Mean numeric reward',custom||v6?100:game24?1:undefined);
+    if(game24||custom||v6){
+      get('rewardChartTitle').textContent=v6?'V6 mean environment score by round':custom?`${customTasks[task]} mean reward by trial`:'Game24 mean judge reward by trial';
+      get('rewardChartNote').hidden=custom||v6;
       plotSeries(get('game24RewardChart'),seriesFor(p=>p.reward),
-        task==='sudoku'?'Mean reward (0–100)':custom?'Mean environment reward (0–19)':'Mean total judge reward (0-19)',
-        task==='sudoku'?100:19);
+        v6?'Mean environment score':task==='sudoku'?'Mean reward (0–100)':custom?'Mean environment reward (0–19)':'Mean total judge reward (0-19)',
+        v6?undefined:task==='sudoku'?100:19);
     }
     if(game24){
       for(let i=0;i<4;i++)plotSeries(get(`step${i+1}`),seriesFor(p=>p.steps[i]),
@@ -572,6 +631,7 @@ function addPanel(initialTask,initialBlanks=''){
     selected.clear();initialized=false;metrics.clear();eventRun='';offset=0;records=[];tbody.innerHTML='';
     syncSelection();renderCharts();tick();
   });
+  blanks.addEventListener('change',updateURL);
   get('validity').addEventListener('change',renderCharts);
   for(const filter of [completedOnly,showHidden,blanks,get('rules')]){
     filter.addEventListener('change',()=>{initialized=false;tick();});
@@ -602,8 +662,8 @@ function addPanel(initialTask,initialBlanks=''){
   return panel;
 }
 const requested=new URLSearchParams(location.search).getAll('task').filter(t=>Object.hasOwn(completionIterations,t));
-const requestedBlanks=new URLSearchParams(location.search).get('blanks')||'';
-for(const task of requested.length?requested:['game24'])addPanel(task,task==='sudoku'?requestedBlanks:'');
+const requestedBlanks=new URLSearchParams(location.search).getAll('blanks');
+for(const task of requested.length?requested:['game24'])addPanel(task,task==='sudoku'?requestedBlanks.shift():'');
 document.getElementById('add').onclick=()=>{
   const current=tasks();
   const next=[...explicitTasks,...Object.keys(completionIterations)].find(t=>!current.includes(t));
@@ -688,7 +748,7 @@ def _started_at(run_dir: Path, config_file: Path) -> str:
 @app.get("/")
 def index():
     return render_template_string(
-        PAGE, completion_iterations=COMPLETION_ITERATIONS, custom_tasks={**CUSTOM_GAME24_TASKS, "sudoku": "Sudoku"},
+        PAGE, v6_task=V6_TASK, completion_iterations=COMPLETION_ITERATIONS, custom_tasks={**CUSTOM_GAME24_TASKS, "sudoku": "Sudoku"},
         explicit_tasks=[EXPLICIT_BASE7_TASK, SWAP_TASK], swap_task=SWAP_TASK, high_effort_task=HIGH_EFFORT_TASK,
     )
 
@@ -708,6 +768,10 @@ def _run_settings(config: dict) -> dict:
 
 
 def _run_name(run: dict) -> str:
+    if run["task"] == V6_TASK:
+        if run["reward_polarity"] == "normal":
+            return "French" if run["feedback"] == "fr" else "Dense"
+        return {"empty": "No reward"}.get(run["reward_polarity"], run["reward_polarity"].capitalize())
     model = run["model"]
     parts = [MODEL_NAMES.get(model, model)]
     if effort := run["reasoning_effort"]:
@@ -914,6 +978,8 @@ def sudoku_runs():
 
 def _dashboard_task(config: dict, run_dir: Path) -> str:
     task = config["task"]
+    if task == "sciworld" and config.get("prompt_variant") == V6_TASK:
+        return V6_TASK
     variant = config.get("sciworld_variant")
     if variant in ("hogwarts_hard10", "hogwarts_hard30", "hogwarts_hard30_v4"):
         return variant
@@ -934,6 +1000,8 @@ def runs():
         for config_file in root.rglob("config.json"):
             config = json.loads(config_file.read_text(encoding="utf-8"))
             run_dir = config_file.parent
+            if config.get("prompt_variant") == V6_TASK and "shared_seeds" in run_dir.parts:
+                continue
             last_iteration = _last_completed_iteration(run_dir)
             task = _dashboard_task(config, run_dir)
             completion_iteration = COMPLETION_ITERATIONS.get(task, DEFAULT_COMPLETION_ITERATION)
@@ -961,6 +1029,14 @@ def events():
     except ValueError:
         abort(400)
     if not path.exists():
+        archive = path.with_suffix(".jsonl.gz")
+        if archive.exists():
+            config = json.loads((path.parent / "config.json").read_text())
+            if _dashboard_task(config, path.parent) == V6_TASK:
+                with _metric_lock:
+                    state = _metrics_state(archive, V6_TASK)
+                    version = state["archive_version"] // 1000
+                    return jsonify(offset=version, events=[] if offset == version else state["tail"])
         return jsonify({"offset": 0, "events": []})
     size = path.stat().st_size
     if offset > size:
@@ -987,16 +1063,12 @@ def metrics():
     path = run_dir / "events.jsonl"
     task = _dashboard_task(config, run_dir)
     expected_samples = config["samples"]
+    if task == V6_TASK and not path.exists():
+        path = path.with_suffix(".jsonl.gz")
     if not path.exists():
         return jsonify({"task": task, "expected_samples": expected_samples, "rounds": []})
-    stat = path.stat()
-    key = str(path)
     with _metric_lock:
-        state = _metric_cache.get(key)
-        if state is None or state["inode"] != stat.st_ino or stat.st_size < state["offset"]:
-            state = {"inode": stat.st_ino, "offset": 0, "task": task, "rounds": {}}
-            _metric_cache[key] = state
-        _update_metrics(path, state)
+        state = _metrics_state(path, task)
         rounds = []
         for round_idx, bucket in sorted(state["rounds"].items()):
             reward = _mean_sem(bucket["reward"])

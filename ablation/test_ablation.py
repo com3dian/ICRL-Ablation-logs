@@ -1,5 +1,6 @@
 """Offline checks; these tests never call SURF or launch ScienceWorld."""
 
+import gzip
 import json
 import fcntl
 import tempfile
@@ -828,6 +829,35 @@ class FeedbackTests(unittest.TestCase):
                 page = client.get("/").get_data(as_text=True)
                 self.assertIn("new Date(r.started_at).toLocaleString()", page)
                 self.assertIn("esc(r.status)", page)
+
+    def test_dashboard_v6_archive_compares_true_scores_and_excludes_seeds(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(
+            dashboard, "OUTPUT_ROOT", Path(temp)
+        ), patch.object(dashboard, "CUSTOM_SCIWORLD_OUTPUTS", Path(temp) / "custom"):
+            config = {"task": "sciworld", "model": "mock", "samples": 2,
+                      "sciworld_variant": "hogwarts_hard30_v4", "prompt_variant": "hogwarts_hard30_v6",
+                      "reward_polarity": "flipped"}
+            for name in ("run", "shared_seeds/seed"):
+                folder = Path(temp) / name
+                folder.mkdir(parents=True)
+                (folder / "config.json").write_text(json.dumps(config))
+            with gzip.open(Path(temp) / "run/events.jsonl.gz", "wt") as stream:
+                for score in (100, 40):
+                    print(json.dumps({"event": "attempt_end", "round": 0, "reward": score,
+                                      "display_reward": 0}), file=stream)
+            client = dashboard.app.test_client()
+            page = client.get("/").text
+            for label in ("HogwartsWorld Hard 30 V6", "Sudoku", "+ Compare task"):
+                self.assertIn(label, page)
+            run, = client.get("/api/runs").json
+            self.assertEqual(run["task"], "hogwarts_hard30_v6")
+            point, = client.get("/api/metrics?run=run").json["rounds"]
+            self.assertEqual(point["success"]["mean"], 50)
+            self.assertEqual(point["reward"]["mean"], 70)
+            tail = client.get("/api/events?run=run").json
+            self.assertEqual(len(tail["events"]), 2)
+            self.assertFalse(client.get("/api/events", query_string={
+                "run": "run", "offset": tail["offset"]}).json["events"])
 
     def test_dashboard_sudoku_conditions_and_progress(self):
         with tempfile.TemporaryDirectory() as temporary, patch.object(
